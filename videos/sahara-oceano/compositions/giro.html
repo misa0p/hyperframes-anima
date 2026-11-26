@@ -1,0 +1,64 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #030b14;
+    }
+    #giro-globe {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+    #giro-line {
+      position: absolute;
+      left: 120px;
+      width: 780px;
+      top: 560px;
+      text-align: center;
+      color: #fff;
+    }
+    #giro-a {
+      font-family: "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 56px;
+      color: #c9d6e2;
+    }
+    #giro-b {
+      margin-top: 14px;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 96px;
+      line-height: 1.05;
+      text-transform: uppercase;
+      color: #ff6a4d;
+    }
+    #giro-b .w {
+      display: inline-block;
+    }
+  </style>
+  <div id="root" data-composition-id="giro" data-width="1080" data-height="1920">
+    <svg id="giro-globe" viewBox="0 0 1080 1920" data-layout-ignore></svg>
+    <div id="giro-line" class="clip" data-start="0" data-duration="3" data-track-index="1">
+      <div id="giro-a">Pero lo más peligroso</div>
+      <div id="giro-b"><span class="w">es</span> <span class="w">esto:</span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var globe = HFGlobe(document.getElementById("giro-globe"));
+      // starts where the current scene ended, then goes dark: stillness before the payoff
+      var cam = { lon: -12, lat: 12, r: 430, cx: 540, cy: 1110, flood: 1, desert: 1, half: 1, halfLon: 75, halfLat: 35 };
+      globe.render(cam);
+
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo("#giro-globe", { opacity: 1 }, { opacity: 0, duration: 0.5, ease: "power2.in" }, 0);
+      tl.fromTo("#giro-a", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.35);
+      tl.fromTo("#giro-b .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power4.out", stagger: 0.3 }, 1.1);
+      tl.to("#giro-line", { opacity: 0, filter: "blur(8px)", duration: 0.16, ease: "power2.in" }, 2.8);
+      window.__timelines["giro"] = tl;
+    })();
+  </script>
+</template>

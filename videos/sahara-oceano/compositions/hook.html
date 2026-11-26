@@ -1,0 +1,128 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #030b14;
+    }
+    #hook-globe {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+    #hook-scrim {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 900px;
+      background: linear-gradient(180deg, rgba(3, 11, 20, 0.92) 0%, rgba(3, 11, 20, 0.7) 60%, rgba(3, 11, 20, 0) 100%);
+    }
+    .hook-line {
+      position: absolute;
+      left: 120px;
+      width: 780px;
+      top: 320px;
+      text-align: center;
+      color: #fff;
+    }
+    .hook-kicker {
+      font-family: "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 54px;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: #dbe9f5;
+    }
+    .hook-big {
+      position: relative;
+      height: 170px;
+      margin-top: 18px;
+    }
+    .hook-big span {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 104px;
+      line-height: 1.1;
+      text-transform: uppercase;
+    }
+    #hook-w-sahara {
+      color: #e6ad5c;
+    }
+    #hook-w-gone {
+      color: #ffffff;
+    }
+    #hook-w-usa {
+      color: #16b9d4;
+    }
+    .hook-chip {
+      display: inline-block;
+      margin-top: 26px;
+      padding: 12px 26px;
+      border-radius: 999px;
+      background: rgba(22, 185, 212, 0.18);
+      border: 2px solid rgba(22, 185, 212, 0.7);
+      font-family: "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 36px;
+      color: #e8fbff;
+    }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <svg id="hook-globe" viewBox="0 0 1080 1920" data-layout-ignore></svg>
+    <div id="hook-scrim" data-layout-ignore></div>
+
+    <div id="hook-a" class="clip hook-line" data-start="0" data-duration="1.75" data-track-index="1">
+      <div id="hook-a-kicker" class="hook-kicker" data-var-text="hookKicker">Imagina que mañana</div>
+      <div class="hook-big" data-layout-allow-overlap>
+        <span id="hook-w-sahara" data-var-text="hookSahara">el Sahara…</span>
+        <span id="hook-w-gone" data-var-text="hookGone">desaparece</span>
+      </div>
+    </div>
+
+    <div id="hook-b" class="clip hook-line" data-start="1.75" data-duration="1.25" data-track-index="1">
+      <div id="hook-b-kicker" class="hook-kicker" data-var-text="hookOcean">Un océano del tamaño de</div>
+      <div class="hook-big">
+        <span id="hook-w-usa" data-var-text="hookUsa">EE. UU.</span>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var globe = HFGlobe(document.getElementById("hook-globe"));
+      var cam = { lon: 12, lat: 22, r: 1100, cx: 540, cy: 1080, flood: 0.06, desert: 1 };
+      var draw = function () {
+        globe.render(cam);
+      };
+      draw();
+
+      var tl = gsap.timeline({ paused: true });
+      // the camera: a slow push while the desert fills with water
+      tl.to(cam, { r: 1180, duration: 3, ease: "none", onUpdate: draw }, 0);
+      tl.to(cam, { flood: 1, duration: 2.3, ease: "power2.inOut", onUpdate: draw }, 0.25);
+
+      // line A: "el Sahara…" is on frame 0, then swaps to "desaparece"
+      tl.fromTo("#hook-w-gone", { opacity: 0, filter: "blur(10px)" }, { opacity: 0, filter: "blur(10px)", duration: 0.01 }, 0);
+      tl.to("#hook-w-sahara", { opacity: 0, filter: "blur(10px)", duration: 0.16, ease: "power2.in" }, 0.95);
+      tl.to("#hook-w-gone", { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 1.08);
+      tl.to("#hook-a", { opacity: 0, duration: 0.14, ease: "power2.in" }, 1.6);
+
+      // line B: per word in, then the chip lands
+      tl.fromTo("#hook-b-kicker", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power4.out" }, 1.75);
+      tl.fromTo(
+        "#hook-w-usa",
+        { opacity: 0, scale: 1.25, filter: "blur(12px)" },
+        { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.3, ease: "expo.out" },
+        1.9,
+      );
+
+      window.__timelines["hook"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,131 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #030b14;
+    }
+    #cta-q {
+      position: absolute;
+      left: 120px;
+      width: 780px;
+      top: 310px;
+      text-align: center;
+      color: #fff;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 68px;
+      line-height: 1.08;
+      text-transform: uppercase;
+    }
+    #cta-q .w {
+      display: inline-block;
+    }
+    #cta-cards {
+      position: absolute;
+      left: 120px;
+      width: 780px;
+      top: 560px;
+      height: 440px;
+    }
+    .cta-card {
+      position: absolute;
+      top: 0;
+      width: 330px;
+      height: 440px;
+      border-radius: 32px;
+      text-align: center;
+      padding-top: 46px;
+    }
+    #cta-desert {
+      left: 0;
+      background: linear-gradient(180deg, #f2bd6a 0%, #c9843a 100%);
+    }
+    #cta-ocean {
+      left: 390px;
+      background: linear-gradient(180deg, #33d4e8 0%, #0b6f96 100%);
+    }
+    .cta-card svg {
+      display: block;
+      margin: 0 auto;
+    }
+    .cta-label {
+      margin-top: 30px;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 54px;
+      color: #10202c;
+    }
+    #cta-ocean .cta-label {
+      color: #ffffff;
+    }
+    #cta-vs {
+      position: absolute;
+      left: 315px;
+      top: 175px;
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: #030b14;
+      border: 4px solid #ffffff;
+      color: #fff;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 34px;
+      line-height: 82px;
+      text-align: center;
+    }
+    #cta-comment {
+      position: absolute;
+      left: 120px;
+      width: 780px;
+      top: 1060px;
+      text-align: center;
+      font-family: "Inter", sans-serif;
+      font-weight: 900;
+      font-size: 60px;
+      color: #ffffff;
+    }
+    #cta-arrow {
+      display: inline-block;
+      color: #4fe0f2;
+    }
+  </style>
+  <div id="root" data-composition-id="cta" data-width="1080" data-height="1920">
+    <div id="cta-q" class="clip" data-start="0" data-duration="5" data-track-index="1">
+      <span class="w">¿Preferirías</span> <span class="w">el Sahara…</span>
+    </div>
+    <div id="cta-cards" class="clip" data-start="0" data-duration="5" data-track-index="2" data-layout-allow-overlap>
+      <div id="cta-desert" class="cta-card">
+        <svg width="170" height="170" viewBox="0 0 170 170">
+          <circle cx="110" cy="58" r="30" fill="#fff4d6" />
+          <path d="M0 140 Q 45 92 90 128 T 170 116 L 170 170 L 0 170 Z" fill="#8a4f1c" />
+          <path d="M0 158 Q 60 118 120 150 T 170 146 L 170 170 L 0 170 Z" fill="#6b3a12" />
+        </svg>
+        <div class="cta-label">Desierto</div>
+      </div>
+      <div id="cta-ocean" class="cta-card">
+        <svg width="170" height="170" viewBox="0 0 170 170">
+          <path d="M0 80 Q 21 60 42 80 T 85 80 T 128 80 T 170 80" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" />
+          <path d="M0 115 Q 21 95 42 115 T 85 115 T 128 115 T 170 115" fill="none" stroke="#bff6ff" stroke-width="12" stroke-linecap="round" />
+          <path d="M0 150 Q 21 130 42 150 T 85 150 T 128 150 T 170 150" fill="none" stroke="#7fe6f5" stroke-width="12" stroke-linecap="round" />
+        </svg>
+        <div class="cta-label">Océano</div>
+      </div>
+      <div id="cta-vs">VS</div>
+    </div>
+    <div id="cta-comment" class="clip" data-start="0" data-duration="5" data-track-index="3">
+      Comenta abajo <span id="cta-arrow">↓</span>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo("#cta-q .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power4.out", stagger: 0.35 }, 0.1);
+      tl.fromTo("#cta-desert", { opacity: 0, x: -80, rotation: -6 }, { opacity: 1, x: 0, rotation: -2, duration: 0.6, ease: "expo.out" }, 0.8);
+      tl.fromTo("#cta-ocean", { opacity: 0, x: 80, rotation: 6 }, { opacity: 1, x: 0, rotation: 2, duration: 0.6, ease: "expo.out" }, 1.1);
+      tl.fromTo("#cta-vs", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 1.5);
+      tl.fromTo("#cta-comment", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 2.3);
+      tl.fromTo("#cta-arrow", { y: -24 }, { y: 0, duration: 0.5, ease: "expo.out" }, 2.4);
+      window.__timelines["cta"] = tl;
+    })();
+  </script>
+</template>

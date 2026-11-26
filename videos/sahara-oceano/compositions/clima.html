@@ -1,0 +1,184 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #030b14;
+    }
+    #clima-globe {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+    #clima-scrim {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 640px;
+      background: linear-gradient(180deg, rgba(3, 11, 20, 0.94) 0%, rgba(3, 11, 20, 0.7) 70%, rgba(3, 11, 20, 0) 100%);
+    }
+    .clima-line {
+      position: absolute;
+      left: 120px;
+      width: 780px;
+      top: 300px;
+      text-align: center;
+      color: #fff;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 72px;
+      line-height: 1.08;
+      text-transform: uppercase;
+    }
+    .clima-line .w {
+      display: inline-block;
+    }
+    .clima-sand {
+      color: #ffb45c;
+    }
+    .clima-sea {
+      color: #4fe0f2;
+    }
+    .clima-danger {
+      color: #ff6a4d;
+    }
+    .clima-fx {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 0;
+      height: 0;
+    }
+    .clima-fx svg {
+      position: absolute;
+      overflow: visible;
+    }
+    .clima-tag {
+      position: absolute;
+      white-space: nowrap;
+      font-family: "Inter", sans-serif;
+      font-weight: 900;
+      font-size: 34px;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 12px;
+      background: rgba(5, 18, 30, 0.88);
+    }
+  </style>
+  <div id="root" data-composition-id="clima" data-width="1080" data-height="1920">
+    <svg id="clima-globe" viewBox="0 0 1080 1920" data-layout-ignore></svg>
+    <div id="clima-scrim" data-layout-ignore></div>
+
+    <!-- heat rising off the Sahara, then gone -->
+    <div id="clima-heat" class="clima-fx" data-layout-ignore>
+      <svg width="420" height="260" viewBox="0 0 420 260" style="left: -210px; top: -200px">
+        <path class="clima-wave" d="M60 240 C 40 200, 80 170, 60 130 S 80 60, 60 20" fill="none" stroke="#ff9a3c" stroke-width="10" stroke-linecap="round" />
+        <path class="clima-wave" d="M210 240 C 190 200, 230 170, 210 130 S 230 60, 210 20" fill="none" stroke="#ffb45c" stroke-width="10" stroke-linecap="round" />
+        <path class="clima-wave" d="M360 240 C 340 200, 380 170, 360 130 S 380 60, 360 20" fill="none" stroke="#ff9a3c" stroke-width="10" stroke-linecap="round" />
+      </svg>
+    </div>
+
+    <!-- rain over the Sahel that stops -->
+    <div id="clima-rain" class="clima-fx" data-layout-ignore>
+      <svg width="520" height="200" viewBox="0 0 520 200" style="left: -260px; top: -150px">
+        <g id="clima-drops" stroke="#9fe8ff" stroke-width="6" stroke-linecap="round">
+          <line x1="40" y1="0" x2="28" y2="34" />
+          <line x1="110" y1="30" x2="98" y2="64" />
+          <line x1="180" y1="6" x2="168" y2="40" />
+          <line x1="250" y1="40" x2="238" y2="74" />
+          <line x1="320" y1="12" x2="308" y2="46" />
+          <line x1="390" y1="34" x2="378" y2="68" />
+          <line x1="460" y1="4" x2="448" y2="38" />
+          <line x1="75" y1="80" x2="63" y2="114" />
+          <line x1="215" y1="96" x2="203" y2="130" />
+          <line x1="355" y1="84" x2="343" y2="118" />
+          <line x1="490" y1="100" x2="478" y2="134" />
+        </g>
+      </svg>
+      <div id="clima-rain-tag" class="clima-tag" style="left: -150px; top: 40px">Sin lluvias</div>
+    </div>
+
+    <!-- storms over Europe -->
+    <div id="clima-storm" class="clima-fx" data-layout-ignore>
+      <svg id="clima-storm-a" width="200" height="200" viewBox="-100 -100 200 200" style="left: -260px; top: -110px">
+        <path d="M0 0 m -70 0 a 70 70 0 1 1 70 70 M0 0 m 40 0 a 40 40 0 1 0 -40 -40 M0 0 m -14 0 a 14 14 0 1 1 14 14" fill="none" stroke="#e8f4ff" stroke-width="12" stroke-linecap="round" />
+      </svg>
+      <svg id="clima-storm-b" width="160" height="160" viewBox="-100 -100 200 200" style="left: 80px; top: -60px">
+        <path d="M0 0 m -70 0 a 70 70 0 1 1 70 70 M0 0 m 40 0 a 40 40 0 1 0 -40 -40 M0 0 m -14 0 a 14 14 0 1 1 14 14" fill="none" stroke="#e8f4ff" stroke-width="12" stroke-linecap="round" />
+      </svg>
+      <svg id="clima-bolt" width="90" height="150" viewBox="0 0 90 150" style="left: -40px; top: -40px">
+        <path d="M52 0 L10 82 L40 82 L28 150 L82 56 L50 56 L66 0 Z" fill="#ffe14d" />
+      </svg>
+    </div>
+
+    <div id="clima-a" class="clip clima-line" data-start="0" data-duration="4" data-track-index="1">
+      <span class="w">El Sahara</span> <span class="w">deja de</span> <span class="w clima-sand">calentar el aire…</span>
+    </div>
+    <div id="clima-b" class="clip clima-line" data-start="4" data-duration="4" data-track-index="1">
+      <span class="w">Las lluvias</span> <span class="w">en África</span> <span class="w clima-sea">se colapsan</span>
+    </div>
+    <div id="clima-c" class="clip clima-line" data-start="8" data-duration="4" data-track-index="1">
+      <span class="w">Y Europa</span> <span class="w">recibe tormentas</span> <span class="w clima-danger">mucho más fuertes</span>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var globe = HFGlobe(document.getElementById("clima-globe"));
+      var fx = [
+        { el: document.getElementById("clima-heat"), at: [10, 22] },
+        { el: document.getElementById("clima-rain"), at: [6, 10] },
+        { el: document.getElementById("clima-storm"), at: [6, 50] },
+      ];
+      // starts where the sea-level scene ended
+      var cam = { lon: -36, lat: 6, r: 380, cx: 540, cy: 1040, flood: 1, desert: 1 };
+      var draw = function () {
+        globe.render(cam);
+        fx.forEach(function (f) {
+          var q = globe.project(f.at);
+          f.el.style.left = q.x + "px";
+          f.el.style.top = q.y + "px";
+        });
+      };
+      draw();
+
+      var tl = gsap.timeline({ paused: true });
+      // swing back east and lean in on Africa and Europe
+      tl.to(cam, { lon: 8, lat: 28, r: 760, cy: 1000, duration: 1.4, ease: "power3.inOut", onUpdate: draw }, 0);
+
+      var words = function (sel, at) {
+        tl.fromTo(sel + " .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power4.out", stagger: 0.32 }, at);
+        tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power2.in" }, at + 3.65);
+      };
+      words("#clima-a", 0.15);
+      words("#clima-b", 4.05);
+      words("#clima-c", 8.05);
+
+      // heat: rises, then dies out on "deja de calentar"
+      tl.fromTo("#clima-heat", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "none" }, 0.9);
+      tl.fromTo(".clima-wave", { y: 20 }, { y: -40, duration: 3, ease: "none", stagger: 0.15 }, 0.9);
+      tl.to("#clima-heat", { opacity: 0, duration: 1.0, ease: "power2.in" }, 2.6);
+
+      // rain: falls over the Sahel, thins out and stops
+      tl.fromTo("#clima-rain", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "none" }, 4.0);
+      tl.fromTo("#clima-drops", { y: -30 }, { y: 30, duration: 0.45, ease: "none", repeat: 5 }, 4.0);
+      tl.to("#clima-drops line", { opacity: 0, duration: 0.2, ease: "power1.in", stagger: 0.12 }, 5.4);
+      tl.fromTo("#clima-rain-tag", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.25, ease: "power4.out" }, 6.4);
+      tl.to("#clima-rain", { opacity: 0, duration: 0.2, ease: "power2.in" }, 7.75);
+
+      // storms: two spirals wind up over Europe, one bolt strikes
+      tl.fromTo("#clima-storm", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "none" }, 8.2);
+      tl.fromTo("#clima-storm-a", { rotation: 0, scale: 0.6 }, { rotation: -540, scale: 1.1, duration: 3.6, ease: "power1.in" }, 8.2);
+      tl.fromTo("#clima-storm-b", { rotation: 0, scale: 0.5 }, { rotation: -480, scale: 1, duration: 3.6, ease: "power1.in" }, 8.4);
+      tl.fromTo("#clima-bolt", { opacity: 0 }, { opacity: 0, duration: 0.01 }, 8.2);
+      tl.set("#clima-bolt", { opacity: 1 }, 9.6);
+      tl.set("#clima-bolt", { opacity: 0 }, 9.75);
+      tl.set("#clima-bolt", { opacity: 1 }, 9.85);
+      tl.to("#clima-bolt", { opacity: 0, duration: 0.4, ease: "power2.in" }, 10.2);
+      tl.to("#clima-storm", { opacity: 0, duration: 0.2, ease: "power2.in" }, 11.7);
+      window.__timelines["clima"] = tl;
+    })();
+  </script>
+</template>
