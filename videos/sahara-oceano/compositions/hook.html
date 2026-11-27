@@ -37,6 +37,21 @@
       text-transform: uppercase;
       color: #dbe9f5;
     }
+    #hook-title-big {
+      margin-top: 18px;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 80px;
+      line-height: 1.06;
+      padding: 0 30px;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+    #hook-title-big .sea {
+      color: #16b9d4;
+    }
+    #hook-title-kicker .sand {
+      color: #e6ad5c;
+    }
     .hook-big {
       position: relative;
       height: 170px;
@@ -61,66 +76,69 @@
     #hook-w-usa {
       color: #16b9d4;
     }
-    .hook-chip {
-      display: inline-block;
-      margin-top: 26px;
-      padding: 12px 26px;
-      border-radius: 999px;
-      background: rgba(22, 185, 212, 0.18);
-      border: 2px solid rgba(22, 185, 212, 0.7);
-      font-family: "Inter", sans-serif;
-      font-weight: 700;
-      font-size: 36px;
-      color: #e8fbff;
-    }
   </style>
   <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
     <svg id="hook-globe" viewBox="0 0 1080 1920" data-layout-ignore></svg>
     <div id="hook-scrim" data-layout-ignore></div>
 
-    <div id="hook-a" class="clip hook-line" data-start="0" data-duration="1.75" data-track-index="1">
-      <div id="hook-a-kicker" class="hook-kicker" data-var-text="hookKicker">Imagina que mañana</div>
+    <!-- 0.0–2.8 s: the title question, on frame 0 for the thumbnail -->
+    <div id="hook-title" class="clip hook-line" data-start="0" data-duration="3.4" data-track-index="1">
+      <div id="hook-title-kicker" class="hook-kicker">¿Qué pasaría si <span class="sand">el Sahara</span></div>
+      <div id="hook-title-big">se convirtiera en <span class="sea">un océano?</span></div>
+    </div>
+
+    <!-- 3.5–7.4 s: "Imagina que mañana el desierto del Sahara… desaparece." -->
+    <div id="hook-a" class="clip hook-line" data-start="3.4" data-duration="4.5" data-track-index="1">
+      <div id="hook-a-kicker" class="hook-kicker">Imagina que mañana</div>
       <div class="hook-big" data-layout-allow-overlap>
-        <span id="hook-w-sahara" data-var-text="hookSahara">el Sahara…</span>
-        <span id="hook-w-gone" data-var-text="hookGone">desaparece</span>
+        <span id="hook-w-sahara">el Sahara…</span>
+        <span id="hook-w-gone">desaparece</span>
       </div>
     </div>
 
-    <div id="hook-b" class="clip hook-line" data-start="1.75" data-duration="1.25" data-track-index="1">
-      <div id="hook-b-kicker" class="hook-kicker" data-var-text="hookOcean">Un océano del tamaño de</div>
+    <!-- 7.4–10.9 s: "En su lugar, hay un océano del tamaño de Estados Unidos." -->
+    <div id="hook-b" class="clip hook-line" data-start="7.9" data-duration="3.3" data-track-index="1">
+      <div id="hook-b-kicker" class="hook-kicker">En su lugar, un océano del tamaño de</div>
       <div class="hook-big">
-        <span id="hook-w-usa" data-var-text="hookUsa">EE. UU.</span>
+        <span id="hook-w-usa">EE. UU.</span>
       </div>
     </div>
   </div>
   <script>
     (function () {
       var globe = HFGlobe(document.getElementById("hook-globe"));
-      var cam = { lon: 12, lat: 22, r: 1100, cx: 540, cy: 1080, flood: 0.06, desert: 1 };
+      var cam = { lon: 12, lat: 22, r: 1100, cx: 540, cy: 1080, flood: 0, desert: 1 };
       var draw = function () {
         globe.render(cam);
       };
       draw();
 
       var tl = gsap.timeline({ paused: true });
-      // the camera: a slow push while the desert fills with water
-      tl.to(cam, { r: 1180, duration: 3, ease: "none", onUpdate: draw }, 0);
-      tl.to(cam, { flood: 1, duration: 2.3, ease: "power2.inOut", onUpdate: draw }, 0.25);
+      // the camera: a slow push for the whole hook; the desert fills on "desaparece"
+      tl.to(cam, { r: 1180, duration: 11.2, ease: "none", onUpdate: draw }, 0);
+      tl.to(cam, { flood: 1, duration: 2.6, ease: "power1.inOut", onUpdate: draw }, 6.6);
 
-      // line A: "el Sahara…" is on frame 0, then swaps to "desaparece"
-      tl.fromTo("#hook-w-gone", { opacity: 0, filter: "blur(10px)" }, { opacity: 0, filter: "blur(10px)", duration: 0.01 }, 0);
-      tl.to("#hook-w-sahara", { opacity: 0, filter: "blur(10px)", duration: 0.16, ease: "power2.in" }, 0.95);
-      tl.to("#hook-w-gone", { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 1.08);
-      tl.to("#hook-a", { opacity: 0, duration: 0.14, ease: "power2.in" }, 1.6);
+      // title: already on screen at frame 0, leaves after "¿…océano?"
+      tl.fromTo("#hook-title-big .sea", { color: "#ffffff" }, { color: "#16b9d4", duration: 0.3, ease: "power2.out" }, 2.2);
+      tl.to("#hook-title", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power2.in" }, 3.15);
 
-      // line B: per word in, then the chip lands
-      tl.fromTo("#hook-b-kicker", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power4.out" }, 1.75);
+      // line A: "Imagina que mañana" → "el Sahara…" → "desaparece"
+      tl.fromTo("#hook-a-kicker", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power4.out" }, 3.45);
+      tl.fromTo("#hook-w-sahara", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 4.85);
+      tl.fromTo("#hook-w-gone", { opacity: 0, filter: "blur(10px)" }, { opacity: 0, filter: "blur(10px)", duration: 0.01 }, 3.4);
+      tl.to("#hook-w-sahara", { opacity: 0, filter: "blur(10px)", duration: 0.16, ease: "power2.in" }, 6.85);
+      tl.to("#hook-w-gone", { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 7.0);
+      tl.to("#hook-a", { opacity: 0, duration: 0.14, ease: "power2.in" }, 7.75);
+
+      // line B: the kicker, then "EE. UU." on "Estados Unidos"
+      tl.fromTo("#hook-b-kicker", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power4.out" }, 7.9);
       tl.fromTo(
         "#hook-w-usa",
         { opacity: 0, scale: 1.25, filter: "blur(12px)" },
         { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.3, ease: "expo.out" },
-        1.9,
+        10.1,
       );
+      tl.to("#hook-b", { opacity: 0, filter: "blur(8px)", duration: 0.16, ease: "power2.in" }, 11.0);
 
       window.__timelines["hook"] = tl;
     })();

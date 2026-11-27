@@ -41,7 +41,7 @@
   </style>
   <div id="root" data-composition-id="giro" data-width="1080" data-height="1920">
     <svg id="giro-globe" viewBox="0 0 1080 1920" data-layout-ignore></svg>
-    <div id="giro-line" class="clip" data-start="0" data-duration="3" data-track-index="1">
+    <div id="giro-line" class="clip" data-start="0" data-duration="2.75" data-track-index="1">
       <div id="giro-a">Pero lo más peligroso</div>
       <div id="giro-b"><span class="w">es</span> <span class="w">esto:</span></div>
     </div>
@@ -54,10 +54,10 @@
       globe.render(cam);
 
       var tl = gsap.timeline({ paused: true });
-      tl.fromTo("#giro-globe", { opacity: 1 }, { opacity: 0, duration: 0.5, ease: "power2.in" }, 0);
-      tl.fromTo("#giro-a", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.35);
-      tl.fromTo("#giro-b .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power4.out", stagger: 0.3 }, 1.1);
-      tl.to("#giro-line", { opacity: 0, filter: "blur(8px)", duration: 0.16, ease: "power2.in" }, 2.8);
+      tl.fromTo("#giro-globe", { opacity: 1 }, { opacity: 0, duration: 0.4, ease: "power2.in" }, 0);
+      tl.fromTo("#giro-a", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.08);
+      tl.fromTo("#giro-b .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power4.out", stagger: 0.16 }, 1.72);
+      tl.to("#giro-line", { opacity: 0, filter: "blur(8px)", duration: 0.16, ease: "power2.in" }, 2.58);
       window.__timelines["giro"] = tl;
     })();
   </script>

@@ -114,13 +114,13 @@
       </svg>
     </div>
 
-    <div id="clima-a" class="clip clima-line" data-start="0" data-duration="4" data-track-index="1">
+    <div id="clima-a" class="clip clima-line" data-start="0" data-duration="2.6" data-track-index="1">
       <span class="w">El Sahara</span> <span class="w">deja de</span> <span class="w clima-sand">calentar el aire…</span>
     </div>
-    <div id="clima-b" class="clip clima-line" data-start="4" data-duration="4" data-track-index="1">
+    <div id="clima-b" class="clip clima-line" data-start="2.6" data-duration="2.2" data-track-index="1">
       <span class="w">Las lluvias</span> <span class="w">en África</span> <span class="w clima-sea">se colapsan</span>
     </div>
-    <div id="clima-c" class="clip clima-line" data-start="8" data-duration="4" data-track-index="1">
+    <div id="clima-c" class="clip clima-line" data-start="4.8" data-duration="3.65" data-track-index="1">
       <span class="w">Y Europa</span> <span class="w">recibe tormentas</span> <span class="w clima-danger">mucho más fuertes</span>
     </div>
   </div>
@@ -148,36 +148,39 @@
       // swing back east and lean in on Africa and Europe
       tl.to(cam, { lon: 8, lat: 28, r: 760, cy: 1000, duration: 1.4, ease: "power3.inOut", onUpdate: draw }, 0);
 
-      var words = function (sel, at) {
-        tl.fromTo(sel + " .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power4.out", stagger: 0.32 }, at);
-        tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power2.in" }, at + 3.65);
+      // each phrase lands word by word on the voiceover, then blurs out before the next
+      var words = function (sel, times, out) {
+        document.querySelectorAll(sel + " .w").forEach(function (w, i) {
+          tl.fromTo(w, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power4.out" }, times[i]);
+        });
+        tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: 0.16, ease: "power2.in" }, out);
       };
-      words("#clima-a", 0.15);
-      words("#clima-b", 4.05);
-      words("#clima-c", 8.05);
+      words("#clima-a", [0.08, 0.7, 1.2], 2.42);
+      words("#clima-b", [2.65, 3.4, 4.0], 4.62);
+      words("#clima-c", [4.85, 6.5, 7.2], 8.27);
 
       // heat: rises, then dies out on "deja de calentar"
-      tl.fromTo("#clima-heat", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "none" }, 0.9);
-      tl.fromTo(".clima-wave", { y: 20 }, { y: -40, duration: 3, ease: "none", stagger: 0.15 }, 0.9);
-      tl.to("#clima-heat", { opacity: 0, duration: 1.0, ease: "power2.in" }, 2.6);
+      tl.fromTo("#clima-heat", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "none" }, 0.5);
+      tl.fromTo(".clima-wave", { y: 20 }, { y: -40, duration: 2.2, ease: "none", stagger: 0.12 }, 0.5);
+      tl.to("#clima-heat", { opacity: 0, duration: 0.8, ease: "power2.in" }, 1.6);
 
       // rain: falls over the Sahel, thins out and stops
-      tl.fromTo("#clima-rain", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "none" }, 4.0);
-      tl.fromTo("#clima-drops", { y: -30 }, { y: 30, duration: 0.45, ease: "none", repeat: 5 }, 4.0);
-      tl.to("#clima-drops line", { opacity: 0, duration: 0.2, ease: "power1.in", stagger: 0.12 }, 5.4);
-      tl.fromTo("#clima-rain-tag", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.25, ease: "power4.out" }, 6.4);
-      tl.to("#clima-rain", { opacity: 0, duration: 0.2, ease: "power2.in" }, 7.75);
+      tl.fromTo("#clima-rain", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "none" }, 2.6);
+      tl.fromTo("#clima-drops", { y: -30 }, { y: 30, duration: 0.45, ease: "none", repeat: 4 }, 2.6);
+      tl.to("#clima-drops line", { opacity: 0, duration: 0.2, ease: "power1.in", stagger: 0.06 }, 3.9);
+      tl.fromTo("#clima-rain-tag", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.25, ease: "power4.out" }, 4.05);
+      tl.to("#clima-rain", { opacity: 0, duration: 0.2, ease: "power2.in" }, 4.6);
 
       // storms: two spirals wind up over Europe, one bolt strikes
-      tl.fromTo("#clima-storm", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "none" }, 8.2);
-      tl.fromTo("#clima-storm-a", { rotation: 0, scale: 0.6 }, { rotation: -540, scale: 1.1, duration: 3.6, ease: "power1.in" }, 8.2);
-      tl.fromTo("#clima-storm-b", { rotation: 0, scale: 0.5 }, { rotation: -480, scale: 1, duration: 3.6, ease: "power1.in" }, 8.4);
-      tl.fromTo("#clima-bolt", { opacity: 0 }, { opacity: 0, duration: 0.01 }, 8.2);
-      tl.set("#clima-bolt", { opacity: 1 }, 9.6);
-      tl.set("#clima-bolt", { opacity: 0 }, 9.75);
-      tl.set("#clima-bolt", { opacity: 1 }, 9.85);
-      tl.to("#clima-bolt", { opacity: 0, duration: 0.4, ease: "power2.in" }, 10.2);
-      tl.to("#clima-storm", { opacity: 0, duration: 0.2, ease: "power2.in" }, 11.7);
+      tl.fromTo("#clima-storm", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "none" }, 4.85);
+      tl.fromTo("#clima-storm-a", { rotation: 0, scale: 0.6 }, { rotation: -540, scale: 1.1, duration: 3.4, ease: "power1.in" }, 4.85);
+      tl.fromTo("#clima-storm-b", { rotation: 0, scale: 0.5 }, { rotation: -480, scale: 1, duration: 3.4, ease: "power1.in" }, 5.0);
+      tl.fromTo("#clima-bolt", { opacity: 0 }, { opacity: 0, duration: 0.01 }, 4.85);
+      tl.set("#clima-bolt", { opacity: 1 }, 7.2);
+      tl.set("#clima-bolt", { opacity: 0 }, 7.33);
+      tl.set("#clima-bolt", { opacity: 1 }, 7.43);
+      tl.to("#clima-bolt", { opacity: 0, duration: 0.4, ease: "power2.in" }, 7.75);
+      tl.to("#clima-storm", { opacity: 0, duration: 0.2, ease: "power2.in" }, 8.25);
       window.__timelines["clima"] = tl;
     })();
   </script>

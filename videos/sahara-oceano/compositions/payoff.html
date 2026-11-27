@@ -37,6 +37,7 @@
       font-size: 44px;
       line-height: 1.2;
       color: #dbe9f5;
+      padding: 0 40px;
     }
     #payoff-num {
       font-family: "Archivo Black", sans-serif;
@@ -52,7 +53,7 @@
       color: #ff6a4d;
     }
     #payoff-only {
-      padding: 0 90px;
+      padding: 0 130px;
       margin-top: 28px;
       font-family: "Inter", sans-serif;
       font-weight: 900;
@@ -89,16 +90,16 @@
     <div id="payoff-flood" data-layout-ignore></div>
     <svg id="payoff-globe" viewBox="0 0 1080 1920" data-layout-ignore></svg>
 
-    <div id="payoff-a" class="clip payoff-block" data-start="0" data-duration="4.4" data-track-index="1">
-      <div id="payoff-kicker">Según las simulaciones, la temperatura global podría subir</div>
+    <div id="payoff-a" class="clip payoff-block" data-start="0" data-duration="8.98" data-track-index="1">
+      <div id="payoff-kicker"><span class="w">Según las simulaciones,</span> <span class="w">este nuevo océano</span> <span class="w">podría subir</span> <span class="w">la temperatura global</span></div>
       <div id="payoff-num">+<span id="payoff-count">0,0</span></div>
-      <div id="payoff-range">a 2 °C</div>
+      <div id="payoff-range">y 2 °C</div>
       <div id="payoff-only">…solo por ese cambio</div>
     </div>
 
-    <div id="payoff-b" class="clip payoff-block" data-start="4.4" data-duration="1.5" data-track-index="1">¿Un paraíso?</div>
+    <div id="payoff-b" class="clip payoff-block" data-start="8.98" data-duration="1.12" data-track-index="1">¿Un paraíso?</div>
 
-    <div id="payoff-c" class="clip payoff-block" data-start="5.9" data-duration="2.1" data-track-index="1">
+    <div id="payoff-c" class="clip payoff-block" data-start="10.1" data-duration="2.85" data-track-index="1">
       <div id="payoff-no">NO.</div>
       <div id="payoff-cat">Sería una catástrofe</div>
     </div>
@@ -116,40 +117,43 @@
       // the globe rises out of the dark and heats up
       tl.fromTo("#payoff-flood", { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
       tl.fromTo("#payoff-globe", { opacity: 0, y: 160 }, { opacity: 1, y: 0, duration: 0.9, ease: "expo.out" }, 0);
-      tl.to(cam, { lon: 30, duration: 4.4, ease: "none", onUpdate: draw }, 0);
-      tl.to(cam, { half: 1, duration: 1.6, ease: "power2.inOut", onUpdate: draw }, 0.7);
+      tl.to(cam, { lon: 40, duration: 8.98, ease: "none", onUpdate: draw }, 0);
+      tl.to(cam, { half: 1, duration: 2.0, ease: "power2.inOut", onUpdate: draw }, 3.2);
 
-      tl.fromTo("#payoff-kicker", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.1);
+      // the kicker lands phrase by phrase on the voiceover
+      [0.05, 1.6, 2.74, 3.45].forEach(function (t, i) {
+        tl.fromTo("#payoff-kicker .w:nth-child(" + (i + 1) + ")", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power4.out" }, t);
+      });
       var n = { v: 0 };
       var count = document.getElementById("payoff-count");
-      tl.fromTo("#payoff-num", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.4, ease: "expo.out" }, 0.6);
+      tl.fromTo("#payoff-num", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.4, ease: "expo.out" }, 4.55);
       tl.to(
         n,
         {
           v: 1.5,
-          duration: 1.3,
+          duration: 0.65,
           ease: "power2.out",
           onUpdate: function () {
             count.textContent = n.v.toFixed(1).replace(".", ",");
           },
         },
-        0.6,
+        4.55,
       );
-      tl.fromTo("#payoff-range", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 2.0);
-      tl.fromTo("#payoff-only", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "none" }, 2.8);
-      tl.to("#payoff-a", { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power2.in" }, 4.2);
+      tl.fromTo("#payoff-range", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 5.9);
+      tl.fromTo("#payoff-only", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "none" }, 7.2);
+      tl.to("#payoff-a", { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power2.in" }, 8.8);
 
       // "¿Un paraíso?" — one beat of doubt
-      tl.to("#payoff-globe", { opacity: 0.35, duration: 0.3, ease: "power2.inOut" }, 4.2);
-      tl.fromTo("#payoff-b", { opacity: 0, scale: 1.1, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.25, ease: "expo.out" }, 4.45);
-      tl.to("#payoff-b", { opacity: 0, duration: 0.12, ease: "power2.in" }, 5.75);
+      tl.to("#payoff-globe", { opacity: 0.35, duration: 0.3, ease: "power2.inOut" }, 8.8);
+      tl.fromTo("#payoff-b", { opacity: 0, scale: 1.1, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.25, ease: "expo.out" }, 8.98);
+      tl.to("#payoff-b", { opacity: 0, duration: 0.12, ease: "power2.in" }, 9.98);
 
       // "NO." — the ground floods red on the hit
-      tl.set("#payoff-flood", { opacity: 1 }, 5.9);
-      tl.set("#payoff-globe", { opacity: 0 }, 5.9);
-      tl.fromTo("#payoff-no", { scale: 1.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "expo.out" }, 5.9);
-      tl.fromTo("#payoff-cat", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 6.35);
-      tl.to("#payoff-c", { opacity: 0, filter: "blur(8px)", duration: 0.16, ease: "power2.in" }, 7.8);
+      tl.set("#payoff-flood", { opacity: 1 }, 10.1);
+      tl.set("#payoff-globe", { opacity: 0 }, 10.1);
+      tl.fromTo("#payoff-no", { scale: 1.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "expo.out" }, 10.1);
+      tl.fromTo("#payoff-cat", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 10.85);
+      tl.to("#payoff-c", { opacity: 0, filter: "blur(8px)", duration: 0.16, ease: "power2.in" }, 12.78);
       window.__timelines["payoff"] = tl;
     })();
   </script>

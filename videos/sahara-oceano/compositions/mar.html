@@ -118,17 +118,17 @@
     <svg id="mar-globe" viewBox="0 0 1080 1920" data-layout-ignore></svg>
     <div id="mar-scrim" data-layout-ignore></div>
 
-    <div id="mar-a" class="clip mar-block" data-start="0" data-duration="3.4" data-track-index="1">
+    <div id="mar-a" class="clip mar-block" data-start="0" data-duration="3.6" data-track-index="1">
       <div id="mar-a-kicker" class="mar-kicker">El nivel del mar subiría más de</div>
       <div id="mar-num">+<span id="mar-count">0</span><small> m</small></div>
     </div>
 
-    <div id="mar-b" class="clip mar-block" data-start="3.4" data-duration="7.6" data-track-index="1">
+    <div id="mar-b" class="clip mar-block" data-start="3.6" data-duration="4.75" data-track-index="1">
       <div class="mar-big"><span class="w">Nueva York,</span> <span class="w">Londres</span> <span class="w">y Buenos Aires</span></div>
       <div id="mar-b-sub" class="mar-kicker" style="margin-top: 18px">quedarían <span style="color: #4fe0f2">bajo el agua</span> en días</div>
     </div>
 
-    <div id="mar-pins" class="clip" data-start="3.4" data-duration="7.6" data-track-index="2" data-layout-allow-overlap>
+    <div id="mar-pins" class="clip" data-start="3.6" data-duration="4.75" data-track-index="2" data-layout-allow-overlap>
       <div id="mar-pin-ny" class="mar-pin">
         <div class="mar-dot"></div>
         <div class="mar-card"><div class="mar-fill"></div><div class="mar-name">Nueva York</div><div class="mar-sub">BAJO EL AGUA</div></div>
@@ -152,7 +152,7 @@
         { el: document.getElementById("mar-pin-ba"), at: [-58.4, -34.6] },
       ];
       // starts where the promise ended
-      var cam = { lon: -15, lat: 12, r: 430, cx: 540, cy: 1110, flood: 1, desert: 1 };
+      var cam = { lon: -9, lat: 12, r: 430, cx: 540, cy: 1110, flood: 1, desert: 1 };
       var draw = function () {
         globe.render(cam);
         pins.forEach(function (p) {
@@ -168,12 +168,12 @@
       var n = { v: 0 };
       var count = document.getElementById("mar-count");
       tl.fromTo("#mar-a-kicker", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 0.1);
-      tl.fromTo("#mar-num", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.4, ease: "expo.out" }, 0.3);
+      tl.fromTo("#mar-num", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.4, ease: "expo.out" }, 0.4);
       tl.to(
         n,
         {
           v: 60,
-          duration: 1.4,
+          duration: 1.9,
           ease: "power2.out",
           onUpdate: function () {
             count.textContent = Math.round(n.v);
@@ -181,29 +181,29 @@
         },
         0.3,
       );
-      tl.to("#mar-a", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power2.in" }, 3.15);
+      tl.to("#mar-a", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power2.in" }, 3.4);
 
       // the camera swings west over the Atlantic to the three coasts
-      tl.to(cam, { lon: -36, lat: 6, r: 380, cy: 1040, duration: 1.6, ease: "power3.inOut", onUpdate: draw }, 3.0);
+      tl.to(cam, { lon: -36, lat: 6, r: 380, cy: 1040, duration: 1.2, ease: "power3.inOut", onUpdate: draw }, 3.2);
 
       tl.fromTo(
         "#mar-b .w",
         { opacity: 0, filter: "blur(6px)" },
-        { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power4.out", stagger: 0.5 },
-        3.5,
+        { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power4.out", stagger: 0.65 },
+        4.0,
       );
-      tl.fromTo("#mar-b-sub", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power4.out" }, 5.6);
+      tl.fromTo("#mar-b-sub", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power4.out" }, 6.3);
 
       // each city drops in when it is named, then its card fills with water
-      var times = [3.7, 4.2, 4.7];
+      var times = [4.0, 4.65, 5.3];
       pins.forEach(function (p, i) {
         var sel = "#" + p.el.id;
         tl.fromTo(sel + " .mar-dot", { scale: 0 }, { scale: 1, duration: 0.35, ease: "back.out(2)" }, times[i]);
         tl.fromTo(sel + " .mar-card", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "power4.out" }, times[i] + 0.08);
-        tl.fromTo(sel + " .mar-sub", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "none" }, 5.9 + i * 0.25);
-        tl.fromTo(sel + " .mar-fill", { scaleY: 0 }, { scaleY: 1, duration: 1.8, ease: "power2.inOut" }, 5.7 + i * 0.25);
+        tl.fromTo(sel + " .mar-sub", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "none" }, 6.55 + i * 0.12);
+        tl.fromTo(sel + " .mar-fill", { scaleY: 0 }, { scaleY: 1, duration: 1.2, ease: "power2.inOut" }, 6.5 + i * 0.2);
       });
-      tl.to(["#mar-b", "#mar-pins"], { opacity: 0, duration: 0.2, ease: "power2.in" }, 10.75);
+      tl.to(["#mar-b", "#mar-pins"], { opacity: 0, duration: 0.2, ease: "power2.in" }, 8.12);
       window.__timelines["mar"] = tl;
     })();
   </script>

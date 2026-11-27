@@ -1,0 +1,848 @@
+[
+  {
+    "text": "¿Qué",
+    "start": 0.06,
+    "end": 0.24,
+    "id": "w0"
+  },
+  {
+    "text": "pasaría",
+    "start": 0.24,
+    "end": 0.66,
+    "id": "w1"
+  },
+  {
+    "text": "si",
+    "start": 0.66,
+    "end": 0.78,
+    "id": "w2"
+  },
+  {
+    "text": "el",
+    "start": 0.78,
+    "end": 0.9,
+    "id": "w3"
+  },
+  {
+    "text": "Sahara",
+    "start": 0.9,
+    "end": 1.26,
+    "id": "w4"
+  },
+  {
+    "text": "se",
+    "start": 1.26,
+    "end": 1.38,
+    "id": "w5"
+  },
+  {
+    "text": "convirtiera",
+    "start": 1.38,
+    "end": 2.04,
+    "id": "w6"
+  },
+  {
+    "text": "en",
+    "start": 2.04,
+    "end": 2.16,
+    "id": "w7"
+  },
+  {
+    "text": "un",
+    "start": 2.16,
+    "end": 2.28,
+    "id": "w8"
+  },
+  {
+    "text": "océano?",
+    "start": 2.28,
+    "end": 2.79,
+    "id": "w9"
+  },
+  {
+    "text": "Imagina",
+    "start": 3.5,
+    "end": 3.67,
+    "id": "w10"
+  },
+  {
+    "text": "que",
+    "start": 3.73,
+    "end": 4.01,
+    "id": "w11"
+  },
+  {
+    "text": "mañana",
+    "start": 4.01,
+    "end": 4.69,
+    "id": "w12"
+  },
+  {
+    "text": "el",
+    "start": 4.7,
+    "end": 4.89,
+    "id": "w13"
+  },
+  {
+    "text": "desierto",
+    "start": 4.89,
+    "end": 5.64,
+    "id": "w14"
+  },
+  {
+    "text": "del",
+    "start": 5.64,
+    "end": 5.92,
+    "id": "w15"
+  },
+  {
+    "text": "Sahara",
+    "start": 5.92,
+    "end": 6.37,
+    "id": "w16"
+  },
+  {
+    "text": "desaparece.",
+    "start": 7.04,
+    "end": 7.4,
+    "id": "w17"
+  },
+  {
+    "text": "En",
+    "start": 7.4,
+    "end": 7.69,
+    "id": "w18"
+  },
+  {
+    "text": "su",
+    "start": 7.69,
+    "end": 7.98,
+    "id": "w19"
+  },
+  {
+    "text": "lugar,",
+    "start": 7.98,
+    "end": 8.63,
+    "id": "w20"
+  },
+  {
+    "text": "hay",
+    "start": 8.64,
+    "end": 8.85,
+    "id": "w21"
+  },
+  {
+    "text": "un",
+    "start": 8.85,
+    "end": 8.99,
+    "id": "w22"
+  },
+  {
+    "text": "océano",
+    "start": 8.99,
+    "end": 9.39,
+    "id": "w23"
+  },
+  {
+    "text": "del",
+    "start": 9.39,
+    "end": 9.59,
+    "id": "w24"
+  },
+  {
+    "text": "tamaño",
+    "start": 9.59,
+    "end": 10.01,
+    "id": "w25"
+  },
+  {
+    "text": "de",
+    "start": 10.01,
+    "end": 10.15,
+    "id": "w26"
+  },
+  {
+    "text": "Estados",
+    "start": 10.15,
+    "end": 10.62,
+    "id": "w27"
+  },
+  {
+    "text": "Unidos.",
+    "start": 10.62,
+    "end": 11.3,
+    "id": "w28"
+  },
+  {
+    "text": "Esto",
+    "start": 11.3,
+    "end": 11.585,
+    "id": "w29"
+  },
+  {
+    "text": "es",
+    "start": 11.585,
+    "end": 11.87,
+    "id": "w30"
+  },
+  {
+    "text": "lo",
+    "start": 11.87,
+    "end": 11.9,
+    "id": "w31"
+  },
+  {
+    "text": "que",
+    "start": 11.9,
+    "end": 12.12,
+    "id": "w32"
+  },
+  {
+    "text": "pasaría",
+    "start": 12.12,
+    "end": 12.64,
+    "id": "w33"
+  },
+  {
+    "text": "realmente",
+    "start": 12.64,
+    "end": 13.32,
+    "id": "w34"
+  },
+  {
+    "text": "con",
+    "start": 13.32,
+    "end": 13.54,
+    "id": "w35"
+  },
+  {
+    "text": "el",
+    "start": 13.54,
+    "end": 13.67,
+    "id": "w36"
+  },
+  {
+    "text": "planeta.",
+    "start": 13.77,
+    "end": 14.49,
+    "id": "w37"
+  },
+  {
+    "text": "El",
+    "start": 14.49,
+    "end": 14.835,
+    "id": "w38"
+  },
+  {
+    "text": "nivel",
+    "start": 14.835,
+    "end": 15.18,
+    "id": "w39"
+  },
+  {
+    "text": "del",
+    "start": 15.18,
+    "end": 15.39,
+    "id": "w40"
+  },
+  {
+    "text": "mar",
+    "start": 15.39,
+    "end": 15.66,
+    "id": "w41"
+  },
+  {
+    "text": "subiría",
+    "start": 15.66,
+    "end": 16.27,
+    "id": "w42"
+  },
+  {
+    "text": "más",
+    "start": 16.27,
+    "end": 16.54,
+    "id": "w43"
+  },
+  {
+    "text": "de",
+    "start": 16.54,
+    "end": 16.72,
+    "id": "w44"
+  },
+  {
+    "text": "60",
+    "start": 16.72,
+    "end": 17.25,
+    "id": "w45"
+  },
+  {
+    "text": "metros.",
+    "start": 17.25,
+    "end": 17.97,
+    "id": "w46"
+  },
+  {
+    "text": "Nueva",
+    "start": 18.4,
+    "end": 18.53,
+    "id": "w47"
+  },
+  {
+    "text": "York,",
+    "start": 18.53,
+    "end": 19.04,
+    "id": "w48"
+  },
+  {
+    "text": "Londres",
+    "start": 19.04,
+    "end": 19.62,
+    "id": "w49"
+  },
+  {
+    "text": "y",
+    "start": 19.63,
+    "end": 19.71,
+    "id": "w50"
+  },
+  {
+    "text": "Buenos",
+    "start": 19.71,
+    "end": 20.21,
+    "id": "w51"
+  },
+  {
+    "text": "Aires",
+    "start": 20.22,
+    "end": 20.7,
+    "id": "w52"
+  },
+  {
+    "text": "quedarían",
+    "start": 20.7,
+    "end": 21.19,
+    "id": "w53"
+  },
+  {
+    "text": "bajo",
+    "start": 21.19,
+    "end": 21.31,
+    "id": "w54"
+  },
+  {
+    "text": "el",
+    "start": 21.31,
+    "end": 21.7,
+    "id": "w55"
+  },
+  {
+    "text": "agua",
+    "start": 21.95,
+    "end": 22,
+    "id": "w56"
+  },
+  {
+    "text": "en",
+    "start": 22,
+    "end": 22.12,
+    "id": "w57"
+  },
+  {
+    "text": "días.",
+    "start": 22.2,
+    "end": 22.8,
+    "id": "w58"
+  },
+  {
+    "text": "El",
+    "start": 22.8,
+    "end": 23.3,
+    "id": "w59"
+  },
+  {
+    "text": "Sahara",
+    "start": 23.3,
+    "end": 23.46,
+    "id": "w60"
+  },
+  {
+    "text": "deja",
+    "start": 23.46,
+    "end": 23.78,
+    "id": "w61"
+  },
+  {
+    "text": "de",
+    "start": 23.79,
+    "end": 23.95,
+    "id": "w62"
+  },
+  {
+    "text": "calentar",
+    "start": 23.95,
+    "end": 24.61,
+    "id": "w63"
+  },
+  {
+    "text": "el",
+    "start": 24.61,
+    "end": 24.77,
+    "id": "w64"
+  },
+  {
+    "text": "aire.",
+    "start": 24.77,
+    "end": 25.4,
+    "id": "w65"
+  },
+  {
+    "text": "Las",
+    "start": 25.4,
+    "end": 25.77,
+    "id": "w66"
+  },
+  {
+    "text": "lluvias",
+    "start": 25.77,
+    "end": 26.16,
+    "id": "w67"
+  },
+  {
+    "text": "en",
+    "start": 26.16,
+    "end": 26.31,
+    "id": "w68"
+  },
+  {
+    "text": "África",
+    "start": 26.31,
+    "end": 26.76,
+    "id": "w69"
+  },
+  {
+    "text": "se",
+    "start": 26.76,
+    "end": 26.9,
+    "id": "w70"
+  },
+  {
+    "text": "colapsan",
+    "start": 26.92,
+    "end": 27.57,
+    "id": "w71"
+  },
+  {
+    "text": "y",
+    "start": 27.57,
+    "end": 27.78,
+    "id": "w72"
+  },
+  {
+    "text": "Europa",
+    "start": 27.78,
+    "end": 28.21,
+    "id": "w73"
+  },
+  {
+    "text": "empieza",
+    "start": 28.21,
+    "end": 28.72,
+    "id": "w74"
+  },
+  {
+    "text": "a",
+    "start": 28.72,
+    "end": 28.79,
+    "id": "w75"
+  },
+  {
+    "text": "recibir",
+    "start": 28.79,
+    "end": 29.27,
+    "id": "w76"
+  },
+  {
+    "text": "tormentas",
+    "start": 29.31,
+    "end": 29.95,
+    "id": "w77"
+  },
+  {
+    "text": "mucho",
+    "start": 29.95,
+    "end": 30.31,
+    "id": "w78"
+  },
+  {
+    "text": "más",
+    "start": 30.31,
+    "end": 30.49,
+    "id": "w79"
+  },
+  {
+    "text": "fuertes.",
+    "start": 30.53,
+    "end": 31.3,
+    "id": "w80"
+  },
+  {
+    "text": "Se",
+    "start": 31.3,
+    "end": 31.77,
+    "id": "w81"
+  },
+  {
+    "text": "formaría",
+    "start": 31.77,
+    "end": 32.09,
+    "id": "w82"
+  },
+  {
+    "text": "una",
+    "start": 32.09,
+    "end": 32.33,
+    "id": "w83"
+  },
+  {
+    "text": "nueva",
+    "start": 32.33,
+    "end": 32.73,
+    "id": "w84"
+  },
+  {
+    "text": "corriente",
+    "start": 32.73,
+    "end": 33.44,
+    "id": "w85"
+  },
+  {
+    "text": "oceánica",
+    "start": 33.44,
+    "end": 34.1,
+    "id": "w86"
+  },
+  {
+    "text": "en",
+    "start": 34.1,
+    "end": 34.24,
+    "id": "w87"
+  },
+  {
+    "text": "pleno",
+    "start": 34.24,
+    "end": 34.49,
+    "id": "w88"
+  },
+  {
+    "text": "corazón",
+    "start": 34.49,
+    "end": 34.62,
+    "id": "w89"
+  },
+  {
+    "text": "de",
+    "start": 34.62,
+    "end": 35.25,
+    "id": "w90"
+  },
+  {
+    "text": "África.",
+    "start": 35.25,
+    "end": 35.9,
+    "id": "w91"
+  },
+  {
+    "text": "El",
+    "start": 35.9,
+    "end": 36.3,
+    "id": "w92"
+  },
+  {
+    "text": "clima",
+    "start": 36.3,
+    "end": 36.43,
+    "id": "w93"
+  },
+  {
+    "text": "de",
+    "start": 36.43,
+    "end": 36.58,
+    "id": "w94"
+  },
+  {
+    "text": "medio",
+    "start": 36.58,
+    "end": 36.97,
+    "id": "w95"
+  },
+  {
+    "text": "planeta",
+    "start": 36.97,
+    "end": 37.5,
+    "id": "w96"
+  },
+  {
+    "text": "cambiaría",
+    "start": 37.51,
+    "end": 38.17,
+    "id": "w97"
+  },
+  {
+    "text": "para",
+    "start": 38.27,
+    "end": 38.53,
+    "id": "w98"
+  },
+  {
+    "text": "siempre.",
+    "start": 38.53,
+    "end": 39.18,
+    "id": "w99"
+  },
+  {
+    "text": "Pero",
+    "start": 39.18,
+    "end": 39.87,
+    "id": "w100"
+  },
+  {
+    "text": "lo",
+    "start": 39.87,
+    "end": 39.88,
+    "id": "w101"
+  },
+  {
+    "text": "más",
+    "start": 39.88,
+    "end": 40.12,
+    "id": "w102"
+  },
+  {
+    "text": "peligroso",
+    "start": 40.12,
+    "end": 40.84,
+    "id": "w103"
+  },
+  {
+    "text": "es",
+    "start": 40.84,
+    "end": 41,
+    "id": "w104"
+  },
+  {
+    "text": "esto.",
+    "start": 41,
+    "end": 41.6,
+    "id": "w105"
+  },
+  {
+    "text": "Según",
+    "start": 41.9,
+    "end": 42.01,
+    "id": "w106"
+  },
+  {
+    "text": "las",
+    "start": 42.01,
+    "end": 42.26,
+    "id": "w107"
+  },
+  {
+    "text": "simulaciones,",
+    "start": 42.26,
+    "end": 43.45,
+    "id": "w108"
+  },
+  {
+    "text": "este",
+    "start": 43.45,
+    "end": 43.74,
+    "id": "w109"
+  },
+  {
+    "text": "nuevo",
+    "start": 43.77,
+    "end": 44.13,
+    "id": "w110"
+  },
+  {
+    "text": "océano",
+    "start": 44.13,
+    "end": 44.59,
+    "id": "w111"
+  },
+  {
+    "text": "podría",
+    "start": 44.59,
+    "end": 44.77,
+    "id": "w112"
+  },
+  {
+    "text": "subir",
+    "start": 44.77,
+    "end": 45.3,
+    "id": "w113"
+  },
+  {
+    "text": "la",
+    "start": 45.3,
+    "end": 45.45,
+    "id": "w114"
+  },
+  {
+    "text": "temperatura",
+    "start": 45.45,
+    "end": 46,
+    "id": "w115"
+  },
+  {
+    "text": "global",
+    "start": 46,
+    "end": 46.5,
+    "id": "w116"
+  },
+  {
+    "text": "entre",
+    "start": 46.58,
+    "end": 46.97,
+    "id": "w117"
+  },
+  {
+    "text": "1,5",
+    "start": 46.99,
+    "end": 47.72,
+    "id": "w118"
+  },
+  {
+    "text": "y",
+    "start": 47.73,
+    "end": 47.82,
+    "id": "w119"
+  },
+  {
+    "text": "2",
+    "start": 47.82,
+    "end": 48.07,
+    "id": "w120"
+  },
+  {
+    "text": "grados,",
+    "start": 48.11,
+    "end": 48.9,
+    "id": "w121"
+  },
+  {
+    "text": "solo",
+    "start": 48.9,
+    "end": 49.19,
+    "id": "w122"
+  },
+  {
+    "text": "por",
+    "start": 49.19,
+    "end": 49.29,
+    "id": "w123"
+  },
+  {
+    "text": "ese",
+    "start": 49.41,
+    "end": 49.42,
+    "id": "w124"
+  },
+  {
+    "text": "cambio.¿Un",
+    "start": 50.04,
+    "end": 50.7,
+    "id": "w125"
+  },
+  {
+    "text": "paraíso?",
+    "start": 50.78,
+    "end": 51.7,
+    "id": "w126"
+  },
+  {
+    "text": "No,",
+    "start": 51.7,
+    "end": 52.1,
+    "id": "w127"
+  },
+  {
+    "text": "sería",
+    "start": 52.1,
+    "end": 52.57,
+    "id": "w128"
+  },
+  {
+    "text": "una",
+    "start": 52.67,
+    "end": 52.93,
+    "id": "w129"
+  },
+  {
+    "text": "catástrofe.¿Preferirías",
+    "start": 52.93,
+    "end": 55.6,
+    "id": "w130"
+  },
+  {
+    "text": "el",
+    "start": 55.6,
+    "end": 55.73,
+    "id": "w131"
+  },
+  {
+    "text": "Sahara",
+    "start": 55.74,
+    "end": 56.14,
+    "id": "w132"
+  },
+  {
+    "text": "como",
+    "start": 56.15,
+    "end": 56.43,
+    "id": "w133"
+  },
+  {
+    "text": "desierto",
+    "start": 56.43,
+    "end": 57.04,
+    "id": "w134"
+  },
+  {
+    "text": "o",
+    "start": 57.04,
+    "end": 57.11,
+    "id": "w135"
+  },
+  {
+    "text": "convertido",
+    "start": 57.11,
+    "end": 57.68,
+    "id": "w136"
+  },
+  {
+    "text": "en",
+    "start": 57.81,
+    "end": 57.96,
+    "id": "w137"
+  },
+  {
+    "text": "océano?",
+    "start": 57.96,
+    "end": 58.64,
+    "id": "w138"
+  },
+  {
+    "text": "Comenta",
+    "start": 58.72,
+    "end": 59.22,
+    "id": "w139"
+  },
+  {
+    "text": "abajo.",
+    "start": 59.22,
+    "end": 59.64,
+    "id": "w140"
+  }
+]

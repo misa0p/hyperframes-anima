@@ -90,10 +90,10 @@
     }
   </style>
   <div id="root" data-composition-id="cta" data-width="1080" data-height="1920">
-    <div id="cta-q" class="clip" data-start="0" data-duration="5" data-track-index="1">
+    <div id="cta-q" class="clip" data-start="0" data-duration="6.2" data-track-index="1">
       <span class="w">¿Preferirías</span> <span class="w">el Sahara…</span>
     </div>
-    <div id="cta-cards" class="clip" data-start="0" data-duration="5" data-track-index="2" data-layout-allow-overlap>
+    <div id="cta-cards" class="clip" data-start="0" data-duration="6.2" data-track-index="2" data-layout-allow-overlap>
       <div id="cta-desert" class="cta-card">
         <svg width="170" height="170" viewBox="0 0 170 170">
           <circle cx="110" cy="58" r="30" fill="#fff4d6" />
@@ -112,19 +112,19 @@
       </div>
       <div id="cta-vs">VS</div>
     </div>
-    <div id="cta-comment" class="clip" data-start="0" data-duration="5" data-track-index="3">
+    <div id="cta-comment" class="clip" data-start="0" data-duration="6.2" data-track-index="3">
       Comenta abajo <span id="cta-arrow">↓</span>
     </div>
   </div>
   <script>
     (function () {
       var tl = gsap.timeline({ paused: true });
-      tl.fromTo("#cta-q .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power4.out", stagger: 0.35 }, 0.1);
-      tl.fromTo("#cta-desert", { opacity: 0, x: -80, rotation: -6 }, { opacity: 1, x: 0, rotation: -2, duration: 0.6, ease: "expo.out" }, 0.8);
-      tl.fromTo("#cta-ocean", { opacity: 0, x: 80, rotation: 6 }, { opacity: 1, x: 0, rotation: 2, duration: 0.6, ease: "expo.out" }, 1.1);
-      tl.fromTo("#cta-vs", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 1.5);
-      tl.fromTo("#cta-comment", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 2.3);
-      tl.fromTo("#cta-arrow", { y: -24 }, { y: 0, duration: 0.5, ease: "expo.out" }, 2.4);
+      tl.fromTo("#cta-q .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power4.out", stagger: 0.85 }, 0.08);
+      tl.fromTo("#cta-desert", { opacity: 0, x: -80, rotation: -6 }, { opacity: 1, x: 0, rotation: -2, duration: 0.6, ease: "expo.out" }, 1.6);
+      tl.fromTo("#cta-ocean", { opacity: 0, x: 80, rotation: 6 }, { opacity: 1, x: 0, rotation: 2, duration: 0.6, ease: "expo.out" }, 2.9);
+      tl.fromTo("#cta-vs", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 2.25);
+      tl.fromTo("#cta-comment", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 4.0);
+      tl.fromTo("#cta-arrow", { y: -24 }, { y: 0, duration: 0.5, ease: "expo.out" }, 4.1);
       window.__timelines["cta"] = tl;
     })();
   </script>

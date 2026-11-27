@@ -46,10 +46,10 @@
   <div id="root" data-composition-id="corriente" data-width="1080" data-height="1920">
     <svg id="corriente-globe" viewBox="0 0 1080 1920" data-layout-ignore></svg>
     <div id="corriente-scrim" data-layout-ignore></div>
-    <div id="corriente-a" class="clip corriente-line" data-start="0" data-duration="5.6" data-track-index="1">
-      <span class="w">Nace una nueva</span> <span class="w corriente-sea">corriente oceánica</span> <span class="w">en pleno corazón</span> <span class="w">de África</span>
+    <div id="corriente-a" class="clip corriente-line" data-start="0" data-duration="4.6" data-track-index="1">
+      <span class="w">Se formaría una nueva</span> <span class="w corriente-sea">corriente oceánica</span> <span class="w">en pleno corazón</span> <span class="w">de África</span>
     </div>
-    <div id="corriente-b" class="clip corriente-line" data-start="5.6" data-duration="5.4" data-track-index="1">
+    <div id="corriente-b" class="clip corriente-line" data-start="4.6" data-duration="3.3" data-track-index="1">
       <span class="w">El clima de</span> <span class="w corriente-danger">medio planeta</span> <span class="w">cambiaría</span> <span class="w">para siempre</span>
     </div>
   </div>
@@ -90,25 +90,28 @@
       draw();
 
       var tl = gsap.timeline({ paused: true });
-      var words = function (sel, at, gap) {
-        tl.fromTo(sel + " .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power4.out", stagger: gap }, at);
+      // each phrase lands word by word on the voiceover
+      var words = function (sel, times) {
+        document.querySelectorAll(sel + " .w").forEach(function (w, i) {
+          tl.fromTo(w, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power4.out" }, times[i]);
+        });
       };
 
       // dive into the sea and let the current run
-      tl.to(cam, { lon: 10, lat: 22, r: 1250, cy: 1040, duration: 1.6, ease: "power3.inOut", onUpdate: draw }, 0);
-      tl.to(flow, { o: 0.9, duration: 0.6, ease: "none", onUpdate: draw }, 0.9);
-      tl.to(flow, { t: 1200, duration: 6.2, ease: "none", onUpdate: draw }, 0);
-      tl.to(cam, { lon: 16, duration: 3.8, ease: "none", onUpdate: draw }, 1.6);
-      words("#corriente-a", 0.2, 0.55);
-      tl.to("#corriente-a", { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power2.in" }, 5.35);
+      tl.to(cam, { lon: 10, lat: 22, r: 1250, cy: 1040, duration: 1.4, ease: "power3.inOut", onUpdate: draw }, 0);
+      tl.to(flow, { o: 0.9, duration: 0.5, ease: "none", onUpdate: draw }, 0.8);
+      tl.to(flow, { t: 1000, duration: 4.9, ease: "none", onUpdate: draw }, 0);
+      tl.to(cam, { lon: 16, duration: 3.0, ease: "none", onUpdate: draw }, 1.4);
+      words("#corriente-a", [0.1, 1.5, 2.9, 3.4]);
+      tl.to("#corriente-a", { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power2.in" }, 4.44);
 
       // pull far back: half of the planet turns red
-      tl.to(flow, { o: 0, duration: 0.5, ease: "none", onUpdate: draw }, 5.4);
-      tl.to(cam, { lon: 0, lat: 12, r: 430, cy: 1110, duration: 1.8, ease: "power3.inOut", onUpdate: draw }, 5.4);
-      tl.to(cam, { half: 1, duration: 1.2, ease: "power2.inOut", onUpdate: draw }, 7.0);
-      tl.to(cam, { lon: -12, duration: 3.8, ease: "none", onUpdate: draw }, 7.2);
-      words("#corriente-b", 5.7, 0.45);
-      tl.to("#corriente-b", { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power2.in" }, 10.75);
+      tl.to(flow, { o: 0, duration: 0.4, ease: "none", onUpdate: draw }, 4.4);
+      tl.to(cam, { lon: 0, lat: 12, r: 430, cy: 1110, duration: 1.5, ease: "power3.inOut", onUpdate: draw }, 4.4);
+      tl.to(cam, { half: 1, duration: 1.0, ease: "power2.inOut", onUpdate: draw }, 5.4);
+      tl.to(cam, { lon: -12, duration: 2.0, ease: "none", onUpdate: draw }, 5.9);
+      words("#corriente-b", [4.7, 5.38, 6.3, 7.05]);
+      tl.to("#corriente-b", { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power2.in" }, 7.72);
       window.__timelines["corriente"] = tl;
     })();
   </script>
