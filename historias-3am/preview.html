@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Historias de las 3 de la mañana</title>
+    <style>
+      :root {
+        --bg: #07080c;
+        --ink: #efe8da;
+        --dim: rgba(239, 232, 218, 0.6);
+        --red: #c8392f;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family:
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+      }
+      header {
+        text-align: center;
+        padding: 40px 16px 8px;
+      }
+      header p {
+        margin: 0;
+        letter-spacing: 0.35em;
+        font-size: 12px;
+        color: var(--dim);
+        text-transform: uppercase;
+      }
+      header h1 {
+        margin: 10px 0 0;
+        font-family: Georgia, serif;
+        font-weight: 700;
+        font-size: clamp(28px, 6vw, 44px);
+      }
+      header .raya {
+        width: 120px;
+        height: 2px;
+        background: var(--red);
+        margin: 18px auto 0;
+      }
+      main {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 32px;
+        justify-content: center;
+        padding: 32px 16px 64px;
+      }
+      article {
+        width: min(360px, 100%);
+      }
+      .ep {
+        color: var(--red);
+        letter-spacing: 0.25em;
+        font-size: 12px;
+        font-weight: 700;
+      }
+      h2 {
+        margin: 6px 0 14px;
+        font-family: Georgia, serif;
+        font-size: 26px;
+      }
+      video {
+        width: 100%;
+        aspect-ratio: 9 / 16;
+        background: #000;
+        border: 1px solid rgba(239, 232, 218, 0.15);
+        display: block;
+      }
+      .desc {
+        margin-top: 14px;
+        font-size: 14px;
+        line-height: 1.55;
+        color: var(--dim);
+      }
+      .desc strong {
+        color: var(--ink);
+      }
+      footer {
+        text-align: center;
+        padding: 0 16px 48px;
+        color: var(--dim);
+        font-style: italic;
+        font-family: Georgia, serif;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <p>Serie de terror · Shorts, Reels y TikTok</p>
+      <h1>Historias de las 3 de la mañana</h1>
+      <div class="raya"></div>
+    </header>
+    <main>
+      <article>
+        <div class="ep">EP. 1</div>
+        <h2>La llamada</h2>
+        <video src="renders/ep1-la-llamada.mp4" controls playsinline preload="metadata"></video>
+        <p class="desc">
+          Mamá me llamó a las 3 de la mañana. No era ella.<br />Aviso: esta historia es
+          <strong>ficción</strong>.<br />¿Tú habrías colgado?
+        </p>
+      </article>
+      <article>
+        <div class="ep">EP. 2</div>
+        <h2>El Charro Negro</h2>
+        <video src="renders/ep2-charro-negro.mp4" controls playsinline preload="metadata"></video>
+        <p class="desc">
+          Si ves un caballo negro en la carretera, no te detengas.<br />Aviso: la leyenda es
+          <strong>tradición popular mexicana</strong>; la historia del abuelo es
+          <strong>ficción</strong>.<br />¿Tú la habrías aceptado?
+        </p>
+      </article>
+    </main>
+    <footer>Mañana, otra historia de las 3 de la mañana.</footer>
+  </body>
+</html>

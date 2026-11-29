@@ -55,3 +55,8 @@ registry/**/*.html linguist-vendored
 examples/docs-reference-project/**/*.wav filter=lfs diff=lfs merge=lfs -text
 
 packages/cli/src/cloud/_gen/** linguist-generated=true
+
+# Serie "Historias de las 3 de la mañana": audio y vídeo en LFS
+historias-3am/**/*.mp3 filter=lfs diff=lfs merge=lfs -text
+historias-3am/**/*.mp4 filter=lfs diff=lfs merge=lfs -text
+historias-3am/**/*.m4a filter=lfs diff=lfs merge=lfs -text

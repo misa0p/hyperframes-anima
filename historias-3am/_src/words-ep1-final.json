@@ -1,0 +1,1479 @@
+[
+  {
+    "text": "Mamá",
+    "start": 0.43,
+    "end": 0.66,
+    "id": "w0",
+    "seg": "hook"
+  },
+  {
+    "text": "me",
+    "start": 0.66,
+    "end": 0.78,
+    "id": "w1",
+    "seg": "hook"
+  },
+  {
+    "text": "llamó",
+    "start": 0.78,
+    "end": 1.08,
+    "id": "w2",
+    "seg": "hook"
+  },
+  {
+    "text": "a",
+    "start": 1.08,
+    "end": 1.2,
+    "id": "w3",
+    "seg": "hook"
+  },
+  {
+    "text": "las",
+    "start": 1.14,
+    "end": 1.32,
+    "id": "w4",
+    "seg": "hook"
+  },
+  {
+    "text": "tres",
+    "start": 1.32,
+    "end": 1.58,
+    "id": "w5",
+    "seg": "hook"
+  },
+  {
+    "text": "de",
+    "start": 1.64,
+    "end": 1.78,
+    "id": "w6",
+    "seg": "hook"
+  },
+  {
+    "text": "la",
+    "start": 1.85,
+    "end": 2.1,
+    "id": "w7",
+    "seg": "hook"
+  },
+  {
+    "text": "mañana,",
+    "start": 2.1,
+    "end": 3.15,
+    "id": "w8",
+    "seg": "hook"
+  },
+  {
+    "text": "no",
+    "start": 3.15,
+    "end": 3.39,
+    "id": "w9",
+    "seg": "hook"
+  },
+  {
+    "text": "era",
+    "start": 3.39,
+    "end": 3.51,
+    "id": "w10",
+    "seg": "hook"
+  },
+  {
+    "text": "ella.",
+    "start": 3.5,
+    "end": 3.75,
+    "id": "w11",
+    "seg": "hook"
+  },
+  {
+    "text": "historias",
+    "start": 4.46,
+    "end": 4.99,
+    "id": "w12",
+    "seg": "title"
+  },
+  {
+    "text": "de",
+    "start": 5.04,
+    "end": 5.17,
+    "id": "w13",
+    "seg": "title"
+  },
+  {
+    "text": "las",
+    "start": 5.17,
+    "end": 5.38,
+    "id": "w14",
+    "seg": "title"
+  },
+  {
+    "text": "tres",
+    "start": 5.38,
+    "end": 5.66,
+    "id": "w15",
+    "seg": "title"
+  },
+  {
+    "text": "de",
+    "start": 5.66,
+    "end": 5.8,
+    "id": "w16",
+    "seg": "title"
+  },
+  {
+    "text": "la",
+    "start": 5.8,
+    "end": 5.93,
+    "id": "w17",
+    "seg": "title"
+  },
+  {
+    "text": "mañana,",
+    "start": 5.93,
+    "end": 6.63,
+    "id": "w18",
+    "seg": "title"
+  },
+  {
+    "text": "episodio",
+    "start": 6.81,
+    "end": 7.55,
+    "id": "w19",
+    "seg": "title"
+  },
+  {
+    "text": "uno,",
+    "start": 7.55,
+    "end": 7.92,
+    "id": "w20",
+    "seg": "title"
+  },
+  {
+    "text": "la",
+    "start": 8.14,
+    "end": 8.26,
+    "id": "w21",
+    "seg": "title"
+  },
+  {
+    "text": "llamada.",
+    "start": 8.23,
+    "end": 9.1,
+    "id": "w22",
+    "seg": "title"
+  },
+  {
+    "text": "Vivo",
+    "start": 9.57,
+    "end": 9.69,
+    "id": "w23",
+    "seg": "story"
+  },
+  {
+    "text": "solo",
+    "start": 10.2,
+    "end": 10.32,
+    "id": "w24",
+    "seg": "story"
+  },
+  {
+    "text": "desde",
+    "start": 10.25,
+    "end": 10.67,
+    "id": "w25",
+    "seg": "story"
+  },
+  {
+    "text": "hace",
+    "start": 10.67,
+    "end": 10.89,
+    "id": "w26",
+    "seg": "story"
+  },
+  {
+    "text": "un",
+    "start": 11.18,
+    "end": 11.3,
+    "id": "w27",
+    "seg": "story"
+  },
+  {
+    "text": "año,",
+    "start": 11.18,
+    "end": 11.59,
+    "id": "w28",
+    "seg": "story"
+  },
+  {
+    "text": "mi",
+    "start": 11.59,
+    "end": 11.76,
+    "id": "w29",
+    "seg": "story"
+  },
+  {
+    "text": "madre",
+    "start": 11.91,
+    "end": 12.22,
+    "id": "w30",
+    "seg": "story"
+  },
+  {
+    "text": "nunca",
+    "start": 12.22,
+    "end": 12.58,
+    "id": "w31",
+    "seg": "story"
+  },
+  {
+    "text": "llama",
+    "start": 12.58,
+    "end": 13.07,
+    "id": "w32",
+    "seg": "story"
+  },
+  {
+    "text": "de",
+    "start": 13.07,
+    "end": 13.26,
+    "id": "w33",
+    "seg": "story"
+  },
+  {
+    "text": "noche,",
+    "start": 13.27,
+    "end": 13.94,
+    "id": "w34",
+    "seg": "story"
+  },
+  {
+    "text": "se",
+    "start": 14.0,
+    "end": 14.12,
+    "id": "w35",
+    "seg": "story"
+  },
+  {
+    "text": "acuesta",
+    "start": 14.09,
+    "end": 14.63,
+    "id": "w36",
+    "seg": "story"
+  },
+  {
+    "text": "a",
+    "start": 14.63,
+    "end": 14.75,
+    "id": "w37",
+    "seg": "story"
+  },
+  {
+    "text": "las",
+    "start": 14.7,
+    "end": 14.93,
+    "id": "w38",
+    "seg": "story"
+  },
+  {
+    "text": "diez,",
+    "start": 14.93,
+    "end": 15.39,
+    "id": "w39",
+    "seg": "story"
+  },
+  {
+    "text": "pero",
+    "start": 15.39,
+    "end": 15.7,
+    "id": "w40",
+    "seg": "story"
+  },
+  {
+    "text": "vi",
+    "start": 15.7,
+    "end": 15.82,
+    "id": "w41",
+    "seg": "story"
+  },
+  {
+    "text": "su",
+    "start": 16.0,
+    "end": 16.12,
+    "id": "w42",
+    "seg": "story"
+  },
+  {
+    "text": "nombre",
+    "start": 16.35,
+    "end": 16.47,
+    "id": "w43",
+    "seg": "story"
+  },
+  {
+    "text": "en",
+    "start": 16.47,
+    "end": 16.62,
+    "id": "w44",
+    "seg": "story"
+  },
+  {
+    "text": "la",
+    "start": 16.62,
+    "end": 16.77,
+    "id": "w45",
+    "seg": "story"
+  },
+  {
+    "text": "pantalla",
+    "start": 16.77,
+    "end": 17.22,
+    "id": "w46",
+    "seg": "story"
+  },
+  {
+    "text": "y",
+    "start": 17.47,
+    "end": 17.59,
+    "id": "w47",
+    "seg": "story"
+  },
+  {
+    "text": "contesté.",
+    "start": 17.76,
+    "end": 18.45,
+    "id": "w48",
+    "seg": "story"
+  },
+  {
+    "text": "Era",
+    "start": 18.45,
+    "end": 18.57,
+    "id": "w49",
+    "seg": "story"
+  },
+  {
+    "text": "su",
+    "start": 18.56,
+    "end": 19.06,
+    "id": "w50",
+    "seg": "story"
+  },
+  {
+    "text": "voz,",
+    "start": 19.42,
+    "end": 19.66,
+    "id": "w51",
+    "seg": "story"
+  },
+  {
+    "text": "exacta.",
+    "start": 19.66,
+    "end": 20.58,
+    "id": "w52",
+    "seg": "story"
+  },
+  {
+    "text": "Hijo,",
+    "start": 20.64,
+    "end": 21.17,
+    "id": "w53",
+    "seg": "story"
+  },
+  {
+    "text": "¿estás",
+    "start": 21.22,
+    "end": 21.84,
+    "id": "w54",
+    "seg": "story"
+  },
+  {
+    "text": "despierto?",
+    "start": 21.84,
+    "end": 23.1,
+    "id": "w55",
+    "seg": "story"
+  },
+  {
+    "text": "Le",
+    "start": 23.11,
+    "end": 23.32,
+    "id": "w56",
+    "seg": "story"
+  },
+  {
+    "text": "dije",
+    "start": 23.32,
+    "end": 23.74,
+    "id": "w57",
+    "seg": "story"
+  },
+  {
+    "text": "que",
+    "start": 23.74,
+    "end": 23.88,
+    "id": "w58",
+    "seg": "story"
+  },
+  {
+    "text": "sí,",
+    "start": 24.05,
+    "end": 24.48,
+    "id": "w59",
+    "seg": "story"
+  },
+  {
+    "text": "me",
+    "start": 24.48,
+    "end": 24.68,
+    "id": "w60",
+    "seg": "story"
+  },
+  {
+    "text": "pidió",
+    "start": 24.69,
+    "end": 25.11,
+    "id": "w61",
+    "seg": "story"
+  },
+  {
+    "text": "que",
+    "start": 25.54,
+    "end": 25.66,
+    "id": "w62",
+    "seg": "story"
+  },
+  {
+    "text": "no",
+    "start": 25.54,
+    "end": 25.75,
+    "id": "w63",
+    "seg": "story"
+  },
+  {
+    "text": "encendiera",
+    "start": 26.07,
+    "end": 26.81,
+    "id": "w64",
+    "seg": "story"
+  },
+  {
+    "text": "la",
+    "start": 26.81,
+    "end": 27.02,
+    "id": "w65",
+    "seg": "story"
+  },
+  {
+    "text": "luz.",
+    "start": 27.02,
+    "end": 27.66,
+    "id": "w66",
+    "seg": "story"
+  },
+  {
+    "text": "Pensé",
+    "start": 27.66,
+    "end": 28.3,
+    "id": "w67",
+    "seg": "story"
+  },
+  {
+    "text": "que",
+    "start": 28.3,
+    "end": 28.42,
+    "id": "w68",
+    "seg": "story"
+  },
+  {
+    "text": "le",
+    "start": 28.5,
+    "end": 28.62,
+    "id": "w69",
+    "seg": "story"
+  },
+  {
+    "text": "pasaba",
+    "start": 28.6,
+    "end": 28.86,
+    "id": "w70",
+    "seg": "story"
+  },
+  {
+    "text": "algo,",
+    "start": 28.92,
+    "end": 29.37,
+    "id": "w71",
+    "seg": "story"
+  },
+  {
+    "text": "le",
+    "start": 29.37,
+    "end": 29.54,
+    "id": "w72",
+    "seg": "story"
+  },
+  {
+    "text": "pregunté",
+    "start": 29.54,
+    "end": 30.21,
+    "id": "w73",
+    "seg": "story"
+  },
+  {
+    "text": "qué",
+    "start": 30.21,
+    "end": 30.46,
+    "id": "w74",
+    "seg": "story"
+  },
+  {
+    "text": "ocurría",
+    "start": 30.46,
+    "end": 31.05,
+    "id": "w75",
+    "seg": "story"
+  },
+  {
+    "text": "y",
+    "start": 31.05,
+    "end": 31.17,
+    "id": "w76",
+    "seg": "story"
+  },
+  {
+    "text": "no",
+    "start": 31.27,
+    "end": 31.39,
+    "id": "w77",
+    "seg": "story"
+  },
+  {
+    "text": "respondió,",
+    "start": 31.3,
+    "end": 32.15,
+    "id": "w78",
+    "seg": "story"
+  },
+  {
+    "text": "solo",
+    "start": 32.57,
+    "end": 32.69,
+    "id": "w79",
+    "seg": "story"
+  },
+  {
+    "text": "respiraba.",
+    "start": 32.68,
+    "end": 33.4,
+    "id": "w80",
+    "seg": "story"
+  },
+  {
+    "text": "Luego",
+    "start": 33.49,
+    "end": 34.26,
+    "id": "w81",
+    "seg": "story"
+  },
+  {
+    "text": "dijo",
+    "start": 34.39,
+    "end": 34.74,
+    "id": "w82",
+    "seg": "story"
+  },
+  {
+    "text": "mi",
+    "start": 34.74,
+    "end": 34.98,
+    "id": "w83",
+    "seg": "story"
+  },
+  {
+    "text": "nombre",
+    "start": 34.98,
+    "end": 35.69,
+    "id": "w84",
+    "seg": "story"
+  },
+  {
+    "text": "completo,",
+    "start": 35.69,
+    "end": 36.66,
+    "id": "w85",
+    "seg": "story"
+  },
+  {
+    "text": "como",
+    "start": 36.72,
+    "end": 36.86,
+    "id": "w86",
+    "seg": "story"
+  },
+  {
+    "text": "cuando",
+    "start": 36.93,
+    "end": 37.34,
+    "id": "w87",
+    "seg": "story"
+  },
+  {
+    "text": "estoy",
+    "start": 37.34,
+    "end": 37.68,
+    "id": "w88",
+    "seg": "story"
+  },
+  {
+    "text": "en",
+    "start": 37.68,
+    "end": 37.8,
+    "id": "w89",
+    "seg": "story"
+  },
+  {
+    "text": "problemas.",
+    "start": 37.82,
+    "end": 38.49,
+    "id": "w90",
+    "seg": "story"
+  },
+  {
+    "text": "Me",
+    "start": 38.75,
+    "end": 38.87,
+    "id": "w91",
+    "seg": "story"
+  },
+  {
+    "text": "preguntó",
+    "start": 39.07,
+    "end": 39.29,
+    "id": "w92",
+    "seg": "story"
+  },
+  {
+    "text": "si",
+    "start": 39.29,
+    "end": 39.42,
+    "id": "w93",
+    "seg": "story"
+  },
+  {
+    "text": "la",
+    "start": 39.42,
+    "end": 39.55,
+    "id": "w94",
+    "seg": "story"
+  },
+  {
+    "text": "ventana",
+    "start": 39.55,
+    "end": 39.95,
+    "id": "w95",
+    "seg": "story"
+  },
+  {
+    "text": "estaba",
+    "start": 40.43,
+    "end": 40.55,
+    "id": "w96",
+    "seg": "story"
+  },
+  {
+    "text": "cerrada,",
+    "start": 40.49,
+    "end": 41.14,
+    "id": "w97",
+    "seg": "story"
+  },
+  {
+    "text": "lo",
+    "start": 41.14,
+    "end": 41.26,
+    "id": "w98",
+    "seg": "story"
+  },
+  {
+    "text": "estaba.",
+    "start": 41.3,
+    "end": 42.34,
+    "id": "w99",
+    "seg": "story"
+  },
+  {
+    "text": "Me",
+    "start": 42.34,
+    "end": 43.22,
+    "id": "w100",
+    "seg": "story"
+  },
+  {
+    "text": "preguntó",
+    "start": 43.22,
+    "end": 43.62,
+    "id": "w101",
+    "seg": "story"
+  },
+  {
+    "text": "si",
+    "start": 43.68,
+    "end": 43.8,
+    "id": "w102",
+    "seg": "story"
+  },
+  {
+    "text": "había",
+    "start": 43.75,
+    "end": 44.07,
+    "id": "w103",
+    "seg": "story"
+  },
+  {
+    "text": "cerrado",
+    "start": 44.07,
+    "end": 44.48,
+    "id": "w104",
+    "seg": "story"
+  },
+  {
+    "text": "con",
+    "start": 44.55,
+    "end": 44.71,
+    "id": "w105",
+    "seg": "story"
+  },
+  {
+    "text": "llave",
+    "start": 44.71,
+    "end": 45.03,
+    "id": "w106",
+    "seg": "story"
+  },
+  {
+    "text": "el",
+    "start": 45.03,
+    "end": 45.15,
+    "id": "w107",
+    "seg": "story"
+  },
+  {
+    "text": "cuarto,",
+    "start": 45.15,
+    "end": 45.68,
+    "id": "w108",
+    "seg": "story"
+  },
+  {
+    "text": "lo",
+    "start": 45.68,
+    "end": 45.81,
+    "id": "w109",
+    "seg": "story"
+  },
+  {
+    "text": "había",
+    "start": 46.03,
+    "end": 46.15,
+    "id": "w110",
+    "seg": "story"
+  },
+  {
+    "text": "hecho.",
+    "start": 46.15,
+    "end": 46.7,
+    "id": "w111",
+    "seg": "story"
+  },
+  {
+    "text": "Entonces",
+    "start": 46.7,
+    "end": 47.55,
+    "id": "w112",
+    "seg": "story"
+  },
+  {
+    "text": "empezó",
+    "start": 47.55,
+    "end": 48.15,
+    "id": "w113",
+    "seg": "story"
+  },
+  {
+    "text": "a",
+    "start": 48.28,
+    "end": 48.4,
+    "id": "w114",
+    "seg": "story"
+  },
+  {
+    "text": "describir",
+    "start": 48.92,
+    "end": 49.26,
+    "id": "w115",
+    "seg": "story"
+  },
+  {
+    "text": "mi",
+    "start": 49.26,
+    "end": 49.39,
+    "id": "w116",
+    "seg": "story"
+  },
+  {
+    "text": "cuarto,",
+    "start": 49.39,
+    "end": 49.78,
+    "id": "w117",
+    "seg": "story"
+  },
+  {
+    "text": "la",
+    "start": 49.84,
+    "end": 49.96,
+    "id": "w118",
+    "seg": "story"
+  },
+  {
+    "text": "cama,",
+    "start": 49.96,
+    "end": 50.49,
+    "id": "w119",
+    "seg": "story"
+  },
+  {
+    "text": "el",
+    "start": 50.49,
+    "end": 50.66,
+    "id": "w120",
+    "seg": "story"
+  },
+  {
+    "text": "armario",
+    "start": 50.71,
+    "end": 51.29,
+    "id": "w121",
+    "seg": "story"
+  },
+  {
+    "text": "entreabierto,",
+    "start": 51.29,
+    "end": 52.52,
+    "id": "w122",
+    "seg": "story"
+  },
+  {
+    "text": "la",
+    "start": 52.52,
+    "end": 52.7,
+    "id": "w123",
+    "seg": "story"
+  },
+  {
+    "text": "camiseta",
+    "start": 52.7,
+    "end": 53.4,
+    "id": "w124",
+    "seg": "story"
+  },
+  {
+    "text": "en",
+    "start": 53.58,
+    "end": 53.7,
+    "id": "w125",
+    "seg": "story"
+  },
+  {
+    "text": "la",
+    "start": 53.61,
+    "end": 53.76,
+    "id": "w126",
+    "seg": "story"
+  },
+  {
+    "text": "silla.",
+    "start": 53.76,
+    "end": 54.32,
+    "id": "w127",
+    "seg": "story"
+  },
+  {
+    "text": "Todo",
+    "start": 54.82,
+    "end": 54.94,
+    "id": "w128",
+    "seg": "story"
+  },
+  {
+    "text": "era",
+    "start": 54.82,
+    "end": 55.09,
+    "id": "w129",
+    "seg": "story"
+  },
+  {
+    "text": "cierto,",
+    "start": 55.31,
+    "end": 55.9,
+    "id": "w130",
+    "seg": "story"
+  },
+  {
+    "text": "demasiado",
+    "start": 55.9,
+    "end": 57.09,
+    "id": "w131",
+    "seg": "story"
+  },
+  {
+    "text": "cierto,",
+    "start": 57.09,
+    "end": 57.58,
+    "id": "w132",
+    "seg": "story"
+  },
+  {
+    "text": "y",
+    "start": 57.64,
+    "end": 57.76,
+    "id": "w133",
+    "seg": "story"
+  },
+  {
+    "text": "cada",
+    "start": 57.66,
+    "end": 57.98,
+    "id": "w134",
+    "seg": "story"
+  },
+  {
+    "text": "frase",
+    "start": 57.98,
+    "end": 58.38,
+    "id": "w135",
+    "seg": "story"
+  },
+  {
+    "text": "la",
+    "start": 58.38,
+    "end": 58.54,
+    "id": "w136",
+    "seg": "story"
+  },
+  {
+    "text": "decía",
+    "start": 58.54,
+    "end": 58.94,
+    "id": "w137",
+    "seg": "story"
+  },
+  {
+    "text": "un",
+    "start": 58.94,
+    "end": 59.1,
+    "id": "w138",
+    "seg": "story"
+  },
+  {
+    "text": "poco",
+    "start": 59.1,
+    "end": 59.39,
+    "id": "w139",
+    "seg": "story"
+  },
+  {
+    "text": "más",
+    "start": 59.39,
+    "end": 59.51,
+    "id": "w140",
+    "seg": "story"
+  },
+  {
+    "text": "cerca",
+    "start": 59.99,
+    "end": 60.11,
+    "id": "w141",
+    "seg": "story"
+  },
+  {
+    "text": "del",
+    "start": 60.11,
+    "end": 60.3,
+    "id": "w142",
+    "seg": "story"
+  },
+  {
+    "text": "teléfono,",
+    "start": 60.3,
+    "end": 61.1,
+    "id": "w143",
+    "seg": "story"
+  },
+  {
+    "text": "como",
+    "start": 61.4,
+    "end": 61.52,
+    "id": "w144",
+    "seg": "story"
+  },
+  {
+    "text": "si",
+    "start": 61.42,
+    "end": 61.58,
+    "id": "w145",
+    "seg": "story"
+  },
+  {
+    "text": "caminara",
+    "start": 61.58,
+    "end": 62.11,
+    "id": "w146",
+    "seg": "story"
+  },
+  {
+    "text": "hacia",
+    "start": 62.62,
+    "end": 62.74,
+    "id": "w147",
+    "seg": "story"
+  },
+  {
+    "text": "mí.",
+    "start": 62.62,
+    "end": 63.06,
+    "id": "w148",
+    "seg": "story"
+  },
+  {
+    "text": "Colgué,",
+    "start": 63.12,
+    "end": 63.74,
+    "id": "w149",
+    "seg": "story"
+  },
+  {
+    "text": "con",
+    "start": 63.74,
+    "end": 63.99,
+    "id": "w150",
+    "seg": "story"
+  },
+  {
+    "text": "las",
+    "start": 64.0,
+    "end": 64.26,
+    "id": "w151",
+    "seg": "story"
+  },
+  {
+    "text": "manos",
+    "start": 64.26,
+    "end": 64.69,
+    "id": "w152",
+    "seg": "story"
+  },
+  {
+    "text": "temblando,",
+    "start": 64.69,
+    "end": 65.63,
+    "id": "w153",
+    "seg": "story"
+  },
+  {
+    "text": "llamé",
+    "start": 65.63,
+    "end": 66.06,
+    "id": "w154",
+    "seg": "story"
+  },
+  {
+    "text": "al",
+    "start": 66.06,
+    "end": 66.23,
+    "id": "w155",
+    "seg": "story"
+  },
+  {
+    "text": "número",
+    "start": 66.23,
+    "end": 66.37,
+    "id": "w156",
+    "seg": "story"
+  },
+  {
+    "text": "de",
+    "start": 66.88,
+    "end": 67.0,
+    "id": "w157",
+    "seg": "story"
+  },
+  {
+    "text": "verdad",
+    "start": 66.92,
+    "end": 67.44,
+    "id": "w158",
+    "seg": "story"
+  },
+  {
+    "text": "de",
+    "start": 67.44,
+    "end": 67.57,
+    "id": "w159",
+    "seg": "story"
+  },
+  {
+    "text": "mi",
+    "start": 67.78,
+    "end": 67.9,
+    "id": "w160",
+    "seg": "story"
+  },
+  {
+    "text": "madre,",
+    "start": 67.78,
+    "end": 68.5,
+    "id": "w161",
+    "seg": "story"
+  },
+  {
+    "text": "contestó",
+    "start": 68.59,
+    "end": 69.66,
+    "id": "w162",
+    "seg": "story"
+  },
+  {
+    "text": "dormida.",
+    "start": 69.66,
+    "end": 70.1,
+    "id": "w163",
+    "seg": "story"
+  },
+  {
+    "text": "Hijo,",
+    "start": 70.16,
+    "end": 70.59,
+    "id": "w164",
+    "seg": "story"
+  },
+  {
+    "text": "¿qué",
+    "start": 70.59,
+    "end": 70.92,
+    "id": "w165",
+    "seg": "story"
+  },
+  {
+    "text": "pasa?",
+    "start": 70.92,
+    "end": 71.5,
+    "id": "w166",
+    "seg": "story"
+  },
+  {
+    "text": "Mi",
+    "start": 71.5,
+    "end": 71.66,
+    "id": "w167",
+    "seg": "story"
+  },
+  {
+    "text": "teléfono",
+    "start": 71.66,
+    "end": 72.32,
+    "id": "w168",
+    "seg": "story"
+  },
+  {
+    "text": "está",
+    "start": 72.51,
+    "end": 72.65,
+    "id": "w169",
+    "seg": "story"
+  },
+  {
+    "text": "apagado",
+    "start": 72.65,
+    "end": 73.22,
+    "id": "w170",
+    "seg": "story"
+  },
+  {
+    "text": "desde",
+    "start": 73.22,
+    "end": 73.39,
+    "id": "w171",
+    "seg": "story"
+  },
+  {
+    "text": "las",
+    "start": 73.89,
+    "end": 74.01,
+    "id": "w172",
+    "seg": "story"
+  },
+  {
+    "text": "diez.",
+    "start": 73.93,
+    "end": 74.46,
+    "id": "w173",
+    "seg": "story"
+  },
+  {
+    "text": "Le",
+    "start": 74.46,
+    "end": 74.61,
+    "id": "w174",
+    "seg": "story"
+  },
+  {
+    "text": "dije",
+    "start": 74.61,
+    "end": 74.73,
+    "id": "w175",
+    "seg": "story"
+  },
+  {
+    "text": "que",
+    "start": 74.72,
+    "end": 75.21,
+    "id": "w176",
+    "seg": "story"
+  },
+  {
+    "text": "no",
+    "start": 75.21,
+    "end": 75.37,
+    "id": "w177",
+    "seg": "story"
+  },
+  {
+    "text": "pasaba",
+    "start": 75.62,
+    "end": 75.87,
+    "id": "w178",
+    "seg": "story"
+  },
+  {
+    "text": "nada.",
+    "start": 75.87,
+    "end": 76.57,
+    "id": "w179",
+    "seg": "story"
+  },
+  {
+    "text": "Miré",
+    "start": 78.56,
+    "end": 78.82,
+    "id": "w180",
+    "seg": "story"
+  },
+  {
+    "text": "mi",
+    "start": 78.82,
+    "end": 78.98,
+    "id": "w181",
+    "seg": "story"
+  },
+  {
+    "text": "pantalla.",
+    "start": 78.98,
+    "end": 79.84,
+    "id": "w182",
+    "seg": "story"
+  },
+  {
+    "text": "La",
+    "start": 79.84,
+    "end": 80.0,
+    "id": "w183",
+    "seg": "story"
+  },
+  {
+    "text": "otra",
+    "start": 80.0,
+    "end": 80.31,
+    "id": "w184",
+    "seg": "story"
+  },
+  {
+    "text": "llamada",
+    "start": 80.31,
+    "end": 80.87,
+    "id": "w185",
+    "seg": "story"
+  },
+  {
+    "text": "seguía",
+    "start": 80.91,
+    "end": 81.34,
+    "id": "w186",
+    "seg": "story"
+  },
+  {
+    "text": "abierta.",
+    "start": 81.34,
+    "end": 82.18,
+    "id": "w187",
+    "seg": "story"
+  },
+  {
+    "text": "El",
+    "start": 82.32,
+    "end": 82.5,
+    "id": "w188",
+    "seg": "story"
+  },
+  {
+    "text": "contador",
+    "start": 82.5,
+    "end": 83.78,
+    "id": "w189",
+    "seg": "story"
+  },
+  {
+    "text": "marcaba",
+    "start": 84.03,
+    "end": 84.23,
+    "id": "w190",
+    "seg": "story"
+  },
+  {
+    "text": "tres",
+    "start": 84.23,
+    "end": 84.5,
+    "id": "w191",
+    "seg": "story"
+  },
+  {
+    "text": "horas,",
+    "start": 84.5,
+    "end": 84.86,
+    "id": "w192",
+    "seg": "story"
+  },
+  {
+    "text": "yo",
+    "start": 84.92,
+    "end": 85.04,
+    "id": "w193",
+    "seg": "story"
+  },
+  {
+    "text": "había",
+    "start": 85.02,
+    "end": 85.42,
+    "id": "w194",
+    "seg": "story"
+  },
+  {
+    "text": "contestado",
+    "start": 85.42,
+    "end": 86.23,
+    "id": "w195",
+    "seg": "story"
+  },
+  {
+    "text": "hace",
+    "start": 86.23,
+    "end": 86.55,
+    "id": "w196",
+    "seg": "story"
+  },
+  {
+    "text": "un",
+    "start": 86.55,
+    "end": 86.68,
+    "id": "w197",
+    "seg": "story"
+  },
+  {
+    "text": "minuto.",
+    "start": 86.95,
+    "end": 87.43,
+    "id": "w198",
+    "seg": "story"
+  },
+  {
+    "text": "¿Tú",
+    "start": 87.43,
+    "end": 87.64,
+    "id": "w199",
+    "seg": "story"
+  },
+  {
+    "text": "habrías",
+    "start": 87.67,
+    "end": 88.15,
+    "id": "w200",
+    "seg": "story"
+  },
+  {
+    "text": "colgado?",
+    "start": 88.47,
+    "end": 89.1,
+    "id": "w201",
+    "seg": "story"
+  },
+  {
+    "text": "Mañana,",
+    "start": 89.1,
+    "end": 90.42,
+    "id": "w202",
+    "seg": "story"
+  },
+  {
+    "text": "otra",
+    "start": 90.42,
+    "end": 90.79,
+    "id": "w203",
+    "seg": "story"
+  },
+  {
+    "text": "historia",
+    "start": 90.83,
+    "end": 91.65,
+    "id": "w204",
+    "seg": "story"
+  },
+  {
+    "text": "de",
+    "start": 91.65,
+    "end": 91.78,
+    "id": "w205",
+    "seg": "story"
+  },
+  {
+    "text": "las",
+    "start": 91.78,
+    "end": 91.95,
+    "id": "w206",
+    "seg": "story"
+  },
+  {
+    "text": "tres",
+    "start": 91.95,
+    "end": 92.18,
+    "id": "w207",
+    "seg": "story"
+  },
+  {
+    "text": "de",
+    "start": 92.18,
+    "end": 92.3,
+    "id": "w208",
+    "seg": "story"
+  },
+  {
+    "text": "la",
+    "start": 92.42,
+    "end": 92.54,
+    "id": "w209",
+    "seg": "story"
+  },
+  {
+    "text": "mañana.",
+    "start": 92.78,
+    "end": 92.9,
+    "id": "w210",
+    "seg": "story"
+  }
+]

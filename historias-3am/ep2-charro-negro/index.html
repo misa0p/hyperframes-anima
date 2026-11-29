@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="es" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Historias de las 3 de la mañana · Ep. 2: El Charro Negro</title>
+    <script src="assets/lib/gsap.min.js"></script>
+    <script src="assets/lib/three.min.js"></script>
+    <script src="assets/lib/noche3d.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #000;
+      }
+      #fondo {
+        position: absolute;
+        inset: 0;
+        background: #05070c;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="102.0"
+      data-width="1080"
+      data-height="1920"
+    >
+      <div id="fondo"></div>
+      <div
+        id="mundo"
+        data-composition-id="mundo"
+        data-composition-src="compositions/mundo.html"
+        data-start="0"
+        data-duration="102.0"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div
+        id="rotulos"
+        data-composition-id="rotulos"
+        data-composition-src="compositions/rotulos.html"
+        data-start="0"
+        data-duration="102.0"
+        data-track-index="2"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 3"
+      ></div>
+      <div
+        id="subtitulos"
+        data-composition-id="subtitulos"
+        data-composition-src="compositions/subtitulos.html"
+        data-start="0"
+        data-duration="102.0"
+        data-track-index="3"
+        data-track-kind="captions"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 4"
+      ></div>
+      <audio
+        id="voz"
+        src="assets/audio/voz.wav"
+        data-start="0"
+        data-duration="101.65"
+        data-track-index="5"
+        data-volume="1"
+      ></audio>
+      <audio
+        id="sfx-sello"
+        src="assets/audio/sello-3am.wav"
+        data-start="0.0"
+        data-duration="8.5"
+        data-track-index="6"
+        data-volume="0.5"
+        data-fade-out="1.5"
+      ></audio>
+      <audio
+        id="sfx-drone"
+        src="assets/audio/drone.wav"
+        data-start="0.0"
+        data-duration="102.0"
+        data-track-index="7"
+        data-volume="0.09"
+        data-fade-in="2"
+        data-fade-out="3"
+      ></audio>
+      <audio
+        id="sfx-viento"
+        src="assets/audio/viento.wav"
+        data-start="0.0"
+        data-duration="102.0"
+        data-track-index="8"
+        data-volume="0.16"
+        data-fade-in="2"
+        data-fade-out="3"
+      ></audio>
+      <audio
+        id="sfx-herr-ini"
+        src="assets/audio/herraduras.wav"
+        data-start="0.0"
+        data-duration="4.4"
+        data-track-index="9"
+        data-volume="0.35"
+        data-fade-in="0.3"
+        data-fade-out="1.2"
+      ></audio>
+      <audio
+        id="sfx-swoosh-titulo"
+        src="assets/audio/whoosh-cinematic.mp3"
+        data-start="4.2"
+        data-duration="2.5"
+        data-track-index="10"
+        data-volume="0.35"
+        data-fade-out="0.5"
+      ></audio>
+      <audio
+        id="sfx-grillos"
+        src="assets/audio/grillos.wav"
+        data-start="27.6"
+        data-duration="11.4"
+        data-track-index="6"
+        data-volume="0.13"
+        data-fade-in="2"
+        data-fade-out="0.15"
+      ></audio>
+      <audio
+        id="sfx-herr-1"
+        src="assets/audio/herraduras.wav"
+        data-start="41.0"
+        data-duration="12.0"
+        data-track-index="6"
+        data-volume="0.45"
+        data-fade-in="2"
+        data-fade-out="0.5"
+      ></audio>
+      <audio
+        id="sfx-golpe-cascos"
+        src="assets/audio/impact-bass-2.mp3"
+        data-start="44.3"
+        data-duration="2.5"
+        data-track-index="9"
+        data-volume="0.5"
+        data-fade-out="0.5"
+      ></audio>
+      <audio
+        id="sfx-herr-2"
+        src="assets/audio/herraduras.wav"
+        data-start="52.8"
+        data-duration="12.0"
+        data-track-index="9"
+        data-volume="0.5"
+        data-fade-in="0.5"
+        data-fade-out="0.5"
+      ></audio>
+      <audio
+        id="sfx-resoplido-1"
+        src="assets/audio/resoplido.wav"
+        data-start="62.2"
+        data-duration="1.6"
+        data-track-index="6"
+        data-volume="0.45"
+        data-fade-out="0.2"
+      ></audio>
+      <audio
+        id="sfx-resoplido-2"
+        src="assets/audio/resoplido.wav"
+        data-start="63.7"
+        data-duration="1.6"
+        data-track-index="10"
+        data-volume="0.35"
+        data-fade-out="0.2"
+      ></audio>
+      <audio
+        id="sfx-herr-3"
+        src="assets/audio/herraduras.wav"
+        data-start="64.6"
+        data-duration="7.4"
+        data-track-index="6"
+        data-volume="0.45"
+        data-fade-in="0.3"
+        data-fade-out="3"
+      ></audio>
+      <audio
+        id="sfx-golpe-bolsillo"
+        src="assets/audio/golpe-bolsillo.wav"
+        data-start="65.95"
+        data-duration="0.8"
+        data-track-index="9"
+        data-volume="0.8"
+        data-fade-out="0.1"
+      ></audio>
+      <audio
+        id="sfx-golpe-giro"
+        src="assets/audio/impact-bass-1.mp3"
+        data-start="82.3"
+        data-duration="2.1"
+        data-track-index="6"
+        data-volume="0.55"
+        data-fade-out="1"
+      ></audio>
+      <audio
+        id="sfx-moneda"
+        src="assets/audio/moneda.wav"
+        data-start="84.6"
+        data-duration="2.5"
+        data-track-index="6"
+        data-volume="0.35"
+        data-fade-out="0.5"
+      ></audio>
+      <audio
+        id="sfx-herr-fin"
+        src="assets/audio/herraduras.wav"
+        data-start="96.4"
+        data-duration="5.6"
+        data-track-index="6"
+        data-volume="0.35"
+        data-fade-in="1"
+        data-fade-out="2"
+      ></audio>
+      <audio
+        id="sfx-sello-fin"
+        src="assets/audio/sello-3am.wav"
+        data-start="96.3"
+        data-duration="5.7"
+        data-track-index="9"
+        data-volume="0.35"
+        data-fade-out="2"
+      ></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

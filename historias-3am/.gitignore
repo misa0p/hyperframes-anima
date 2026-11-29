@@ -1,0 +1,7 @@
+# artefactos locales de HyperFrames y del render
+.hyperframes/
+renders/work-*/
+renders/.*
+renders/*.log
+# audio sin comprimir (se versiona la copia comprimida)
+*.wav
