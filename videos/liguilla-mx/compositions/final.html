@@ -1,0 +1,183 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #fi-glow {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      background: radial-gradient(circle at 50% 45%, rgba(245, 197, 66, 0.42) 0%, rgba(245, 197, 66, 0.08) 45%, rgba(245, 197, 66, 0) 70%);
+    }
+    .fi-trophy {
+      position: absolute;
+      left: 340px;
+      width: 400px;
+      height: 460px;
+    }
+    #fi-clock {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 220px;
+      line-height: 1;
+      color: #ffffff;
+    }
+    .fi-pk {
+      position: absolute;
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      border: 5px solid rgba(255, 255, 255, 0.4);
+    }
+    .fi-pk.g {
+      background: #22c57e;
+      border-color: #22c57e;
+    }
+    .fi-pk.m {
+      background: #ff5a4e;
+      border-color: #ff5a4e;
+    }
+    .fi-side {
+      position: absolute;
+      left: 150px;
+      width: 120px;
+      font-family: "Inter", sans-serif;
+      font-weight: 900;
+      font-size: 32px;
+      color: #fff;
+    }
+  </style>
+  <div id="root" data-composition-id="final" data-width="1080" data-height="1920">
+    <div id="fi-glow" data-layout-ignore></div>
+
+    <!-- 77.1–80.4 s -->
+    <div id="fi-a" class="clip t-block" data-start="0" data-duration="3.6" data-track-index="1" style="top: 300px">
+      <div class="t-kicker"><span class="w">Pero llegamos a la</span></div>
+      <div class="t-big" style="font-size: 120px"><span class="w c-gold">Final</span></div>
+      <div class="t-kicker" style="margin-top: 10px"><span class="w">…y aquí</span> <span class="w" style="color: #fff">cambia todo</span></div>
+    </div>
+    <div id="fi-trophy1-clip" class="clip" data-start="0" data-duration="3.6" data-track-index="2">
+      <svg id="fi-trophy1" class="fi-trophy" style="top: 700px" viewBox="0 0 200 230">
+        <path d="M50 10 H150 V70 C150 110 125 135 100 138 C75 135 50 110 50 70 Z" fill="#f5c542" />
+        <path d="M50 24 H22 C18 60 30 88 58 96" fill="none" stroke="#f5c542" stroke-width="12" />
+        <path d="M150 24 H178 C182 60 170 88 142 96" fill="none" stroke="#f5c542" stroke-width="12" />
+        <rect x="90" y="136" width="20" height="40" fill="#d9a92c" />
+        <rect x="62" y="176" width="76" height="22" rx="4" fill="#f5c542" />
+        <rect x="50" y="198" width="100" height="24" rx="4" fill="#b98a1f" />
+      </svg>
+    </div>
+
+    <!-- 80.9–84.4 s: level on aggregate -->
+    <div id="fi-b" class="clip t-block" data-start="3.6" data-duration="3.6" data-track-index="1" style="top: 300px">
+      <div class="t-kicker"><span class="w">Si terminan empatados</span> <span class="w">en el global…</span></div>
+    </div>
+    <div id="fi-board-clip" class="clip" data-start="3.6" data-duration="3.6" data-track-index="2" data-layout-allow-overlap>
+      <div id="fi-board">
+        <div class="crest generic" style="left: 180px; top: 620px; width: 200px; height: 200px">
+          <svg viewBox="0 0 100 120"><path d="M50 4 L94 18 V58 C94 88 72 108 50 116 C28 108 6 88 6 58 V18 Z" fill="#6b7f9e" /></svg>
+        </div>
+        <div class="crest generic" style="left: 680px; top: 620px; width: 200px; height: 200px">
+          <svg viewBox="0 0 100 120"><path d="M50 4 L94 18 V58 C94 88 72 108 50 116 C28 108 6 88 6 58 V18 Z" fill="#6b7f9e" /></svg>
+        </div>
+        <div id="fi-glob" class="score" style="left: 340px; top: 870px; width: 400px; font-size: 130px; line-height: 1">2–2</div>
+        <div class="chip dark" style="left: 420px; top: 650px; width: 240px">Global</div>
+      </div>
+    </div>
+
+    <!-- 84.4–85.6 s: extra time -->
+    <div id="fi-c" class="clip t-block" data-start="7.2" data-duration="1.25" data-track-index="1" style="top: 560px">
+      <div id="fi-clock"><span id="fi-min">90</span>'</div>
+      <div class="t-big" style="font-size: 80px"><span class="w c-gold">Tiempos extra</span></div>
+    </div>
+
+    <!-- 85.6–87.6 s: penalties -->
+    <div id="fi-d" class="clip t-block" data-start="8.45" data-duration="2.1" data-track-index="1" style="top: 330px">
+      <div class="t-kicker"><span class="w">¿Siguen empatados?</span></div>
+      <div class="t-big" style="font-size: 120px"><span class="w c-red">Penales</span></div>
+    </div>
+    <div id="fi-pks-clip" class="clip" data-start="8.45" data-duration="2.1" data-track-index="2" data-layout-allow-overlap>
+      <div id="fi-pks">
+        <div class="fi-side" style="top: 768px">A</div>
+        <div class="fi-side" style="top: 888px">B</div>
+        <div class="fi-pk g" style="left: 290px; top: 760px"></div>
+        <div class="fi-pk g" style="left: 410px; top: 760px"></div>
+        <div class="fi-pk m" style="left: 530px; top: 760px"></div>
+        <div class="fi-pk g" style="left: 650px; top: 760px"></div>
+        <div class="fi-pk g" style="left: 770px; top: 760px"></div>
+        <div class="fi-pk g" style="left: 290px; top: 880px"></div>
+        <div class="fi-pk g" style="left: 410px; top: 880px"></div>
+        <div class="fi-pk g" style="left: 530px; top: 880px"></div>
+        <div class="fi-pk m" style="left: 650px; top: 880px"></div>
+        <div class="fi-pk" style="left: 770px; top: 880px"></div>
+      </div>
+    </div>
+
+    <!-- 87.7–90.1 s: champion -->
+    <div id="fi-e" class="clip t-block" data-start="10.55" data-duration="2.45" data-track-index="1" style="top: 300px">
+      <div class="t-kicker"><span class="w">Y el que gane…</span></div>
+      <div class="t-big" style="font-size: 84px"><span class="w">es campeón</span> <span class="w c-gold">de México</span></div>
+    </div>
+    <div id="fi-trophy2-clip" class="clip" data-start="10.55" data-duration="2.45" data-track-index="2">
+      <svg id="fi-trophy2" class="fi-trophy" style="top: 680px" viewBox="0 0 200 230">
+        <path d="M50 10 H150 V70 C150 110 125 135 100 138 C75 135 50 110 50 70 Z" fill="#f5c542" />
+        <path d="M50 24 H22 C18 60 30 88 58 96" fill="none" stroke="#f5c542" stroke-width="12" />
+        <path d="M150 24 H178 C182 60 170 88 142 96" fill="none" stroke="#f5c542" stroke-width="12" />
+        <rect x="90" y="136" width="20" height="40" fill="#d9a92c" />
+        <rect x="62" y="176" width="76" height="22" rx="4" fill="#f5c542" />
+        <rect x="50" y="198" width="100" height="24" rx="4" fill="#b98a1f" />
+      </svg>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      var words = function (sel, times) {
+        document.querySelectorAll(sel + " .w").forEach(function (w, i) {
+          tl.fromTo(w, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power4.out" }, times[i]);
+        });
+      };
+      var out = function (sel, t) {
+        tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: 0.15, ease: "power2.in" }, t);
+      };
+
+      // the gold light only comes up for the trophy
+      tl.fromTo("#fi-glow", { opacity: 0 }, { opacity: 0.5, duration: 0.6, ease: "power2.out" }, 0.9);
+      words("#fi-a", [0.05, 1.0, 1.7, 2.6]);
+      tl.fromTo("#fi-trophy1", { opacity: 0, y: 120, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.7, ease: "expo.out" }, 1.0);
+      // "cambia todo": the light flares
+      tl.to("#fi-glow", { opacity: 1, duration: 0.25, ease: "power2.out" }, 2.85);
+      tl.to("#fi-glow", { opacity: 0.15, duration: 0.6, ease: "power2.in" }, 3.2);
+      tl.to("#fi-trophy1", { opacity: 0, y: -60, duration: 0.3, ease: "power3.in" }, 3.3);
+      out("#fi-a", 3.42);
+
+      words("#fi-b", [3.78, 6.0]);
+      tl.fromTo("#fi-board .crest", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)", stagger: 0.12 }, 3.8);
+      tl.fromTo("#fi-glob", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.35, ease: "expo.out" }, 5.0);
+      tl.to("#fi-board", { opacity: 0, duration: 0.2, ease: "power2.in" }, 7.0);
+      out("#fi-b", 7.02);
+
+      // 90' → 120'
+      var m = { v: 90 };
+      var min = document.getElementById("fi-min");
+      tl.fromTo("#fi-clock", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.25, ease: "expo.out" }, 7.2);
+      tl.to(m, { v: 120, duration: 0.9, ease: "power1.inOut", onUpdate: function () { min.textContent = Math.round(m.v); } }, 7.25);
+      words("#fi-c", [7.26]);
+      out("#fi-c", 8.3);
+
+      words("#fi-d", [8.47, 9.6]);
+      tl.fromTo(".fi-side", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "none" }, 8.6);
+      tl.fromTo(".fi-pk", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(2)", stagger: 0.08 }, 9.6);
+      out("#fi-d", 10.38);
+      tl.to("#fi-pks", { opacity: 0, duration: 0.15, ease: "power2.in" }, 10.38);
+
+      words("#fi-e", [10.57, 11.41, 12.3]);
+      tl.fromTo("#fi-trophy2", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1.1, duration: 0.6, ease: "expo.out" }, 11.5);
+      tl.to("#fi-glow", { opacity: 1, duration: 0.4, ease: "power2.out" }, 11.6);
+      out("#fi-e", 12.85);
+      window.__timelines["final"] = tl;
+    })();
+  </script>
+</template>

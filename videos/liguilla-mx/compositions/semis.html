@@ -1,0 +1,113 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .se-card {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 180px;
+      height: 200px;
+    }
+    .se-card .crest {
+      left: 20px;
+      top: 0;
+      width: 140px;
+      height: 140px;
+    }
+    .se-card .lbl {
+      position: absolute;
+      left: -10px;
+      top: 150px;
+      width: 200px;
+      text-align: center;
+      font-family: "Inter", sans-serif;
+      font-weight: 900;
+      font-size: 28px;
+      color: #fff;
+    }
+    .se-card .lbl b {
+      color: #f5c542;
+      font-family: "Archivo Black", sans-serif;
+      font-weight: 400;
+    }
+    .se-vs {
+      position: absolute;
+      left: 420px;
+      width: 220px;
+      text-align: center;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 56px;
+      color: #fff;
+    }
+    .se-vs small {
+      display: block;
+      font-family: "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 28px;
+      color: #b9c6d6;
+    }
+  </style>
+  <div id="root" data-composition-id="semis" data-width="1080" data-height="1920">
+    <div id="se-a" class="clip t-block" data-start="0" data-duration="15.6" data-track-index="1" style="top: 290px">
+      <div class="t-kicker"><span class="w">Después vienen las</span></div>
+      <div class="t-big" style="font-size: 88px"><span class="w c-gold">Semifinales</span></div>
+    </div>
+
+    <div id="se-board-clip" class="clip" data-start="0" data-duration="15.6" data-track-index="2" data-layout-allow-overlap>
+      <div id="se-board">
+        <div id="se-ex" class="chip dark" style="left: 440px; top: 520px; width: 200px; font-size: 28px; padding: 6px 12px">Ejemplo</div>
+        <div id="se-c1" class="se-card"><div class="crest"><img src="assets/escudos/chivas.svg" alt="" /></div><div class="lbl"><b>1.º</b> Chivas</div></div>
+        <div id="se-c3" class="se-card"><div class="crest"><img src="assets/escudos/america.svg" alt="" /></div><div class="lbl"><b>3.º</b> América</div></div>
+        <div id="se-c4" class="se-card"><div class="crest"><img src="assets/escudos/atlas.svg" alt="" /></div><div class="lbl"><b>4.º</b> Atlas</div></div>
+        <div id="se-c7" class="se-card"><div class="crest"><img src="assets/escudos/leon.svg" alt="" /></div><div class="lbl"><b>7.º</b> León</div></div>
+        <div id="se-vs1" class="se-vs" style="top: 640px">VS<small>mejor vs peor</small></div>
+        <div id="se-vs2" class="se-vs" style="top: 920px">VS<small>los otros dos</small></div>
+        <div id="se-rule" class="chip win" style="left: 150px; top: 1130px; width: 720px; font-size: 28px">Empate global → pasa el mejor ubicado</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      // three layouts for the same four cards: shuffled, sorted by table, paired
+      var shuffled = { "#se-c7": [230, 600], "#se-c1": [660, 600], "#se-c4": [230, 880], "#se-c3": [660, 880] };
+      var sorted = { "#se-c1": [120, 720], "#se-c3": [310, 720], "#se-c4": [500, 720], "#se-c7": [690, 720] };
+      var paired = { "#se-c1": [200, 600], "#se-c7": [680, 600], "#se-c3": [200, 880], "#se-c4": [680, 880] };
+      Object.keys(shuffled).forEach(function (k) {
+        tl.fromTo(k, { x: shuffled[k][0], y: shuffled[k][1], opacity: 0, scale: 0.6 }, { x: shuffled[k][0], y: shuffled[k][1], opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)" }, 2.6 + Object.keys(shuffled).indexOf(k) * 0.12);
+      });
+      tl.fromTo("#se-ex", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "none" }, 2.9);
+      tl.fromTo(["#se-vs1", "#se-vs2", "#se-rule"], { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+
+      tl.fromTo("#se-a .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power4.out", stagger: 1.05 }, 0.38);
+
+      // "se ordenan nuevamente según su posición": they line up 1, 3, 4, 7
+      Object.keys(sorted).forEach(function (k, i) {
+        tl.to(k, { x: sorted[k][0], y: sorted[k][1], duration: 0.7, ease: "power3.inOut" }, 4.05 + i * 0.06);
+      });
+      tl.to("#se-ex", { y: 80, duration: 0.7, ease: "power3.inOut" }, 4.05);
+
+      // "el mejor enfrenta al peor" (1 vs 7), "los otros dos entre sí" (3 vs 4)
+      ["#se-c1", "#se-c7"].forEach(function (k) {
+        tl.to(k, { x: paired[k][0], y: paired[k][1], duration: 0.6, ease: "power3.inOut" }, 6.95);
+      });
+      tl.fromTo("#se-vs1", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "expo.out" }, 8.15);
+      ["#se-c3", "#se-c4"].forEach(function (k) {
+        tl.to(k, { x: paired[k][0], y: paired[k][1], duration: 0.6, ease: "power3.inOut" }, 8.5);
+      });
+      tl.to("#se-ex", { opacity: 0, duration: 0.2, ease: "none" }, 6.95);
+      tl.fromTo("#se-vs2", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "expo.out" }, 9.3);
+
+      // "y se repite la misma regla"
+      tl.fromTo("#se-rule", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: "power4.out" }, 11.1);
+      tl.to("#se-rule", { scale: 1.05, duration: 0.18, ease: "power2.out", yoyo: true, repeat: 1 }, 12.74);
+      tl.to("#se-board", { opacity: 0, y: -40, duration: 0.3, ease: "power3.in" }, 15.2);
+      tl.to("#se-a", { opacity: 0, filter: "blur(8px)", duration: 0.16, ease: "power2.in" }, 15.3);
+      window.__timelines["semis"] = tl;
+    })();
+  </script>
+</template>

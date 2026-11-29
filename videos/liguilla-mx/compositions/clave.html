@@ -1,0 +1,215 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .cl-row {
+      position: absolute;
+      left: 130px;
+      width: 760px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .cl-row .n {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 60px;
+      line-height: 40px;
+      text-align: center;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 28px;
+      color: #b9c6d6;
+    }
+    .cl-row .crest {
+      left: 70px;
+      top: 2px;
+      width: 36px;
+      height: 36px;
+      box-shadow: none;
+    }
+    .cl-row .name {
+      position: absolute;
+      left: 124px;
+      top: 0;
+      line-height: 40px;
+      font-family: "Inter", sans-serif;
+      font-weight: 900;
+      font-size: 28px;
+      color: #ffffff;
+    }
+    .cl-row .bar {
+      position: absolute;
+      left: 124px;
+      top: 14px;
+      width: 260px;
+      height: 12px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.16);
+    }
+    .cl-row .hl {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 8px;
+      height: 40px;
+      border-radius: 4px;
+      background: #22c57e;
+    }
+    #cl-zone {
+      position: absolute;
+      left: 130px;
+      top: 765px;
+      width: 760px;
+      height: 6px;
+      border-radius: 3px;
+      background: #22c57e;
+    }
+    #cl-zone-tag {
+      left: 560px;
+      top: 778px;
+      font-size: 28px;
+      padding: 6px 16px;
+    }
+    .cl-match {
+      position: absolute;
+      left: 120px;
+      width: 780px;
+      height: 180px;
+    }
+    .cl-match .crest {
+      top: 0;
+      width: 130px;
+      height: 130px;
+    }
+    .cl-match .lbl {
+      position: absolute;
+      top: 136px;
+      width: 260px;
+      text-align: center;
+      font-family: "Inter", sans-serif;
+      font-weight: 900;
+      font-size: 28px;
+      color: #fff;
+    }
+    .cl-match .lbl b {
+      color: #f5c542;
+      font-family: "Archivo Black", sans-serif;
+      font-weight: 400;
+    }
+    .cl-match .vs {
+      position: absolute;
+      left: 330px;
+      top: 30px;
+      width: 120px;
+      text-align: center;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 52px;
+      color: #ffffff;
+    }
+    .cl-match .legs {
+      left: 270px;
+      top: 100px;
+      width: 240px;
+      font-size: 28px;
+      padding: 6px 12px;
+    }
+  </style>
+  <div id="root" data-composition-id="clave" data-width="1080" data-height="1920">
+    <!-- 21.5–27.6 s: the table and the top 8 -->
+    <div id="cl-a" class="clip t-block" data-start="0" data-duration="6.1" data-track-index="1" style="top: 296px">
+      <div class="t-kicker"><span class="w">Los</span> <span class="w c-green">8 primeros</span> <span class="w">van directo a la</span> <span id="cl-lig" class="w c-gold">Liguilla</span></div>
+    </div>
+    <div id="cl-table-clip" class="clip" data-start="0" data-duration="6.1" data-track-index="2" data-layout-allow-overlap>
+      <div id="cl-table"></div>
+      <div id="cl-zone"></div>
+      <div id="cl-zone-tag" class="chip win">Zona de Liguilla</div>
+    </div>
+
+    <!-- 27.6–39.2 s: quarter-final pairings -->
+    <div id="cl-b" class="clip t-block" data-start="6.1" data-duration="11.65" data-track-index="1" style="top: 300px">
+      <div class="t-big" style="font-size: 60px">Cuartos de final</div>
+    </div>
+    <div id="cl-bracket-clip" class="clip" data-start="6.1" data-duration="11.65" data-track-index="2" data-layout-allow-overlap>
+      <div id="cl-bracket"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var teams = [
+        ["chivas", "Chivas"],
+        ["cruzazul", "Cruz Azul"],
+        ["america", "América"],
+        ["atlas", "Atlas"],
+        ["toluca", "Toluca"],
+        ["monterrey", "Monterrey"],
+        ["leon", "León"],
+        ["pachuca", "Pachuca"],
+      ];
+      // table: 18 rows, only the top 8 named (the order of 9–18 is not shown)
+      var table = document.getElementById("cl-table");
+      for (var i = 0; i < 18; i++) {
+        var r = document.createElement("div");
+        r.className = "cl-row" + (i < 8 ? " top" : " rest");
+        r.style.top = 400 + i * 46 + (i >= 8 ? 14 : 0) + "px";
+        r.innerHTML =
+          '<div class="n">' + (i + 1) + "</div>" +
+          (i < 8
+            ? '<div class="hl"></div><div class="crest"><img src="assets/escudos/' + teams[i][0] + '.svg" alt="" /></div><div class="name">' + teams[i][1] + "</div>"
+            : '<div class="bar"></div>');
+        table.appendChild(r);
+      }
+      // bracket: 1v8, 2v7, 3v6, 4v5
+      var bracket = document.getElementById("cl-bracket");
+      for (var m = 0; m < 4; m++) {
+        var a = teams[m], b = teams[7 - m];
+        var row = document.createElement("div");
+        row.className = "cl-match";
+        row.id = "cl-m" + m;
+        row.style.top = 430 + m * 200 + "px";
+        row.innerHTML =
+          '<div class="crest ca" style="left:65px"><img src="assets/escudos/' + a[0] + '.svg" alt="" /></div>' +
+          '<div class="lbl" style="left:0"><b>' + (m + 1) + ".º</b> " + a[1] + "</div>" +
+          '<div class="vs">VS</div>' +
+          '<div class="chip dark legs">Ida + vuelta</div>' +
+          '<div class="crest cb" style="left:560px"><img src="assets/escudos/' + b[0] + '.svg" alt="" /></div>' +
+          '<div class="lbl" style="left:505px;width:230px"><b>' + (8 - m) + ".º</b> " + b[1] + "</div>";
+        bracket.appendChild(row);
+      }
+
+      var tl = gsap.timeline({ paused: true });
+      // rows cascade in on "Pero aquí empieza lo interesante"
+      tl.fromTo(".cl-row", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.3, ease: "power4.out", stagger: 0.06 }, 0.1);
+      tl.fromTo(".cl-row .hl", { scaleY: 0 }, { scaleY: 0, duration: 0.01 }, 0);
+      tl.fromTo("#cl-a .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power4.out", stagger: 0.55 }, 2.5);
+      // "Los 8 primeros": the top 8 light up, the rest step back
+      tl.to(".cl-row.rest", { opacity: 0.28, duration: 0.4, ease: "power2.out" }, 2.7);
+      tl.to(".cl-row .hl", { scaleY: 1, duration: 0.3, ease: "power3.out", stagger: 0.05 }, 2.7);
+      tl.to(".cl-row.top", { backgroundColor: "rgba(34,197,126,0.18)", duration: 0.4, ease: "power2.out", stagger: 0.05 }, 2.7);
+      tl.fromTo("#cl-zone", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.5, ease: "power3.inOut" }, 3.4);
+      tl.fromTo("#cl-zone-tag", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 3.7);
+      tl.to("#cl-lig", { scale: 1.15, duration: 0.15, ease: "power2.out", yoyo: true, repeat: 1 }, 5.6);
+      tl.to(["#cl-table", "#cl-zone", "#cl-zone-tag"], { opacity: 0, y: -30, duration: 0.3, ease: "power3.in" }, 5.8);
+      tl.to("#cl-a", { opacity: 0, duration: 0.15, ease: "power2.in" }, 5.9);
+
+      // pairings, each on its words ("primero contra octavo"…)
+      tl.fromTo("#cl-b .t-big", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 6.15);
+      tl.fromTo(".cl-match .legs", { opacity: 0 }, { opacity: 0, duration: 0.01 }, 6.1);
+      [8.05, 9.65, 11.45, 13.25].forEach(function (t, m) {
+        var id = "#cl-m" + m;
+        tl.fromTo(id + " .ca", { opacity: 0, x: -120 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, t);
+        tl.fromTo(id + " .cb", { opacity: 0, x: 120 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, t + 0.5);
+        tl.fromTo([id + " .lbl", id + " .vs"], { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "none" }, t + 0.1);
+      });
+      // "cada serie se juega a dos partidos"
+      tl.to(".cl-match .legs", { opacity: 1, duration: 0.25, ease: "power2.out", stagger: 0.12 }, 14.95);
+      tl.to(".cl-match .vs", { y: -14, duration: 0.25, ease: "power2.out" }, 14.95);
+      tl.to("#cl-bracket", { opacity: 0, duration: 0.2, ease: "power2.in" }, 17.5);
+      tl.to("#cl-b", { opacity: 0, duration: 0.15, ease: "power2.in" }, 17.55);
+      window.__timelines["clave"] = tl;
+    })();
+  </script>
+</template>

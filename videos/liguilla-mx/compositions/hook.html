@@ -1,0 +1,105 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #hook-board {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+    .hook-name {
+      position: absolute;
+      width: 260px;
+      text-align: center;
+      font-family: "Inter", sans-serif;
+      font-weight: 900;
+      font-size: 34px;
+      color: #fff;
+    }
+    #hook-stamp {
+      position: absolute;
+      left: 640px;
+      top: 960px;
+      width: 260px;
+      text-align: center;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 36px;
+      color: #ff5a4e;
+      border: 6px solid #ff5a4e;
+      border-radius: 12px;
+      padding: 6px 0;
+      background: rgba(7, 13, 24, 0.85);
+    }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <!-- 0–4.8 s: the question, on screen at frame 0 for the thumbnail -->
+    <div id="hook-a" class="clip t-block" data-start="0" data-duration="5.15" data-track-index="1" style="top: 300px">
+      <div class="t-kicker">¿Sabías que en la Liga MX puedes</div>
+      <div class="t-big" style="margin-top: 10px"><span id="hook-perder" class="w c-red">perder</span> <span class="w">un partido</span></div>
+      <div class="t-big" style="font-size: 64px; margin-top: 8px"><span class="w">y aun así</span> <span id="hook-eliminar" class="w c-green">eliminar</span> <span class="w">a tu rival?</span></div>
+    </div>
+
+    <!-- 5.2–6.7 s -->
+    <div id="hook-b" class="clip t-block" data-start="5.15" data-duration="2.05" data-track-index="1" style="top: 330px">
+      <div class="t-kicker"><span class="w">Y no,</span></div>
+      <div class="t-big" style="font-size: 104px; margin-top: 12px"><span class="w">no es un</span> <span class="w c-gold">error</span></div>
+    </div>
+
+    <!-- 7.3–8.4 s -->
+    <div id="hook-c" class="clip t-block" data-start="7.2" data-duration="1.7" data-track-index="1" style="top: 360px">
+      <div class="t-big" style="font-size: 76px"><span class="w">Te explico</span> <span class="w c-green">cómo funciona</span></div>
+    </div>
+
+    <!-- the scoreboard: lose the match, still go through -->
+    <div id="hook-board-clip" class="clip" data-start="0" data-duration="8.9" data-track-index="2" data-layout-allow-overlap>
+      <div id="hook-board">
+      <div id="hook-tag" class="chip dark" style="left: 365px; top: 790px; width: 300px">Partido de vuelta</div>
+      <div id="hook-atlas" class="crest" style="left: 150px; top: 880px; width: 190px; height: 190px"><img src="assets/escudos/atlas.svg" alt="Atlas" /></div>
+      <div id="hook-toluca" class="crest" style="left: 680px; top: 880px; width: 190px; height: 190px"><img src="assets/escudos/toluca.svg" alt="Toluca" /></div>
+      <div class="hook-name" style="left: 115px; top: 1080px">Atlas</div>
+      <div class="hook-name" style="left: 645px; top: 1080px">Toluca</div>
+      <div id="hook-score" class="score" style="left: 350px; top: 915px; width: 330px; font-size: 110px; line-height: 1">1–2</div>
+      <div id="hook-lost" class="chip lose" style="left: 145px; top: 1140px; width: 200px">PERDIÓ</div>
+      <div id="hook-pass" class="chip win" style="left: 145px; top: 1140px; width: 200px; opacity: 0">AVANZA</div>
+      <div id="hook-global" class="chip dark" style="left: 385px; top: 1140px; width: 260px">Global 3–3</div>
+      <div id="hook-stamp">ELIMINADO</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      var inW = function (sel, t) {
+        tl.fromTo(sel, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power4.out" }, t);
+      };
+
+      // the board is already up on frame 0
+      tl.fromTo(["#hook-global", "#hook-stamp"], { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+      // "perder": the loss lands
+      tl.to("#hook-lost", { scale: 1.12, duration: 0.15, ease: "power2.out", yoyo: true, repeat: 1 }, 2.3);
+      tl.fromTo("#hook-perder", { scale: 1 }, { scale: 1.12, duration: 0.15, ease: "power2.out", yoyo: true, repeat: 1 }, 2.3);
+      // "eliminar": the aggregate is level, the better-placed side goes through
+      tl.to("#hook-global", { opacity: 1, duration: 0.2, ease: "none" }, 3.2);
+      tl.to("#hook-lost", { opacity: 0, duration: 0.12, ease: "power2.in" }, 3.75);
+      tl.fromTo("#hook-pass", { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: "expo.out" }, 3.8);
+      tl.to("#hook-toluca", { opacity: 0.35, scale: 0.9, duration: 0.4, ease: "power2.out" }, 3.8);
+      tl.fromTo("#hook-stamp", { opacity: 0, scale: 1.8, rotation: -14 }, { opacity: 1, scale: 1, rotation: -10, duration: 0.25, ease: "power4.out" }, 3.85);
+      tl.to("#hook-a", { opacity: 0, filter: "blur(8px)", duration: 0.16, ease: "power2.in" }, 4.95);
+
+      inW("#hook-b .w:nth-child(1)", 5.2);
+      tl.fromTo("#hook-b .t-big .w", { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 0.25, ease: "expo.out", stagger: 0.45 }, 5.75);
+      tl.to("#hook-b", { opacity: 0, filter: "blur(8px)", duration: 0.16, ease: "power2.in" }, 7.0);
+
+      tl.fromTo("#hook-c .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power4.out", stagger: 0.5 }, 7.27);
+      // the board clears upward into the regular season
+      tl.to("#hook-board", { y: -220, opacity: 0, duration: 0.45, ease: "power3.in" }, 8.4);
+      tl.to("#hook-c", { opacity: 0, duration: 0.16, ease: "power2.in" }, 8.7);
+      window.__timelines["hook"] = tl;
+    })();
+  </script>
+</template>

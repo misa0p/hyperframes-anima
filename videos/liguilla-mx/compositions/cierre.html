@@ -1,0 +1,73 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #ci-grid .crest {
+      width: 150px;
+      height: 150px;
+    }
+    #ci-comment {
+      position: absolute;
+      left: 120px;
+      width: 780px;
+      top: 1080px;
+      text-align: center;
+      font-family: "Inter", sans-serif;
+      font-weight: 900;
+      font-size: 62px;
+      color: #ffffff;
+    }
+    #ci-arrow {
+      display: inline-block;
+      color: #22c57e;
+    }
+  </style>
+  <div id="root" data-composition-id="cierre" data-width="1080" data-height="1920">
+    <!-- 90.5–96.3 s -->
+    <div id="ci-a" class="clip t-block" data-start="0" data-duration="6.7" data-track-index="1" style="top: 420px">
+      <div class="t-kicker"><span class="w">Así que ahora ya sabes:</span></div>
+      <div class="t-big" style="font-size: 110px; margin-top: 16px"><span class="w c-green">17 jornadas</span></div>
+      <div class="t-kicker" style="margin-top: 16px"><span class="w">pueden definir</span></div>
+      <div class="t-big" style="font-size: 76px"><span class="w">absolutamente</span><br /><span class="w c-gold">todo</span></div>
+    </div>
+
+    <!-- 96.9–100.6 s -->
+    <div id="ci-b" class="clip t-block" data-start="6.7" data-duration="3.8" data-track-index="1" style="top: 300px">
+      <div class="t-big" style="font-size: 72px"><span class="w">¿Quién crees que será</span> <span class="w c-gold">el campeón?</span></div>
+    </div>
+    <div id="ci-grid-clip" class="clip" data-start="6.7" data-duration="3.8" data-track-index="2">
+      <div id="ci-grid">
+        <div class="crest" style="left: 150px; top: 600px"><img src="assets/escudos/chivas.svg" alt="Chivas" /></div>
+        <div class="crest" style="left: 350px; top: 600px"><img src="assets/escudos/cruzazul.svg" alt="Cruz Azul" /></div>
+        <div class="crest" style="left: 550px; top: 600px"><img src="assets/escudos/america.svg" alt="América" /></div>
+        <div class="crest" style="left: 750px; top: 600px"><img src="assets/escudos/atlas.svg" alt="Atlas" /></div>
+        <div class="crest" style="left: 150px; top: 800px"><img src="assets/escudos/toluca.svg" alt="Toluca" /></div>
+        <div class="crest" style="left: 350px; top: 800px"><img src="assets/escudos/monterrey.svg" alt="Monterrey" /></div>
+        <div class="crest" style="left: 550px; top: 800px"><img src="assets/escudos/leon.svg" alt="León" /></div>
+        <div class="crest" style="left: 750px; top: 800px"><img src="assets/escudos/pachuca.svg" alt="Pachuca" /></div>
+      </div>
+    </div>
+    <div id="ci-comment" class="clip" data-start="6.7" data-duration="3.8" data-track-index="3">Comenta abajo <span id="ci-arrow">↓</span></div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      var words = function (sel, times) {
+        document.querySelectorAll(sel + " .w").forEach(function (w, i) {
+          tl.fromTo(w, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power4.out" }, times[i]);
+        });
+      };
+      words("#ci-a", [0.38, 1.96, 3.16, 3.96, 4.8]);
+      tl.to("#ci-a", { opacity: 0, filter: "blur(8px)", duration: 0.16, ease: "power2.in" }, 6.5);
+
+      words("#ci-b", [6.86, 7.55]);
+      tl.fromTo("#ci-grid .crest", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)", stagger: 0.09 }, 6.95);
+      tl.fromTo("#ci-comment", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 8.5);
+      tl.fromTo("#ci-arrow", { y: -24 }, { y: 0, duration: 0.5, ease: "expo.out" }, 8.6);
+      window.__timelines["cierre"] = tl;
+    })();
+  </script>
+</template>

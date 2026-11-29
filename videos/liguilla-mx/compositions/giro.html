@@ -1,0 +1,171 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .gi-name {
+      position: absolute;
+      width: 260px;
+      text-align: center;
+      font-family: "Inter", sans-serif;
+      font-weight: 900;
+      font-size: 32px;
+      color: #fff;
+    }
+    .gi-name b {
+      color: #f5c542;
+      font-family: "Archivo Black", sans-serif;
+      font-weight: 400;
+    }
+    .gi-leg {
+      width: 300px;
+      left: 390px;
+      font-size: 30px;
+    }
+    #gi-nopen {
+      position: absolute;
+      left: 300px;
+      top: 1140px;
+      width: 480px;
+      text-align: center;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 54px;
+      color: #ff5a4e;
+      border: 6px solid #ff5a4e;
+      border-radius: 14px;
+      padding: 8px 0;
+      background: rgba(7, 13, 24, 0.9);
+    }
+    #gi-stamp-out {
+      position: absolute;
+      left: 615px;
+      top: 860px;
+      width: 260px;
+      text-align: center;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 36px;
+      color: #ff5a4e;
+      border: 6px solid #ff5a4e;
+      border-radius: 12px;
+      padding: 6px 0;
+      background: rgba(7, 13, 24, 0.85);
+    }
+    #gi-plus {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 300px;
+      line-height: 1;
+      color: #f5c542;
+    }
+  </style>
+  <div id="root" data-composition-id="giro" data-width="1080" data-height="1920">
+    <!-- 39.2–41.5 s -->
+    <div id="gi-a" class="clip t-block" data-start="0" data-duration="2.6" data-track-index="1" style="top: 560px">
+      <div class="t-kicker"><span class="w">Y aquí está la regla</span></div>
+      <div class="t-big" style="font-size: 92px"><span class="w">que confunde</span> <span class="w c-gold">a mucha gente</span></div>
+    </div>
+
+    <!-- 42.0–47.1 s: a level aggregate, and no penalties -->
+    <div id="gi-b" class="clip t-block" data-start="2.6" data-duration="5.7" data-track-index="1" style="top: 300px">
+      <div class="t-kicker"><span class="w">Si después de los dos partidos</span></div>
+      <div class="t-big" style="font-size: 58px"><span class="w">quedan</span> <span class="w c-gold">empatados</span> <span class="w">en el global…</span></div>
+    </div>
+    <div id="gi-board1-clip" class="clip" data-start="2.6" data-duration="5.7" data-track-index="2" data-layout-allow-overlap>
+      <div id="gi-board1">
+        <div class="crest generic" style="left: 180px; top: 700px; width: 200px; height: 200px">
+          <svg viewBox="0 0 100 120"><path d="M50 4 L94 18 V58 C94 88 72 108 50 116 C28 108 6 88 6 58 V18 Z" fill="#6b7f9e" /></svg>
+        </div>
+        <div class="crest generic" style="left: 680px; top: 700px; width: 200px; height: 200px">
+          <svg viewBox="0 0 100 120"><path d="M50 4 L94 18 V58 C94 88 72 108 50 116 C28 108 6 88 6 58 V18 Z" fill="#6b7f9e" /></svg>
+        </div>
+        <div class="gi-name" style="left: 150px; top: 916px">Equipo A</div>
+        <div class="gi-name" style="left: 650px; top: 916px">Equipo B</div>
+        <div id="gi-ida" class="chip dark gi-leg" style="top: 710px">Ida 1–0</div>
+        <div id="gi-vta" class="chip dark gi-leg" style="top: 790px">Vuelta 0–1</div>
+        <div id="gi-glob" class="score" style="left: 340px; top: 930px; width: 400px; font-size: 130px; line-height: 1">1–1</div>
+        <div id="gi-glob-tag" class="chip win" style="left: 390px; top: 1070px; width: 300px">Empate global</div>
+        <div id="gi-nopen">NO HAY PENALES</div>
+      </div>
+    </div>
+
+    <!-- 47.7–52.0 s: the rule -->
+    <div id="gi-c" class="clip t-block" data-start="8.3" data-duration="4.4" data-track-index="1" style="top: 520px">
+      <div class="t-kicker"><span class="w">En Cuartos y Semifinales</span></div>
+      <div class="t-big" style="font-size: 86px; margin-top: 14px"><span class="w">pasa el</span> <span class="w c-green">mejor colocado</span> <span class="w">en la tabla</span></div>
+    </div>
+
+    <!-- 52.0–57.0 s: the example, 4.º vs 5.º -->
+    <div id="gi-d" class="clip t-block" data-start="12.7" data-duration="5.3" data-track-index="1" style="top: 300px">
+      <div class="t-kicker"><span class="w">Por ejemplo:</span> <span class="w">si el cuarto y el quinto</span></div>
+      <div class="t-big" style="font-size: 70px"><span class="w">terminan</span> <span class="w c-gold">tres a tres…</span></div>
+    </div>
+    <div id="gi-board2-clip" class="clip" data-start="12.7" data-duration="5.3" data-track-index="2" data-layout-allow-overlap>
+      <div id="gi-board2">
+        <div id="gi-atlas" class="crest" style="left: 160px; top: 650px; width: 180px; height: 180px"><img src="assets/escudos/atlas.svg" alt="Atlas" /></div>
+        <div id="gi-toluca" class="crest" style="left: 700px; top: 650px; width: 180px; height: 180px"><img src="assets/escudos/toluca.svg" alt="Toluca" /></div>
+        <div class="gi-name" style="left: 120px; top: 850px"><b>4.º</b> Atlas</div>
+        <div class="gi-name" style="left: 660px; top: 850px"><b>5.º</b> Toluca</div>
+        <div id="gi-glob2-tag" class="chip dark" style="left: 420px; top: 640px; width: 240px">Global</div>
+        <div id="gi-glob2" class="score" style="left: 380px; top: 710px; width: 320px; font-size: 104px; line-height: 1">3–3</div>
+        <div id="gi-pass" class="chip win" style="left: 150px; top: 920px; width: 200px">AVANZA</div>
+        <div id="gi-stamp-out">ELIMINADO</div>
+      </div>
+    </div>
+
+    <!-- 57.3–61.4 s: every point counts -->
+    <div id="gi-e" class="clip t-block" data-start="18" data-duration="4.25" data-track-index="1" style="top: 420px">
+      <div class="t-kicker"><span class="w">Por eso cada punto</span></div>
+      <div id="gi-plus">+1</div>
+      <div class="t-big" style="font-size: 64px"><span class="w">puede ser</span> <span class="w c-gold">importantísimo</span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      var words = function (sel, times) {
+        document.querySelectorAll(sel + " .w").forEach(function (w, i) {
+          tl.fromTo(w, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power4.out" }, times[i]);
+        });
+      };
+      var out = function (sel, t) {
+        tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: 0.16, ease: "power2.in" }, t);
+      };
+
+      words("#gi-a", [0.05, 0.95, 1.8]);
+      out("#gi-a", 2.42);
+
+      words("#gi-b", [2.78, 4.4, 4.79, 5.6]);
+      tl.fromTo("#gi-board1 .crest", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)", stagger: 0.12 }, 2.8);
+      tl.fromTo(".gi-name", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "none" }, 3.0);
+      tl.fromTo("#gi-ida", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "power4.out" }, 3.4);
+      tl.fromTo("#gi-vta", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "power4.out" }, 3.9);
+      tl.fromTo("#gi-glob", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.35, ease: "expo.out" }, 4.8);
+      tl.fromTo("#gi-glob-tag", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "none" }, 5.9);
+      tl.fromTo("#gi-nopen", { opacity: 0, scale: 1.8, rotation: -8 }, { opacity: 1, scale: 1, rotation: -4, duration: 0.25, ease: "power4.out" }, 6.8);
+      tl.to("#gi-board1", { opacity: 0, y: -40, duration: 0.3, ease: "power3.in" }, 7.95);
+      out("#gi-b", 8.1);
+
+      words("#gi-c", [8.42, 9.64, 11.0, 11.9]);
+      out("#gi-c", 12.52);
+
+      words("#gi-d", [12.79, 13.58, 15.2, 15.85]);
+      tl.fromTo("#gi-board2 .crest", { opacity: 0, x: function (i) { return i ? 140 : -140; } }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out", stagger: 0.7 }, 13.8);
+      tl.fromTo("#gi-board2 .gi-name", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "none", stagger: 0.7 }, 13.9);
+      tl.fromTo("#gi-glob2-tag", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "none" }, 15.0);
+      tl.fromTo("#gi-glob2", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.35, ease: "expo.out" }, 15.9);
+      // "pasa el cuarto"
+      tl.fromTo("#gi-pass", { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: "expo.out" }, 16.75);
+      tl.to("#gi-atlas", { scale: 1.08, boxShadow: "0 0 0 10px #22c57e, 0 10px 30px rgba(0,0,0,0.45)", duration: 0.35, ease: "power3.out" }, 16.75);
+      tl.to("#gi-toluca", { opacity: 0.35, scale: 0.9, duration: 0.4, ease: "power2.out" }, 16.8);
+      tl.fromTo("#gi-stamp-out", { opacity: 0, scale: 1.8, rotation: -14 }, { opacity: 1, scale: 1, rotation: -10, duration: 0.25, ease: "power4.out" }, 16.9);
+      tl.to("#gi-board2", { opacity: 0, y: -40, duration: 0.3, ease: "power3.in" }, 17.7);
+      out("#gi-d", 17.82);
+
+      words("#gi-e", [18.05, 20.2, 21.2]);
+      tl.fromTo("#gi-plus", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2)" }, 18.6);
+      out("#gi-e", 22.05);
+      window.__timelines["giro"] = tl;
+    })();
+  </script>
+</template>

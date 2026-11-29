@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>¿Cómo funciona la Liguilla de la Liga MX?</title>
+    <script src="assets/lib/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #070d18;
+        --ink: #ffffff;
+        --muted: #b9c6d6;
+        --green: #22c57e;
+        --gold: #f5c542;
+        --red: #ff5a4e;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--ground);
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        background: var(--ground);
+        font-family: "Inter", sans-serif;
+      }
+      #bg {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        background: radial-gradient(ellipse at 50% 38%, #10301f 0%, #0a1a18 45%, #070d18 100%);
+      }
+      #bg svg {
+        position: absolute;
+        left: 0;
+        top: 0;
+      }
+
+      /* ---- shared look for every scene ---- */
+      .t-block {
+        position: absolute;
+        left: 120px;
+        width: 760px;
+        text-align: center;
+        color: #fff;
+      }
+      .t-kicker {
+        font-family: "Inter", sans-serif;
+        font-weight: 700;
+        font-size: 48px;
+        line-height: 1.2;
+        color: #b9c6d6;
+      }
+      .t-big {
+        font-family: "Archivo Black", sans-serif;
+        font-size: 84px;
+        line-height: 1.04;
+        text-transform: uppercase;
+        color: #fff;
+      }
+      .t-big .w,
+      .t-kicker .w {
+        display: inline-block;
+      }
+      .c-green {
+        color: #22c57e;
+      }
+      .c-gold {
+        color: #f5c542;
+      }
+      .c-red {
+        color: #ff5a4e;
+      }
+      .crest {
+        position: absolute;
+        border-radius: 50%;
+        background: #ffffff;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .crest img {
+        width: 74%;
+        height: 74%;
+        object-fit: contain;
+      }
+      .crest.generic {
+        background: #26344a;
+      }
+      .crest.generic svg {
+        width: 58%;
+        height: 58%;
+      }
+      .chip {
+        position: absolute;
+        white-space: nowrap;
+        font-family: "Inter", sans-serif;
+        font-weight: 900;
+        font-size: 32px;
+        color: #fff;
+        padding: 10px 22px;
+        border-radius: 999px;
+        text-align: center;
+      }
+      .chip.win {
+        background: #128a55;
+      }
+      .chip.lose {
+        background: #b8322a;
+      }
+      .chip.dark {
+        background: #1b2a40;
+        border: 2px solid rgba(255, 255, 255, 0.25);
+      }
+      .score {
+        position: absolute;
+        font-family: "Archivo Black", sans-serif;
+        color: #fff;
+        text-align: center;
+        white-space: nowrap;
+      }
+      .pos {
+        position: absolute;
+        font-family: "Archivo Black", sans-serif;
+        font-size: 34px;
+        color: #f5c542;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="100.6"
+      data-width="1080"
+      data-height="1920"
+    >
+      <!-- a quiet pitch behind the whole film -->
+      <div id="bg" class="clip" data-start="0" data-duration="100.6" data-track-index="2" data-layout-ignore>
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920" fill="none" stroke="#ffffff" stroke-opacity="0.05" stroke-width="6">
+          <rect x="60" y="120" width="960" height="1680" rx="8" />
+          <line x1="60" y1="960" x2="1020" y2="960" />
+          <circle cx="540" cy="960" r="190" />
+          <rect x="300" y="120" width="480" height="260" />
+          <rect x="300" y="1540" width="480" height="260" />
+        </svg>
+      </div>
+
+      <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0" data-duration="8.9" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 1"></div>
+      <div id="contexto" data-composition-id="contexto" data-composition-src="compositions/contexto.html" data-start="8.9" data-duration="12.6" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 1"></div>
+      <div id="clave" data-composition-id="clave" data-composition-src="compositions/clave.html" data-start="21.5" data-duration="17.75" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 1"></div>
+      <div id="giro" data-composition-id="giro" data-composition-src="compositions/giro.html" data-start="39.25" data-duration="22.25" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 1"></div>
+      <div id="semis" data-composition-id="semis" data-composition-src="compositions/semis.html" data-start="61.5" data-duration="15.6" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 1"></div>
+      <div id="final" data-composition-id="final" data-composition-src="compositions/final.html" data-start="77.1" data-duration="13" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 1"></div>
+      <div id="cierre" data-composition-id="cierre" data-composition-src="compositions/cierre.html" data-start="90.1" data-duration="10.5" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 1"></div>
+
+      <audio id="voz" class="clip" src="assets/audio/voz.mp3" data-start="0" data-track-index="1" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

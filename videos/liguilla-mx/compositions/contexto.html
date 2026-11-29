@@ -1,0 +1,96 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #ctx-num {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 200px;
+      line-height: 1;
+      color: #22c57e;
+    }
+    #ctx-grid .crest {
+      width: 100px;
+      height: 100px;
+    }
+    .ctx-pt {
+      width: 220px;
+      top: 1120px;
+    }
+  </style>
+  <div id="root" data-composition-id="contexto" data-width="1080" data-height="1920">
+    <div id="ctx-a" class="clip t-block" data-start="0" data-duration="10.5" data-track-index="1" style="top: 290px">
+      <div id="ctx-kick" class="t-kicker">Primero, la fase regular</div>
+      <div id="ctx-num"><span id="ctx-count">1</span></div>
+      <div id="ctx-jor" class="t-big" style="font-size: 72px">jornadas</div>
+    </div>
+    <div id="ctx-b" class="clip t-block" data-start="10.5" data-duration="2.1" data-track-index="1" style="top: 380px">
+      <div class="t-kicker"><span class="w">Al terminar, se forma la</span></div>
+      <div class="t-big" style="font-size: 100px"><span class="w c-gold">tabla general</span></div>
+    </div>
+
+    <div id="ctx-grid-clip" class="clip" data-start="0" data-duration="12.6" data-track-index="2" data-layout-allow-overlap>
+      <div id="ctx-grid"></div>
+      <div id="ctx-games" class="chip dark" style="left: 230px; top: 1010px; width: 620px">18 equipos · 17 partidos cada uno</div>
+      <div id="ctx-p3" class="chip win ctx-pt" style="left: 190px">Ganar +3</div>
+      <div id="ctx-p1" class="chip dark ctx-pt" style="left: 430px">Empatar +1</div>
+      <div id="ctx-p0" class="chip lose ctx-pt" style="left: 670px">Perder 0</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      // 18 badges: the 8 Liguilla clubs mixed with 10 generic shields (built once, deterministic)
+      var real = { 0: "chivas", 2: "cruzazul", 4: "america", 7: "atlas", 9: "toluca", 11: "monterrey", 14: "leon", 16: "pachuca" };
+      var shield =
+        '<svg viewBox="0 0 100 120"><path d="M50 4 L94 18 V58 C94 88 72 108 50 116 C28 108 6 88 6 58 V18 Z" fill="#4a5d7c"/></svg>';
+      var grid = document.getElementById("ctx-grid");
+      for (var i = 0; i < 18; i++) {
+        var d = document.createElement("div");
+        d.className = "crest ctx-badge" + (real[i] ? "" : " generic");
+        d.style.left = 180 + (i % 6) * 124 + "px";
+        d.style.top = 630 + Math.floor(i / 6) * 124 + "px";
+        d.innerHTML = real[i] ? '<img src="assets/escudos/' + real[i] + '.svg" alt="" />' : shield;
+        grid.appendChild(d);
+      }
+
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo("#ctx-kick", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 0.05);
+      var n = { v: 1 };
+      var c = document.getElementById("ctx-count");
+      tl.fromTo("#ctx-num", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.35, ease: "expo.out" }, 1.1);
+      tl.to(
+        n,
+        {
+          v: 17,
+          duration: 0.8,
+          ease: "power2.out",
+          onUpdate: function () {
+            c.textContent = Math.round(n.v);
+          },
+        },
+        1.1,
+      );
+      tl.fromTo("#ctx-jor", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power4.out" }, 2.2);
+
+      // "Los 18 equipos": the badges cascade in
+      tl.fromTo(".ctx-badge", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)", stagger: 0.045 }, 3.1);
+      tl.fromTo("#ctx-games", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.3, ease: "power4.out" }, 4.4);
+
+      // 3 / 1 / 0 points, each on its word
+      [["#ctx-p3", 7.05], ["#ctx-p1", 8.15], ["#ctx-p0", 9.25]].forEach(function (p) {
+        tl.fromTo(p[0], { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, p[1]);
+      });
+
+      tl.to("#ctx-a", { opacity: 0, filter: "blur(8px)", duration: 0.16, ease: "power2.in" }, 10.35);
+      tl.to(["#ctx-games", ".ctx-pt"], { opacity: 0, duration: 0.2, ease: "power2.in" }, 10.4);
+      tl.fromTo("#ctx-b .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power4.out", stagger: 0.6 }, 10.6);
+      // the badges stack into one column: the table is forming
+      tl.to(".ctx-badge", { x: function (i) { return 180 - (180 + (i % 6) * 124); }, y: function (i) { return 600 + 40 * i - (630 + Math.floor(i / 6) * 124); }, scale: 0.4, duration: 0.7, ease: "power3.inOut", stagger: 0.02 }, 11.1);
+      tl.to(".ctx-badge", { opacity: 0, duration: 0.25, ease: "power2.in" }, 12.2);
+      tl.to("#ctx-b", { opacity: 0, duration: 0.15, ease: "power2.in" }, 12.4);
+      window.__timelines["contexto"] = tl;
+    })();
+  </script>
+</template>
