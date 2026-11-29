@@ -39,23 +39,23 @@ EPISODES = {
         ],
         audio=[
             # id, archivo, inicio, duración, volumen, fade_in, fade_out
-            ("sello", "sello-3am.wav", 0.0, 8.5, 0.5, 0, 1.5),
-            ("drone", "drone.wav", 0.0, 102.0, 0.09, 2, 3),
-            ("viento", "viento.wav", 0.0, 102.0, 0.16, 2, 3),
-            ("herr-ini", "herraduras.wav", 0.0, 4.4, 0.35, 0.3, 1.2),
+            ("sello", "sello-3am.mp3", 0.0, 8.5, 0.5, 0, 1.5),
+            ("drone", "drone.mp3", 0.0, 102.0, 0.09, 2, 3),
+            ("viento", "viento.mp3", 0.0, 102.0, 0.16, 2, 3),
+            ("herr-ini", "herraduras.mp3", 0.0, 4.4, 0.35, 0.3, 1.2),
             ("swoosh-titulo", "whoosh-cinematic.mp3", 4.2, 2.5, 0.35, 0, 0.5),
-            ("grillos", "grillos.wav", 27.6, 11.4, 0.13, 2, 0.15),
-            ("herr-1", "herraduras.wav", 41.0, 12.0, 0.45, 2, 0.5),
+            ("grillos", "grillos.mp3", 27.6, 11.4, 0.13, 2, 0.15),
+            ("herr-1", "herraduras.mp3", 41.0, 12.0, 0.45, 2, 0.5),
             ("golpe-cascos", "impact-bass-2.mp3", 44.3, 2.5, 0.5, 0, 0.5),
-            ("herr-2", "herraduras.wav", 52.8, 12.0, 0.5, 0.5, 0.5),
-            ("resoplido-1", "resoplido.wav", 62.2, 1.6, 0.45, 0, 0.2),
-            ("resoplido-2", "resoplido.wav", 63.7, 1.6, 0.35, 0, 0.2),
-            ("herr-3", "herraduras.wav", 64.6, 7.4, 0.45, 0.3, 3),
-            ("golpe-bolsillo", "golpe-bolsillo.wav", 65.95, 0.8, 0.8, 0, 0.1),
+            ("herr-2", "herraduras.mp3", 52.8, 12.0, 0.5, 0.5, 0.5),
+            ("resoplido-1", "resoplido.mp3", 62.2, 1.6, 0.45, 0, 0.2),
+            ("resoplido-2", "resoplido.mp3", 63.7, 1.6, 0.35, 0, 0.2),
+            ("herr-3", "herraduras.mp3", 64.6, 7.4, 0.45, 0.3, 3),
+            ("golpe-bolsillo", "golpe-bolsillo.mp3", 65.95, 0.8, 0.8, 0, 0.1),
             ("golpe-giro", "impact-bass-1.mp3", 82.3, 2.1, 0.55, 0, 1),
-            ("moneda", "moneda.wav", 84.6, 2.5, 0.35, 0, 0.5),
-            ("herr-fin", "herraduras.wav", 96.4, 5.6, 0.35, 1, 2),
-            ("sello-fin", "sello-3am.wav", 96.3, 5.7, 0.35, 0, 2),
+            ("moneda", "moneda.mp3", 84.6, 2.5, 0.35, 0, 0.5),
+            ("herr-fin", "herraduras.mp3", 96.4, 5.6, 0.35, 1, 2),
+            ("sello-fin", "sello-3am.mp3", 96.3, 5.7, 0.35, 0, 2),
         ],
     ),
     "ep1": dict(
@@ -79,17 +79,17 @@ EPISODES = {
             (54.85, 2.7, "todo era cierto"),
         ],
         audio=[
-            ("sello", "sello-3am.wav", 0.0, 8.5, 0.45, 0, 1.5),
-            ("ring", "ringtone.wav", 0.0, 4.3, 0.22, 0, 0.4),
-            ("drone", "drone.wav", 0.0, 96.0, 0.09, 2, 3),
+            ("sello", "sello-3am.mp3", 0.0, 8.5, 0.45, 0, 1.5),
+            ("ring", "ringtone.mp3", 0.0, 4.3, 0.22, 0, 0.4),
+            ("drone", "drone.mp3", 0.0, 96.0, 0.09, 2, 3),
             ("swoosh-titulo", "whoosh-cinematic.mp3", 4.15, 2.5, 0.35, 0, 0.5),
-            ("ring-2", "ringtone.wav", 15.4, 2.4, 0.16, 0, 0.3),
-            ("resp-1", "respiracion.wav", 32.2, 14.0, 0.08, 1.5, 2),
-            ("resp-2", "respiracion.wav", 57.6, 5.6, 0.16, 1.0, 0.1),
+            ("ring-2", "ringtone.mp3", 15.4, 2.4, 0.16, 0, 0.3),
+            ("resp-1", "respiracion.mp3", 32.2, 14.0, 0.08, 1.5, 2),
+            ("resp-2", "respiracion.mp3", 57.6, 5.6, 0.16, 1.0, 0.1),
             ("golpe-colgar", "impact-bass-2.mp3", 63.1, 2.5, 0.4, 0, 0.5),
             ("golpe-giro", "impact-bass-1.mp3", 79.85, 2.1, 0.55, 0, 1),
             ("glitch", "glitch-1.mp3", 82.3, 1.0, 0.25, 0, 0.2),
-            ("sello-fin", "sello-3am.wav", 89.1, 6.9, 0.4, 0, 2),
+            ("sello-fin", "sello-3am.mp3", 89.1, 6.9, 0.4, 0, 2),
         ],
     ),
 }
@@ -274,7 +274,7 @@ def build(ep):
 
     # ---------- index ----------
     au = [
-        f'      <audio id="voz" src="assets/audio/voz.wav" data-start="0" data-duration="{E["voz_dur"]}" data-track-index="5" data-volume="1"></audio>'
+        f'      <audio id="voz" src="assets/audio/voz.mp3" data-start="0" data-duration="{E["voz_dur"]}" data-track-index="5" data-volume="1"></audio>'
     ]
     lanes = {}
     for aid, f, t, d, v, fi, fo in E["audio"]:

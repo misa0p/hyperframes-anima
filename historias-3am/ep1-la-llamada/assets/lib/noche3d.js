@@ -248,15 +248,15 @@
     box(head, 0.26, 0.2, 0.32, "#141418", 0, 0.62, 0.08, { rough: 0.7 }); // hocico
     box(head, 0.07, 0.16, 0.06, c, -0.1, -0.08, -0.05);
     box(head, 0.07, 0.16, 0.06, c, 0.1, -0.08, -0.05);
-    const eyeC = o.eyes || "#ff2a1a";
-    const eyeL = box(head, 0.05, 0.05, 0.05, eyeC, -0.16, 0.12, 0.1, {
+    const eyeC = o.eyes || "#b0180e";
+    const eyeL = box(head, 0.035, 0.035, 0.04, "#000000", -0.155, 0.12, 0.1, {
       emissive: eyeC,
-      ei: 2.2,
+      ei: 0.9,
       shadow: false,
     });
-    const eyeR = box(head, 0.05, 0.05, 0.05, eyeC, 0.16, 0.12, 0.1, {
+    const eyeR = box(head, 0.035, 0.035, 0.04, "#000000", 0.155, 0.12, 0.1, {
       emissive: eyeC,
-      ei: 2.2,
+      ei: 0.9,
       shadow: false,
     });
     const tail = group(body, 0, 0.15, -1.1);

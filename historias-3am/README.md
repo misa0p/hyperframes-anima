@@ -8,7 +8,7 @@ Guiones de terror para Shorts, Reels y TikTok (vertical 9:16, de 1 a 2 min), hec
 2. **Final abierto**, sin explicar lo ocurrido, con una pregunta al espectador.
 3. **Serie con nombre y sello recurrentes**:
    - Nombre: "Historias de las 3 de la mañana · Ep. N: Título"
-   - Sello sonoro al inicio: tono de las 3:00 (tres campanadas graves, `sello-3am.wav`).
+   - Sello sonoro al inicio: tono de las 3:00 (tres campanadas graves, `sello-3am.mp3`).
    - Frase de cierre fija: "Mañana, otra historia de las 3 de la mañana."
 
 ## Estilo
