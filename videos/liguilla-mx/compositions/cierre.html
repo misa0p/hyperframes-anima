@@ -43,7 +43,7 @@
         <div class="crest" style="left: 150px; top: 600px"><img src="assets/escudos/chivas.svg" alt="Chivas" /></div>
         <div class="crest" style="left: 350px; top: 600px"><img src="assets/escudos/cruzazul.svg" alt="Cruz Azul" /></div>
         <div class="crest" style="left: 550px; top: 600px"><img src="assets/escudos/america.svg" alt="América" /></div>
-        <div class="crest" style="left: 750px; top: 600px"><img src="assets/escudos/atlas.svg" alt="Atlas" /></div>
+        <div id="ci-atlas" class="crest" style="left: 750px; top: 600px"><img src="assets/escudos/atlas.svg" alt="Atlas" /></div>
         <div class="crest" style="left: 150px; top: 800px"><img src="assets/escudos/toluca.svg" alt="Toluca" /></div>
         <div class="crest" style="left: 350px; top: 800px"><img src="assets/escudos/monterrey.svg" alt="Monterrey" /></div>
         <div class="crest" style="left: 550px; top: 800px"><img src="assets/escudos/leon.svg" alt="León" /></div>
@@ -65,6 +65,8 @@
 
       words("#ci-b", [6.86, 7.55]);
       tl.fromTo("#ci-grid .crest", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)", stagger: 0.09 }, 6.95);
+      // Atlas was knocked out in the quarter-finals (Toluca won 4–2 on aggregate)
+      tl.to("#ci-atlas", { opacity: 0.25, scale: 0.85, filter: "grayscale(1)", duration: 0.4, ease: "power2.out" }, 7.9);
       tl.fromTo("#ci-comment", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 8.5);
       tl.fromTo("#ci-arrow", { y: -24 }, { y: 0, duration: 0.5, ease: "expo.out" }, 8.6);
       window.__timelines["cierre"] = tl;
