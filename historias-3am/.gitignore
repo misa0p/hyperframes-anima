@@ -5,3 +5,7 @@ renders/.*
 renders/*.log
 # audio sin comprimir (se versiona la copia comprimida)
 *.wav
+
+# los vídeos finales sí se versionan (el .gitignore raíz ignora renders/)
+!renders/
+!renders/*.mp4
