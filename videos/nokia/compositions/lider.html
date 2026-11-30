@@ -1,0 +1,104 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #ld-plate {
+      left: 240px;
+      top: 640px;
+      width: 600px;
+      height: 200px;
+    }
+    #ld-crown {
+      position: absolute;
+      left: 390px;
+      top: 880px;
+      width: 300px;
+      text-align: center;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 64px;
+      color: #f5c542;
+    }
+    #ld-span {
+      position: absolute;
+      left: 180px;
+      top: 1030px;
+      width: 720px;
+      height: 120px;
+    }
+    #ld-span .bar {
+      position: absolute;
+      left: 60px;
+      top: 26px;
+      width: 600px;
+      height: 10px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.16);
+    }
+    #ld-span .fill {
+      position: absolute;
+      left: 60px;
+      top: 26px;
+      width: 600px;
+      height: 10px;
+      border-radius: 5px;
+      background: #f5c542;
+      transform-origin: 0% 50%;
+    }
+    #ld-span .y {
+      position: absolute;
+      top: 50px;
+      width: 120px;
+      text-align: center;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 34px;
+      color: #fff;
+    }
+  </style>
+  <div id="root" data-composition-id="lider" data-width="1080" data-height="1920">
+    <!-- 10.0–14.5 s -->
+    <div id="ld-a" class="clip t-block" data-start="0" data-duration="4.45" data-track-index="1" style="top: 560px">
+      <div class="t-kicker"><span class="w">Pero lo más interesante:</span></div>
+      <div class="t-big" style="margin-top: 12px"><span class="w">Nokia</span> <span class="w c-red">no era</span> <span class="w">una empresa pequeña</span></div>
+      <div class="t-kicker" style="margin-top: 16px"><span class="w">intentando sobrevivir</span></div>
+    </div>
+
+    <!-- 15.0–20.4 s -->
+    <div id="ld-b" class="clip t-block" data-start="4.45" data-duration="6.05" data-track-index="1" style="top: 330px">
+      <div class="t-kicker"><span class="w">Era el</span></div>
+      <div class="t-big" style="font-size: 96px"><span class="w c-gold">líder mundial</span></div>
+      <div class="t-kicker"><span class="w">de los teléfonos móviles</span></div>
+    </div>
+    <div id="ld-vis" class="clip" data-start="4.45" data-duration="6.05" data-track-index="2" data-layout-allow-overlap>
+      <div id="ld-plate" class="logo-plate"><img src="assets/img/nokia.svg" alt="Nokia" /></div>
+      <div id="ld-crown">Nº 1</div>
+      <div id="ld-span">
+        <div class="bar"></div>
+        <div class="fill"></div>
+        <div class="y" style="left: 0">1998</div>
+        <div class="y" style="left: 600px">2011</div>
+        <div id="ld-dec" class="chip" style="left: 210px; top: 40px; width: 300px">+ de una década</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      NK.words(tl, "#ld-a", [0.0, 0.9, 1.5, 2.0, 3.0]);
+      NK.out(tl, "#ld-a", 4.25);
+
+      NK.words(tl, "#ld-b", [4.6, 5.0, 5.85]);
+      tl.fromTo("#ld-plate", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.5, ease: "expo.out" }, 4.6);
+      tl.fromTo("#ld-crown", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(2)" }, 5.2);
+      // "más de una década": 1998 → 2011 fills
+      tl.fromTo("#ld-span", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "none" }, 7.0);
+      tl.fromTo("#ld-span .fill", { scaleX: 0 }, { scaleX: 1, duration: 1.6, ease: "power2.inOut" }, 7.6);
+      tl.fromTo("#ld-dec", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 8.9);
+      tl.to("#ld-vis > *", { opacity: 0, duration: 0.2, ease: "power2.in" }, 10.25);
+      NK.out(tl, "#ld-b", 10.3);
+      window.__timelines["lider"] = tl;
+    })();
+  </script>
+</template>

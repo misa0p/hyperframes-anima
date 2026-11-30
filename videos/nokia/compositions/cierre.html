@@ -1,0 +1,68 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #ci-slot {
+      position: absolute;
+      left: 270px;
+      top: 860px;
+      width: 540px;
+      height: 190px;
+      border-radius: 32px;
+      border: 4px dashed rgba(255, 255, 255, 0.3);
+    }
+    #ci-nokia {
+      left: 290px;
+      top: 880px;
+      width: 500px;
+      height: 150px;
+    }
+    #ci-new {
+      position: absolute;
+      left: 290px;
+      top: 880px;
+      width: 500px;
+      height: 150px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, #0f6b44, #1d3f99);
+      font-family: "Archivo Black", sans-serif;
+      font-size: 90px;
+      line-height: 150px;
+      text-align: center;
+      color: #ffffff;
+    }
+  </style>
+  <div id="root" data-composition-id="cierre" data-width="1080" data-height="1920">
+    <div id="ci-a" class="clip t-block" data-start="0" data-duration="9.9" data-track-index="1" style="top: 300px">
+      <div class="t-kicker"><span class="w">No importa qué tan</span> <span class="w c-white">grande seas</span></div>
+      <div class="t-kicker" style="margin-top: 18px"><span class="w">si no reaccionas cuando cambia tu industria…</span></div>
+      <div class="t-big" style="font-size: 74px; margin-top: 18px"><span class="w c-gold">alguien más</span> <span class="w">ocupará tu lugar</span></div>
+    </div>
+    <div id="ci-vis" class="clip" data-start="0" data-duration="9.9" data-track-index="2" data-layout-allow-overlap>
+      <div id="ci-slot"></div>
+      <div id="ci-nokia" class="logo-plate"><img src="assets/img/nokia.svg" alt="Nokia" /></div>
+      <div id="ci-new">?</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      NK.words(tl, "#ci-a", [0.14, 1.95, 3.58, 6.02, 6.6]);
+      tl.fromTo("#ci-slot", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "none" }, 0.2);
+      // "grande seas": the Nokia plate fills the slot, big
+      tl.fromTo("#ci-nokia", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1.08, duration: 0.5, ease: "expo.out" }, 1.95);
+      tl.to("#ci-nokia", { scale: 1, duration: 0.4, ease: "power2.out" }, 2.6);
+      tl.fromTo("#ci-new", { x: 300, opacity: 0 }, { x: 300, opacity: 0, duration: 0.01 }, 0);
+      // "si no reaccionas": the plate starts to fade
+      tl.to("#ci-nokia", { opacity: 0.55, filter: "grayscale(1)", duration: 1.2, ease: "power2.inOut" }, 3.7);
+      // "alguien más ocupará tu lugar": a new player pushes it out
+      tl.to("#ci-new", { x: 0, opacity: 1, duration: 0.6, ease: "power3.inOut" }, 6.0);
+      tl.to("#ci-nokia", { x: -820, rotation: -8, duration: 0.6, ease: "power3.inOut" }, 6.05);
+      tl.fromTo("#ci-new", { scale: 1 }, { scale: 1.06, duration: 0.15, ease: "power2.out", yoyo: true, repeat: 1 }, 7.25);
+      window.__timelines["cierre"] = tl;
+    })();
+  </script>
+</template>

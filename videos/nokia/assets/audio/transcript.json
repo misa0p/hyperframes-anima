@@ -1,0 +1,1946 @@
+[
+  {
+    "text": "Hubo",
+    "start": 0.14,
+    "end": 0.25,
+    "id": "w0"
+  },
+  {
+    "text": "una",
+    "start": 0.26,
+    "end": 0.46,
+    "id": "w1"
+  },
+  {
+    "text": "época",
+    "start": 0.46,
+    "end": 0.8,
+    "id": "w2"
+  },
+  {
+    "text": "en",
+    "start": 0.8,
+    "end": 0.93,
+    "id": "w3"
+  },
+  {
+    "text": "la",
+    "start": 0.93,
+    "end": 1.06,
+    "id": "w4"
+  },
+  {
+    "text": "que",
+    "start": 1.06,
+    "end": 1.26,
+    "id": "w5"
+  },
+  {
+    "text": "prácticamente",
+    "start": 1.26,
+    "end": 2.18,
+    "id": "w6"
+  },
+  {
+    "text": "todos",
+    "start": 2.37,
+    "end": 2.65,
+    "id": "w7"
+  },
+  {
+    "text": "tenían",
+    "start": 2.76,
+    "end": 3.28,
+    "id": "w8"
+  },
+  {
+    "text": "un",
+    "start": 3.28,
+    "end": 3.48,
+    "id": "w9"
+  },
+  {
+    "text": "Nokia.",
+    "start": 3.48,
+    "end": 4.24,
+    "id": "w10"
+  },
+  {
+    "text": "Entonces",
+    "start": 4.38,
+    "end": 4.84,
+    "id": "w11"
+  },
+  {
+    "text": "llegó",
+    "start": 4.84,
+    "end": 5.22,
+    "id": "w12"
+  },
+  {
+    "text": "el",
+    "start": 5.22,
+    "end": 5.37,
+    "id": "w13"
+  },
+  {
+    "text": "iPhone,",
+    "start": 5.37,
+    "end": 5.88,
+    "id": "w14"
+  },
+  {
+    "text": "y",
+    "start": 5.88,
+    "end": 5.95,
+    "id": "w15"
+  },
+  {
+    "text": "en",
+    "start": 5.99,
+    "end": 6.16,
+    "id": "w16"
+  },
+  {
+    "text": "pocos",
+    "start": 6.16,
+    "end": 6.63,
+    "id": "w17"
+  },
+  {
+    "text": "años,",
+    "start": 6.63,
+    "end": 7.15,
+    "id": "w18"
+  },
+  {
+    "text": "Nokia",
+    "start": 7.15,
+    "end": 7.44,
+    "id": "w19"
+  },
+  {
+    "text": "dejó",
+    "start": 7.44,
+    "end": 7.66,
+    "id": "w20"
+  },
+  {
+    "text": "de",
+    "start": 7.66,
+    "end": 7.77,
+    "id": "w21"
+  },
+  {
+    "text": "fabricar",
+    "start": 7.77,
+    "end": 8.28,
+    "id": "w22"
+  },
+  {
+    "text": "sus",
+    "start": 8.28,
+    "end": 8.49,
+    "id": "w23"
+  },
+  {
+    "text": "propios",
+    "start": 8.64,
+    "end": 8.98,
+    "id": "w24"
+  },
+  {
+    "text": "teléfonos.",
+    "start": 9,
+    "end": 9.84,
+    "id": "w25"
+  },
+  {
+    "text": "Pero",
+    "start": 10.02,
+    "end": 10.15,
+    "id": "w26"
+  },
+  {
+    "text": "lo",
+    "start": 10.15,
+    "end": 10.28,
+    "id": "w27"
+  },
+  {
+    "text": "más",
+    "start": 10.28,
+    "end": 10.48,
+    "id": "w28"
+  },
+  {
+    "text": "interesante",
+    "start": 10.48,
+    "end": 11.15,
+    "id": "w29"
+  },
+  {
+    "text": "es",
+    "start": 11.3,
+    "end": 11.37,
+    "id": "w30"
+  },
+  {
+    "text": "que",
+    "start": 11.37,
+    "end": 11.57,
+    "id": "w31"
+  },
+  {
+    "text": "Nokia",
+    "start": 11.57,
+    "end": 11.9,
+    "id": "w32"
+  },
+  {
+    "text": "no",
+    "start": 11.9,
+    "end": 12.04,
+    "id": "w33"
+  },
+  {
+    "text": "era",
+    "start": 12.04,
+    "end": 12.05,
+    "id": "w34"
+  },
+  {
+    "text": "una",
+    "start": 12.25,
+    "end": 12.44,
+    "id": "w35"
+  },
+  {
+    "text": "empresa",
+    "start": 12.44,
+    "end": 12.92,
+    "id": "w36"
+  },
+  {
+    "text": "pequeña",
+    "start": 12.92,
+    "end": 13.39,
+    "id": "w37"
+  },
+  {
+    "text": "intentando",
+    "start": 13.39,
+    "end": 14.08,
+    "id": "w38"
+  },
+  {
+    "text": "sobrevivir.",
+    "start": 14.28,
+    "end": 14.88,
+    "id": "w39"
+  },
+  {
+    "text": "Era",
+    "start": 15.02,
+    "end": 15.07,
+    "id": "w40"
+  },
+  {
+    "text": "el",
+    "start": 15.07,
+    "end": 15.2,
+    "id": "w41"
+  },
+  {
+    "text": "líder",
+    "start": 15.2,
+    "end": 15.52,
+    "id": "w42"
+  },
+  {
+    "text": "mundial",
+    "start": 15.52,
+    "end": 15.98,
+    "id": "w43"
+  },
+  {
+    "text": "de",
+    "start": 15.98,
+    "end": 16.1,
+    "id": "w44"
+  },
+  {
+    "text": "los",
+    "start": 16.1,
+    "end": 16.16,
+    "id": "w45"
+  },
+  {
+    "text": "teléfonos",
+    "start": 16.3,
+    "end": 16.87,
+    "id": "w46"
+  },
+  {
+    "text": "móviles",
+    "start": 16.87,
+    "end": 17.38,
+    "id": "w47"
+  },
+  {
+    "text": "y",
+    "start": 17.38,
+    "end": 17.43,
+    "id": "w48"
+  },
+  {
+    "text": "había",
+    "start": 17.43,
+    "end": 17.71,
+    "id": "w49"
+  },
+  {
+    "text": "mantenido",
+    "start": 17.71,
+    "end": 18.22,
+    "id": "w50"
+  },
+  {
+    "text": "esa",
+    "start": 18.22,
+    "end": 18.39,
+    "id": "w51"
+  },
+  {
+    "text": "posición",
+    "start": 18.39,
+    "end": 18.63,
+    "id": "w52"
+  },
+  {
+    "text": "durante",
+    "start": 19.28,
+    "end": 19.46,
+    "id": "w53"
+  },
+  {
+    "text": "más",
+    "start": 19.47,
+    "end": 19.7,
+    "id": "w54"
+  },
+  {
+    "text": "de",
+    "start": 19.7,
+    "end": 19.86,
+    "id": "w55"
+  },
+  {
+    "text": "una",
+    "start": 19.86,
+    "end": 20.1,
+    "id": "w56"
+  },
+  {
+    "text": "década.",
+    "start": 20.1,
+    "end": 20.84,
+    "id": "w57"
+  },
+  {
+    "text": "En",
+    "start": 20.98,
+    "end": 20.99,
+    "id": "w58"
+  },
+  {
+    "text": "2007,",
+    "start": 20.99,
+    "end": 21.97,
+    "id": "w59"
+  },
+  {
+    "text": "Apple",
+    "start": 22.04,
+    "end": 22.37,
+    "id": "w60"
+  },
+  {
+    "text": "presentó",
+    "start": 22.47,
+    "end": 23,
+    "id": "w61"
+  },
+  {
+    "text": "el",
+    "start": 23,
+    "end": 23.02,
+    "id": "w62"
+  },
+  {
+    "text": "iPhone.",
+    "start": 23.21,
+    "end": 23.64,
+    "id": "w63"
+  },
+  {
+    "text": "Yel",
+    "start": 23.7,
+    "end": 23.82,
+    "id": "w64"
+  },
+  {
+    "text": "problema",
+    "start": 23.82,
+    "end": 24.3,
+    "id": "w65"
+  },
+  {
+    "text": "para",
+    "start": 24.31,
+    "end": 24.53,
+    "id": "w66"
+  },
+  {
+    "text": "Nokia",
+    "start": 24.55,
+    "end": 24.85,
+    "id": "w67"
+  },
+  {
+    "text": "no",
+    "start": 24.85,
+    "end": 24.93,
+    "id": "w68"
+  },
+  {
+    "text": "era",
+    "start": 25.06,
+    "end": 25.15,
+    "id": "w69"
+  },
+  {
+    "text": "que",
+    "start": 25.15,
+    "end": 25.33,
+    "id": "w70"
+  },
+  {
+    "text": "el",
+    "start": 25.33,
+    "end": 25.45,
+    "id": "w71"
+  },
+  {
+    "text": "iPhone",
+    "start": 25.45,
+    "end": 25.81,
+    "id": "w72"
+  },
+  {
+    "text": "pudiera",
+    "start": 26,
+    "end": 26.24,
+    "id": "w73"
+  },
+  {
+    "text": "hacer",
+    "start": 26.24,
+    "end": 26.54,
+    "id": "w74"
+  },
+  {
+    "text": "llamadas",
+    "start": 26.54,
+    "end": 27,
+    "id": "w75"
+  },
+  {
+    "text": "mejor.",
+    "start": 27.06,
+    "end": 27.39,
+    "id": "w76"
+  },
+  {
+    "text": "El",
+    "start": 27.39,
+    "end": 27.74,
+    "id": "w77"
+  },
+  {
+    "text": "problema",
+    "start": 27.74,
+    "end": 28.23,
+    "id": "w78"
+  },
+  {
+    "text": "era",
+    "start": 28.23,
+    "end": 28.42,
+    "id": "w79"
+  },
+  {
+    "text": "que",
+    "start": 28.42,
+    "end": 28.61,
+    "id": "w80"
+  },
+  {
+    "text": "estaba",
+    "start": 28.61,
+    "end": 28.87,
+    "id": "w81"
+  },
+  {
+    "text": "cambiando",
+    "start": 29.02,
+    "end": 29.56,
+    "id": "w82"
+  },
+  {
+    "text": "lo",
+    "start": 29.56,
+    "end": 29.62,
+    "id": "w83"
+  },
+  {
+    "text": "que",
+    "start": 29.68,
+    "end": 29.78,
+    "id": "w84"
+  },
+  {
+    "text": "la",
+    "start": 29.97,
+    "end": 29.99,
+    "id": "w85"
+  },
+  {
+    "text": "gente",
+    "start": 29.99,
+    "end": 30.25,
+    "id": "w86"
+  },
+  {
+    "text": "esperaba",
+    "start": 30.36,
+    "end": 30.82,
+    "id": "w87"
+  },
+  {
+    "text": "de",
+    "start": 30.82,
+    "end": 30.94,
+    "id": "w88"
+  },
+  {
+    "text": "un",
+    "start": 30.94,
+    "end": 31.04,
+    "id": "w89"
+  },
+  {
+    "text": "teléfono.",
+    "start": 31.04,
+    "end": 31.84,
+    "id": "w90"
+  },
+  {
+    "text": "Ahora",
+    "start": 31.98,
+    "end": 32.18,
+    "id": "w91"
+  },
+  {
+    "text": "importaban",
+    "start": 32.18,
+    "end": 32.86,
+    "id": "w92"
+  },
+  {
+    "text": "la",
+    "start": 32.86,
+    "end": 32.97,
+    "id": "w93"
+  },
+  {
+    "text": "pantalla",
+    "start": 33.04,
+    "end": 33.53,
+    "id": "w94"
+  },
+  {
+    "text": "táctil,",
+    "start": 33.54,
+    "end": 34.02,
+    "id": "w95"
+  },
+  {
+    "text": "las",
+    "start": 34.21,
+    "end": 34.26,
+    "id": "w96"
+  },
+  {
+    "text": "aplicaciones",
+    "start": 34.26,
+    "end": 35.08,
+    "id": "w97"
+  },
+  {
+    "text": "y,",
+    "start": 35.08,
+    "end": 35.27,
+    "id": "w98"
+  },
+  {
+    "text": "sobre",
+    "start": 35.27,
+    "end": 35.56,
+    "id": "w99"
+  },
+  {
+    "text": "todo,",
+    "start": 35.6,
+    "end": 36.01,
+    "id": "w100"
+  },
+  {
+    "text": "el",
+    "start": 36.09,
+    "end": 36.13,
+    "id": "w101"
+  },
+  {
+    "text": "sistema",
+    "start": 36.24,
+    "end": 36.62,
+    "id": "w102"
+  },
+  {
+    "text": "operativo.",
+    "start": 36.62,
+    "end": 37.44,
+    "id": "w103"
+  },
+  {
+    "text": "Nokia",
+    "start": 37.74,
+    "end": 37.93,
+    "id": "w104"
+  },
+  {
+    "text": "tenía",
+    "start": 37.93,
+    "end": 38.26,
+    "id": "w105"
+  },
+  {
+    "text": "Simbian,",
+    "start": 38.26,
+    "end": 38.85,
+    "id": "w106"
+  },
+  {
+    "text": "un",
+    "start": 38.85,
+    "end": 38.89,
+    "id": "w107"
+  },
+  {
+    "text": "sistema",
+    "start": 39.02,
+    "end": 39.44,
+    "id": "w108"
+  },
+  {
+    "text": "que",
+    "start": 39.44,
+    "end": 39.62,
+    "id": "w109"
+  },
+  {
+    "text": "había",
+    "start": 39.68,
+    "end": 39.77,
+    "id": "w110"
+  },
+  {
+    "text": "funcionado",
+    "start": 39.97,
+    "end": 40.62,
+    "id": "w111"
+  },
+  {
+    "text": "durante",
+    "start": 40.62,
+    "end": 41.08,
+    "id": "w112"
+  },
+  {
+    "text": "años.",
+    "start": 41.08,
+    "end": 41.6,
+    "id": "w113"
+  },
+  {
+    "text": "Pero",
+    "start": 41.74,
+    "end": 41.86,
+    "id": "w114"
+  },
+  {
+    "text": "mientras",
+    "start": 41.86,
+    "end": 42.38,
+    "id": "w115"
+  },
+  {
+    "text": "Apple",
+    "start": 42.38,
+    "end": 42.7,
+    "id": "w116"
+  },
+  {
+    "text": "construía",
+    "start": 42.7,
+    "end": 43.28,
+    "id": "w117"
+  },
+  {
+    "text": "un",
+    "start": 43.28,
+    "end": 43.41,
+    "id": "w118"
+  },
+  {
+    "text": "nuevo",
+    "start": 43.41,
+    "end": 43.73,
+    "id": "w119"
+  },
+  {
+    "text": "ecosistema",
+    "start": 43.73,
+    "end": 44.36,
+    "id": "w120"
+  },
+  {
+    "text": "y",
+    "start": 44.38,
+    "end": 44.43,
+    "id": "w121"
+  },
+  {
+    "text": "Android",
+    "start": 44.43,
+    "end": 44.88,
+    "id": "w122"
+  },
+  {
+    "text": "comenzaba",
+    "start": 44.88,
+    "end": 45.35,
+    "id": "w123"
+  },
+  {
+    "text": "a",
+    "start": 45.45,
+    "end": 45.51,
+    "id": "w124"
+  },
+  {
+    "text": "crecer,",
+    "start": 45.52,
+    "end": 46.04,
+    "id": "w125"
+  },
+  {
+    "text": "Simbian",
+    "start": 46.04,
+    "end": 46.48,
+    "id": "w126"
+  },
+  {
+    "text": "empezó",
+    "start": 46.51,
+    "end": 46.87,
+    "id": "w127"
+  },
+  {
+    "text": "a",
+    "start": 46.87,
+    "end": 46.93,
+    "id": "w128"
+  },
+  {
+    "text": "quedarse",
+    "start": 46.93,
+    "end": 47.21,
+    "id": "w129"
+  },
+  {
+    "text": "atrás.",
+    "start": 47.53,
+    "end": 48,
+    "id": "w130"
+  },
+  {
+    "text": "Yla",
+    "start": 48.07,
+    "end": 48.21,
+    "id": "w131"
+  },
+  {
+    "text": "tienda",
+    "start": 48.21,
+    "end": 48.65,
+    "id": "w132"
+  },
+  {
+    "text": "de",
+    "start": 48.65,
+    "end": 48.79,
+    "id": "w133"
+  },
+  {
+    "text": "aplicaciones",
+    "start": 48.79,
+    "end": 49.68,
+    "id": "w134"
+  },
+  {
+    "text": "de",
+    "start": 49.68,
+    "end": 49.82,
+    "id": "w135"
+  },
+  {
+    "text": "Nokia",
+    "start": 49.82,
+    "end": 50.17,
+    "id": "w136"
+  },
+  {
+    "text": "tampoco",
+    "start": 50.37,
+    "end": 50.65,
+    "id": "w137"
+  },
+  {
+    "text": "podía",
+    "start": 50.76,
+    "end": 51.08,
+    "id": "w138"
+  },
+  {
+    "text": "competir",
+    "start": 51.08,
+    "end": 51.66,
+    "id": "w139"
+  },
+  {
+    "text": "con",
+    "start": 51.66,
+    "end": 51.75,
+    "id": "w140"
+  },
+  {
+    "text": "la",
+    "start": 51.89,
+    "end": 52.02,
+    "id": "w141"
+  },
+  {
+    "text": "de",
+    "start": 52.02,
+    "end": 52.16,
+    "id": "w142"
+  },
+  {
+    "text": "Apple.",
+    "start": 52.4,
+    "end": 52.84,
+    "id": "w143"
+  },
+  {
+    "text": "Entonces",
+    "start": 52.98,
+    "end": 53.35,
+    "id": "w144"
+  },
+  {
+    "text": "Nokia",
+    "start": 53.35,
+    "end": 53.66,
+    "id": "w145"
+  },
+  {
+    "text": "tomó",
+    "start": 53.67,
+    "end": 53.92,
+    "id": "w146"
+  },
+  {
+    "text": "una",
+    "start": 53.92,
+    "end": 54.11,
+    "id": "w147"
+  },
+  {
+    "text": "decisión",
+    "start": 54.11,
+    "end": 54.62,
+    "id": "w148"
+  },
+  {
+    "text": "que",
+    "start": 54.62,
+    "end": 54.81,
+    "id": "w149"
+  },
+  {
+    "text": "cambiaría",
+    "start": 54.81,
+    "end": 55.38,
+    "id": "w150"
+  },
+  {
+    "text": "su",
+    "start": 55.38,
+    "end": 55.49,
+    "id": "w151"
+  },
+  {
+    "text": "historia.",
+    "start": 55.6,
+    "end": 56.27,
+    "id": "w152"
+  },
+  {
+    "text": "En",
+    "start": 56.27,
+    "end": 56.42,
+    "id": "w153"
+  },
+  {
+    "text": "2011",
+    "start": 56.42,
+    "end": 57.12,
+    "id": "w154"
+  },
+  {
+    "text": "se",
+    "start": 57.17,
+    "end": 57.27,
+    "id": "w155"
+  },
+  {
+    "text": "asoció",
+    "start": 57.27,
+    "end": 57.56,
+    "id": "w156"
+  },
+  {
+    "text": "con",
+    "start": 57.7,
+    "end": 57.81,
+    "id": "w157"
+  },
+  {
+    "text": "Microsoft",
+    "start": 57.81,
+    "end": 58.36,
+    "id": "w158"
+  },
+  {
+    "text": "y",
+    "start": 58.38,
+    "end": 58.43,
+    "id": "w159"
+  },
+  {
+    "text": "eligió",
+    "start": 58.43,
+    "end": 58.8,
+    "id": "w160"
+  },
+  {
+    "text": "Windows",
+    "start": 58.8,
+    "end": 59.24,
+    "id": "w161"
+  },
+  {
+    "text": "Phone",
+    "start": 59.24,
+    "end": 59.55,
+    "id": "w162"
+  },
+  {
+    "text": "como",
+    "start": 59.55,
+    "end": 59.79,
+    "id": "w163"
+  },
+  {
+    "text": "su",
+    "start": 59.8,
+    "end": 59.92,
+    "id": "w164"
+  },
+  {
+    "text": "principal",
+    "start": 59.92,
+    "end": 60.03,
+    "id": "w165"
+  },
+  {
+    "text": "plataforma",
+    "start": 60.68,
+    "end": 61.1,
+    "id": "w166"
+  },
+  {
+    "text": "para",
+    "start": 61.1,
+    "end": 61.35,
+    "id": "w167"
+  },
+  {
+    "text": "smartphones.",
+    "start": 61.35,
+    "end": 62.32,
+    "id": "w168"
+  },
+  {
+    "text": "Parecía",
+    "start": 62.46,
+    "end": 62.76,
+    "id": "w169"
+  },
+  {
+    "text": "una",
+    "start": 62.76,
+    "end": 62.95,
+    "id": "w170"
+  },
+  {
+    "text": "forma",
+    "start": 62.95,
+    "end": 63.27,
+    "id": "w171"
+  },
+  {
+    "text": "de",
+    "start": 63.27,
+    "end": 63.39,
+    "id": "w172"
+  },
+  {
+    "text": "regresar",
+    "start": 63.39,
+    "end": 63.85,
+    "id": "w173"
+  },
+  {
+    "text": "a",
+    "start": 63.85,
+    "end": 63.95,
+    "id": "w174"
+  },
+  {
+    "text": "la",
+    "start": 63.95,
+    "end": 64.03,
+    "id": "w175"
+  },
+  {
+    "text": "competencia,",
+    "start": 64.07,
+    "end": 64.96,
+    "id": "w176"
+  },
+  {
+    "text": "pero",
+    "start": 64.96,
+    "end": 65.22,
+    "id": "w177"
+  },
+  {
+    "text": "el",
+    "start": 65.22,
+    "end": 65.35,
+    "id": "w178"
+  },
+  {
+    "text": "mercado",
+    "start": 65.35,
+    "end": 65.8,
+    "id": "w179"
+  },
+  {
+    "text": "ya",
+    "start": 65.8,
+    "end": 65.93,
+    "id": "w180"
+  },
+  {
+    "text": "estaba",
+    "start": 65.93,
+    "end": 66.07,
+    "id": "w181"
+  },
+  {
+    "text": "avanzando",
+    "start": 66.32,
+    "end": 66.86,
+    "id": "w182"
+  },
+  {
+    "text": "demasiado",
+    "start": 66.91,
+    "end": 67.47,
+    "id": "w183"
+  },
+  {
+    "text": "rápido.",
+    "start": 67.47,
+    "end": 67.93,
+    "id": "w184"
+  },
+  {
+    "text": "Yaquí",
+    "start": 68.14,
+    "end": 68.41,
+    "id": "w185"
+  },
+  {
+    "text": "está",
+    "start": 68.41,
+    "end": 68.68,
+    "id": "w186"
+  },
+  {
+    "text": "una",
+    "start": 68.68,
+    "end": 68.88,
+    "id": "w187"
+  },
+  {
+    "text": "de",
+    "start": 68.88,
+    "end": 69.01,
+    "id": "w188"
+  },
+  {
+    "text": "las",
+    "start": 69.01,
+    "end": 69.21,
+    "id": "w189"
+  },
+  {
+    "text": "partes",
+    "start": 69.21,
+    "end": 69.61,
+    "id": "w190"
+  },
+  {
+    "text": "más",
+    "start": 69.71,
+    "end": 69.79,
+    "id": "w191"
+  },
+  {
+    "text": "interesantes.",
+    "start": 69.83,
+    "end": 70.92,
+    "id": "w192"
+  },
+  {
+    "text": "El",
+    "start": 70.92,
+    "end": 71.06,
+    "id": "w193"
+  },
+  {
+    "text": "problema",
+    "start": 71.06,
+    "end": 71.59,
+    "id": "w194"
+  },
+  {
+    "text": "de",
+    "start": 71.68,
+    "end": 71.76,
+    "id": "w195"
+  },
+  {
+    "text": "Nokia",
+    "start": 71.76,
+    "end": 72.05,
+    "id": "w196"
+  },
+  {
+    "text": "no",
+    "start": 72.12,
+    "end": 72.2,
+    "id": "w197"
+  },
+  {
+    "text": "fue",
+    "start": 72.34,
+    "end": 72.46,
+    "id": "w198"
+  },
+  {
+    "text": "solamente",
+    "start": 72.55,
+    "end": 73.08,
+    "id": "w199"
+  },
+  {
+    "text": "tecnológico.",
+    "start": 73.09,
+    "end": 74.08,
+    "id": "w200"
+  },
+  {
+    "text": "Investigaciones",
+    "start": 74.22,
+    "end": 75.02,
+    "id": "w201"
+  },
+  {
+    "text": "sobre",
+    "start": 75.02,
+    "end": 75.33,
+    "id": "w202"
+  },
+  {
+    "text": "la",
+    "start": 75.33,
+    "end": 75.37,
+    "id": "w203"
+  },
+  {
+    "text": "empresa",
+    "start": 75.5,
+    "end": 75.89,
+    "id": "w204"
+  },
+  {
+    "text": "encontraron",
+    "start": 75.89,
+    "end": 76.57,
+    "id": "w205"
+  },
+  {
+    "text": "que",
+    "start": 76.57,
+    "end": 76.73,
+    "id": "w206"
+  },
+  {
+    "text": "existía",
+    "start": 76.84,
+    "end": 77.18,
+    "id": "w207"
+  },
+  {
+    "text": "miedo",
+    "start": 77.18,
+    "end": 77.44,
+    "id": "w208"
+  },
+  {
+    "text": "dentro",
+    "start": 77.5,
+    "end": 77.79,
+    "id": "w209"
+  },
+  {
+    "text": "de",
+    "start": 77.85,
+    "end": 77.86,
+    "id": "w210"
+  },
+  {
+    "text": "la",
+    "start": 77.98,
+    "end": 78.1,
+    "id": "w211"
+  },
+  {
+    "text": "organización.",
+    "start": 78.48,
+    "end": 79.12,
+    "id": "w212"
+  },
+  {
+    "text": "Algunos",
+    "start": 79.26,
+    "end": 79.61,
+    "id": "w213"
+  },
+  {
+    "text": "directivos",
+    "start": 79.61,
+    "end": 80.25,
+    "id": "w214"
+  },
+  {
+    "text": "temían",
+    "start": 80.32,
+    "end": 80.66,
+    "id": "w215"
+  },
+  {
+    "text": "a",
+    "start": 80.75,
+    "end": 80.8,
+    "id": "w216"
+  },
+  {
+    "text": "la",
+    "start": 80.8,
+    "end": 80.94,
+    "id": "w217"
+  },
+  {
+    "text": "competencia",
+    "start": 80.94,
+    "end": 81.72,
+    "id": "w218"
+  },
+  {
+    "text": "y",
+    "start": 81.72,
+    "end": 81.77,
+    "id": "w219"
+  },
+  {
+    "text": "otros",
+    "start": 81.88,
+    "end": 82.1,
+    "id": "w220"
+  },
+  {
+    "text": "tenían",
+    "start": 82.1,
+    "end": 82.48,
+    "id": "w221"
+  },
+  {
+    "text": "miedo",
+    "start": 82.48,
+    "end": 82.8,
+    "id": "w222"
+  },
+  {
+    "text": "de",
+    "start": 82.8,
+    "end": 82.86,
+    "id": "w223"
+  },
+  {
+    "text": "comunicar",
+    "start": 82.92,
+    "end": 83.49,
+    "id": "w224"
+  },
+  {
+    "text": "malas",
+    "start": 83.52,
+    "end": 83.8,
+    "id": "w225"
+  },
+  {
+    "text": "noticias",
+    "start": 83.8,
+    "end": 84.3,
+    "id": "w226"
+  },
+  {
+    "text": "hacia",
+    "start": 84.3,
+    "end": 84.62,
+    "id": "w227"
+  },
+  {
+    "text": "arriba.",
+    "start": 84.62,
+    "end": 85.24,
+    "id": "w228"
+  },
+  {
+    "text": "Eso",
+    "start": 85.38,
+    "end": 85.43,
+    "id": "w229"
+  },
+  {
+    "text": "hizo",
+    "start": 85.43,
+    "end": 85.69,
+    "id": "w230"
+  },
+  {
+    "text": "que",
+    "start": 85.69,
+    "end": 85.88,
+    "id": "w231"
+  },
+  {
+    "text": "la",
+    "start": 85.88,
+    "end": 86.01,
+    "id": "w232"
+  },
+  {
+    "text": "empresa",
+    "start": 86.01,
+    "end": 86.46,
+    "id": "w233"
+  },
+  {
+    "text": "reaccionara",
+    "start": 86.46,
+    "end": 87.16,
+    "id": "w234"
+  },
+  {
+    "text": "más",
+    "start": 87.16,
+    "end": 87.35,
+    "id": "w235"
+  },
+  {
+    "text": "lento",
+    "start": 87.35,
+    "end": 87.67,
+    "id": "w236"
+  },
+  {
+    "text": "de",
+    "start": 87.67,
+    "end": 87.8,
+    "id": "w237"
+  },
+  {
+    "text": "lo",
+    "start": 87.8,
+    "end": 87.89,
+    "id": "w238"
+  },
+  {
+    "text": "que",
+    "start": 87.99,
+    "end": 88.12,
+    "id": "w239"
+  },
+  {
+    "text": "necesitaba.",
+    "start": 88.12,
+    "end": 88.97,
+    "id": "w240"
+  },
+  {
+    "text": "Mientras",
+    "start": 89.09,
+    "end": 89.49,
+    "id": "w241"
+  },
+  {
+    "text": "Nokia",
+    "start": 89.49,
+    "end": 89.71,
+    "id": "w242"
+  },
+  {
+    "text": "intentaba",
+    "start": 89.8,
+    "end": 90.29,
+    "id": "w243"
+  },
+  {
+    "text": "recuperar",
+    "start": 90.29,
+    "end": 90.8,
+    "id": "w244"
+  },
+  {
+    "text": "terreno,",
+    "start": 90.8,
+    "end": 91.22,
+    "id": "w245"
+  },
+  {
+    "text": "Samsung",
+    "start": 91.41,
+    "end": 91.8,
+    "id": "w246"
+  },
+  {
+    "text": "terminó",
+    "start": 91.82,
+    "end": 92.27,
+    "id": "w247"
+  },
+  {
+    "text": "superándola",
+    "start": 92.27,
+    "end": 92.81,
+    "id": "w248"
+  },
+  {
+    "text": "en",
+    "start": 92.97,
+    "end": 93.11,
+    "id": "w249"
+  },
+  {
+    "text": "teléfonos",
+    "start": 93.11,
+    "end": 93.68,
+    "id": "w250"
+  },
+  {
+    "text": "móviles.",
+    "start": 93.68,
+    "end": 94.2,
+    "id": "w251"
+  },
+  {
+    "text": "Yen",
+    "start": 94.26,
+    "end": 94.39,
+    "id": "w252"
+  },
+  {
+    "text": "2013",
+    "start": 94.39,
+    "end": 95.2,
+    "id": "w253"
+  },
+  {
+    "text": "Nokia",
+    "start": 95.2,
+    "end": 95.47,
+    "id": "w254"
+  },
+  {
+    "text": "anunció",
+    "start": 95.62,
+    "end": 96,
+    "id": "w255"
+  },
+  {
+    "text": "que",
+    "start": 96,
+    "end": 96.2,
+    "id": "w256"
+  },
+  {
+    "text": "vendería",
+    "start": 96.2,
+    "end": 96.73,
+    "id": "w257"
+  },
+  {
+    "text": "prácticamente",
+    "start": 96.73,
+    "end": 97.68,
+    "id": "w258"
+  },
+  {
+    "text": "todo",
+    "start": 97.68,
+    "end": 97.93,
+    "id": "w259"
+  },
+  {
+    "text": "su",
+    "start": 97.93,
+    "end": 97.97,
+    "id": "w260"
+  },
+  {
+    "text": "negocio",
+    "start": 98.09,
+    "end": 98.56,
+    "id": "w261"
+  },
+  {
+    "text": "de",
+    "start": 98.6,
+    "end": 98.69,
+    "id": "w262"
+  },
+  {
+    "text": "dispositivos",
+    "start": 98.69,
+    "end": 99.5,
+    "id": "w263"
+  },
+  {
+    "text": "y",
+    "start": 99.5,
+    "end": 99.54,
+    "id": "w264"
+  },
+  {
+    "text": "servicios",
+    "start": 99.64,
+    "end": 100.17,
+    "id": "w265"
+  },
+  {
+    "text": "a",
+    "start": 100.17,
+    "end": 100.23,
+    "id": "w266"
+  },
+  {
+    "text": "Microsoft.",
+    "start": 100.23,
+    "end": 101,
+    "id": "w267"
+  },
+  {
+    "text": "La",
+    "start": 101,
+    "end": 101.22,
+    "id": "w268"
+  },
+  {
+    "text": "operación",
+    "start": 101.22,
+    "end": 101.75,
+    "id": "w269"
+  },
+  {
+    "text": "terminó",
+    "start": 101.84,
+    "end": 102.29,
+    "id": "w270"
+  },
+  {
+    "text": "en",
+    "start": 102.29,
+    "end": 102.37,
+    "id": "w271"
+  },
+  {
+    "text": "2014.",
+    "start": 102.5,
+    "end": 103.28,
+    "id": "w272"
+  },
+  {
+    "text": "Yasí,",
+    "start": 103.34,
+    "end": 103.67,
+    "id": "w273"
+  },
+  {
+    "text": "la",
+    "start": 103.67,
+    "end": 103.8,
+    "id": "w274"
+  },
+  {
+    "text": "empresa",
+    "start": 103.8,
+    "end": 104.28,
+    "id": "w275"
+  },
+  {
+    "text": "que",
+    "start": 104.28,
+    "end": 104.41,
+    "id": "w276"
+  },
+  {
+    "text": "alguna",
+    "start": 104.48,
+    "end": 104.81,
+    "id": "w277"
+  },
+  {
+    "text": "vez",
+    "start": 104.91,
+    "end": 105.09,
+    "id": "w278"
+  },
+  {
+    "text": "dominó",
+    "start": 105.09,
+    "end": 105.48,
+    "id": "w279"
+  },
+  {
+    "text": "los",
+    "start": 105.65,
+    "end": 105.69,
+    "id": "w280"
+  },
+  {
+    "text": "teléfonos",
+    "start": 105.69,
+    "end": 106.28,
+    "id": "w281"
+  },
+  {
+    "text": "del",
+    "start": 106.28,
+    "end": 106.48,
+    "id": "w282"
+  },
+  {
+    "text": "mundo,",
+    "start": 106.48,
+    "end": 107.02,
+    "id": "w283"
+  },
+  {
+    "text": "dejó",
+    "start": 107.04,
+    "end": 107.28,
+    "id": "w284"
+  },
+  {
+    "text": "de",
+    "start": 107.28,
+    "end": 107.4,
+    "id": "w285"
+  },
+  {
+    "text": "fabricar",
+    "start": 107.68,
+    "end": 107.89,
+    "id": "w286"
+  },
+  {
+    "text": "teléfonos",
+    "start": 107.89,
+    "end": 108.43,
+    "id": "w287"
+  },
+  {
+    "text": "bajo",
+    "start": 108.43,
+    "end": 108.62,
+    "id": "w288"
+  },
+  {
+    "text": "su",
+    "start": 108.73,
+    "end": 108.79,
+    "id": "w289"
+  },
+  {
+    "text": "propio",
+    "start": 108.79,
+    "end": 108.89,
+    "id": "w290"
+  },
+  {
+    "text": "control.",
+    "start": 109.24,
+    "end": 109.84,
+    "id": "w291"
+  },
+  {
+    "text": "Pero",
+    "start": 109.98,
+    "end": 110.13,
+    "id": "w292"
+  },
+  {
+    "text": "Nokia",
+    "start": 110.13,
+    "end": 110.5,
+    "id": "w293"
+  },
+  {
+    "text": "no",
+    "start": 110.5,
+    "end": 110.64,
+    "id": "w294"
+  },
+  {
+    "text": "desapareció,",
+    "start": 110.64,
+    "end": 111.55,
+    "id": "w295"
+  },
+  {
+    "text": "simplemente",
+    "start": 111.59,
+    "end": 112.4,
+    "id": "w296"
+  },
+  {
+    "text": "tuvo",
+    "start": 112.4,
+    "end": 112.69,
+    "id": "w297"
+  },
+  {
+    "text": "que",
+    "start": 112.69,
+    "end": 112.91,
+    "id": "w298"
+  },
+  {
+    "text": "reinventarse.",
+    "start": 112.91,
+    "end": 113.84,
+    "id": "w299"
+  },
+  {
+    "text": "Yesa,",
+    "start": 113.91,
+    "end": 114.27,
+    "id": "w300"
+  },
+  {
+    "text": "quizás",
+    "start": 114.27,
+    "end": 114.68,
+    "id": "w301"
+  },
+  {
+    "text": "sea",
+    "start": 114.73,
+    "end": 114.92,
+    "id": "w302"
+  },
+  {
+    "text": "la",
+    "start": 114.92,
+    "end": 115.06,
+    "id": "w303"
+  },
+  {
+    "text": "verdadera",
+    "start": 115.06,
+    "end": 115.72,
+    "id": "w304"
+  },
+  {
+    "text": "lección,",
+    "start": 115.72,
+    "end": 116.44,
+    "id": "w305"
+  },
+  {
+    "text": "no",
+    "start": 116.44,
+    "end": 116.68,
+    "id": "w306"
+  },
+  {
+    "text": "importa",
+    "start": 116.68,
+    "end": 117.43,
+    "id": "w307"
+  },
+  {
+    "text": "qué",
+    "start": 117.43,
+    "end": 117.59,
+    "id": "w308"
+  },
+  {
+    "text": "tan",
+    "start": 118.24,
+    "end": 118.25,
+    "id": "w309"
+  },
+  {
+    "text": "grande",
+    "start": 118.25,
+    "end": 118.98,
+    "id": "w310"
+  },
+  {
+    "text": "seas.",
+    "start": 118.98,
+    "end": 119.88,
+    "id": "w311"
+  },
+  {
+    "text": "Si",
+    "start": 119.88,
+    "end": 120.02,
+    "id": "w312"
+  },
+  {
+    "text": "no",
+    "start": 120.02,
+    "end": 120.12,
+    "id": "w313"
+  },
+  {
+    "text": "reaccionas",
+    "start": 120.12,
+    "end": 120.72,
+    "id": "w314"
+  },
+  {
+    "text": "cuando",
+    "start": 120.72,
+    "end": 121.09,
+    "id": "w315"
+  },
+  {
+    "text": "cambia",
+    "start": 121.09,
+    "end": 121.41,
+    "id": "w316"
+  },
+  {
+    "text": "tu",
+    "start": 121.51,
+    "end": 121.57,
+    "id": "w317"
+  },
+  {
+    "text": "industria,",
+    "start": 121.58,
+    "end": 122.32,
+    "id": "w318"
+  },
+  {
+    "text": "alguien",
+    "start": 122.32,
+    "end": 122.78,
+    "id": "w319"
+  },
+  {
+    "text": "más",
+    "start": 122.78,
+    "end": 122.98,
+    "id": "w320"
+  },
+  {
+    "text": "ocupará",
+    "start": 122.98,
+    "end": 123.42,
+    "id": "w321"
+  },
+  {
+    "text": "tu",
+    "start": 123.42,
+    "end": 123.56,
+    "id": "w322"
+  },
+  {
+    "text": "lugar.",
+    "start": 123.56,
+    "end": 124.12,
+    "id": "w323"
+  }
+]

@@ -1,0 +1,88 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #rm-big {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 180px;
+      line-height: 1;
+      color: #ffffff;
+    }
+    #rm-3310 {
+      position: absolute;
+      left: 470px;
+      top: 620px;
+      width: 140px;
+      height: 320px;
+    }
+    #rm-plate {
+      left: 240px;
+      top: 700px;
+      width: 600px;
+      height: 200px;
+    }
+  </style>
+  <div id="root" data-composition-id="remate" data-width="1080" data-height="1920">
+    <!-- 101.0–103.3 s -->
+    <div id="rm-a" class="clip t-block" data-start="0" data-duration="2.4" data-track-index="1" style="top: 420px">
+      <div class="t-kicker"><span class="w">La operación terminó en</span></div>
+      <div id="rm-big">2014</div>
+    </div>
+
+    <!-- 103.3–109.6 s -->
+    <div id="rm-b" class="clip t-block" data-start="2.4" data-duration="6.55" data-track-index="1" style="top: 300px">
+      <div class="t-kicker" style="font-size: 40px"><span class="w">La empresa que dominó los teléfonos del mundo</span></div>
+      <div class="t-big" style="font-size: 46px; margin-top: 6px"><span class="w c-red">dejó de fabricarlos</span> <span class="w">bajo su propio control</span></div>
+    </div>
+    <div id="rm-b-vis" class="clip" data-start="2.4" data-duration="6.55" data-track-index="2"><img id="rm-3310" src="assets/img/nokia3310.png" alt="Nokia 3310" /></div>
+
+    <!-- 110.0–113.6 s -->
+    <div id="rm-c" class="clip t-block" data-start="8.95" data-duration="4" data-track-index="1" style="top: 330px">
+      <div class="t-kicker"><span class="w">Pero Nokia</span> <span class="w c-white">no desapareció</span></div>
+      <div class="t-big" style="font-size: 76px; margin-top: 8px"><span class="w">tuvo que</span> <span class="w c-gold">reinventarse</span></div>
+    </div>
+    <div id="rm-c-vis" class="clip" data-start="8.95" data-duration="4" data-track-index="2">
+      <div id="rm-plate" class="logo-plate"><img src="assets/img/nokia.svg" alt="Nokia" /></div>
+      <div id="rm-now" class="chip blue" style="left: 220px; top: 950px; width: 640px">Hoy: redes y telecomunicaciones</div>
+    </div>
+
+    <!-- 113.9–115.8 s -->
+    <div id="rm-d" class="clip t-block" data-start="12.95" data-duration="2.45" data-track-index="1" style="top: 640px">
+      <div class="t-kicker"><span class="w">Y esa quizás sea</span></div>
+      <div class="t-big" style="font-size: 92px"><span class="w c-gold">la verdadera lección…</span></div>
+    </div>
+
+    <div id="rm-strip-clip" class="clip" data-start="0" data-duration="8.95" data-track-index="3"><div id="rm-strip" class="tline"></div></div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      NK.light(tl, "#rm-strip", { 2007: 0, 2008: 0, 2011: 0, 2013: 0, 2014: 1.6 });
+      tl.to("#rm-strip", { opacity: 0, duration: 0.25, ease: "power2.in" }, 8.65);
+
+      NK.words(tl, "#rm-a", [0.1]);
+      tl.fromTo("#rm-big", { opacity: 0, scale: 1.3, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 1.55);
+      NK.out(tl, "#rm-a", 2.22);
+
+      NK.words(tl, "#rm-b", [2.44, 6.14, 7.4]);
+      tl.fromTo("#rm-3310", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 2.6);
+      // "dejó de fabricar teléfonos": the 3310 goes grey and sinks
+      tl.to("#rm-3310", { filter: "grayscale(1) brightness(0.55)", y: 40, duration: 1.4, ease: "power2.inOut" }, 6.2);
+      tl.to("#rm-3310", { opacity: 0, duration: 0.2, ease: "power2.in" }, 8.7);
+      NK.out(tl, "#rm-b", 8.75);
+
+      NK.words(tl, "#rm-c", [9.08, 9.6, 10.69, 11.9]);
+      tl.fromTo("#rm-plate", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.5, ease: "expo.out" }, 9.6);
+      tl.fromTo("#rm-now", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: "power4.out" }, 11.1);
+      tl.to(["#rm-plate", "#rm-now"], { opacity: 0, duration: 0.15, ease: "power2.in" }, 12.8);
+      NK.out(tl, "#rm-c", 12.8);
+
+      NK.words(tl, "#rm-d", [13.01, 14.1]);
+      NK.out(tl, "#rm-d", 15.22);
+      window.__timelines["remate"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,161 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .er-card {
+      position: absolute;
+      top: 580px;
+      width: 210px;
+      height: 300px;
+      border-radius: 26px;
+      background: #101f40;
+      border: 2px solid rgba(255, 255, 255, 0.16);
+      text-align: center;
+    }
+    .er-card .ic {
+      position: absolute;
+      left: 45px;
+      top: 34px;
+      width: 120px;
+      height: 120px;
+      border-radius: 24px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .er-card .ic img {
+      max-width: 72%;
+      max-height: 72%;
+    }
+    .er-card .nm {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 176px;
+      font-family: "Inter", sans-serif;
+      font-weight: 900;
+      font-size: 34px;
+      color: #fff;
+    }
+    .er-card .ar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 222px;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 54px;
+    }
+    #er-sym .ic {
+      background: #1c4598;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 64px;
+      color: #ffffff;
+    }
+    .er-store {
+      position: absolute;
+      top: 500px;
+      width: 340px;
+      height: 460px;
+      border-radius: 30px;
+      background: #101f40;
+      border: 2px solid rgba(255, 255, 255, 0.16);
+    }
+    .er-store .lb {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 26px;
+      text-align: center;
+      font-family: "Inter", sans-serif;
+      font-weight: 900;
+      font-size: 32px;
+      color: #fff;
+    }
+    .er-app {
+      position: absolute;
+      width: 62px;
+      height: 62px;
+      border-radius: 16px;
+    }
+  </style>
+  <div id="root" data-composition-id="error" data-width="1080" data-height="1920">
+    <!-- 37.7–41.2 s -->
+    <div id="er-a" class="clip t-block" data-start="0" data-duration="4.2" data-track-index="1" style="top: 300px">
+      <div class="t-kicker"><span class="w">Nokia tenía</span> <span class="w c-blue">Symbian</span></div>
+      <div class="t-kicker" style="font-size: 38px"><span class="w">un sistema que había funcionado durante años</span></div>
+    </div>
+    <!-- 41.7–47.7 s -->
+    <div id="er-b" class="clip t-block" data-start="4.2" data-duration="6.25" data-track-index="1" style="top: 300px">
+      <div class="t-kicker" style="font-size: 40px"><span class="w">Apple construía un nuevo ecosistema</span> <span class="w">y Android empezaba a crecer…</span></div>
+      <div class="t-big" style="font-size: 46px; margin-top: 6px"><span class="w c-red">Symbian se quedó atrás</span></div>
+    </div>
+    <div id="er-cards" class="clip" data-start="0" data-duration="10.45" data-track-index="2">
+      <div id="er-sym" class="er-card" style="left: 200px"><div class="ic">S</div><div class="nm">Symbian</div><div class="ar c-red">↓</div></div>
+      <div id="er-ios" class="er-card" style="left: 435px"><div class="ic"><img src="assets/img/apple.svg" alt="Apple" /></div><div class="nm">iPhone</div><div class="ar c-green">↑</div></div>
+      <div id="er-and" class="er-card" style="left: 670px"><div class="ic"><img src="assets/img/android.svg" alt="Android" /></div><div class="nm">Android</div><div class="ar c-green">↑</div></div>
+    </div>
+
+    <!-- 48.1–52.6 s: the app stores -->
+    <div id="er-c" class="clip t-block" data-start="10.45" data-duration="4.85" data-track-index="1" style="top: 300px">
+      <div class="t-kicker"><span class="w">Y la tienda de apps de Nokia</span></div>
+      <div class="t-big" style="font-size: 58px"><span class="w">tampoco podía competir</span></div>
+    </div>
+    <div id="er-stores" class="clip" data-start="10.45" data-duration="4.85" data-track-index="2">
+      <div id="er-st-n" class="er-store" style="left: 170px"><div class="lb">Tienda de Nokia</div></div>
+      <div id="er-st-a" class="er-store" style="left: 540px"><div class="lb">App Store</div></div>
+    </div>
+
+    <div id="er-strip-clip" class="clip" data-start="0" data-duration="15.3" data-track-index="3"><div id="er-strip" class="tline"></div></div>
+  </div>
+  <script>
+    (function () {
+      // app icons: a sparse store and a full one (fixed palette, fixed layout)
+      var pal = ["#ff5a4e", "#f5c542", "#3ddc84", "#3d7bff", "#b15cff", "#ff8a3d", "#2ec5d3", "#ff4fa3"];
+      var fill = function (id, n) {
+        var box = document.getElementById(id);
+        for (var i = 0; i < n; i++) {
+          var a = document.createElement("div");
+          a.className = "er-app";
+          a.style.left = 29 + (i % 4) * 74 + "px";
+          a.style.top = 96 + Math.floor(i / 4) * 80 + "px";
+          a.style.background = pal[(i * 3) % pal.length];
+          box.appendChild(a);
+        }
+      };
+      fill("er-st-n", 3);
+      fill("er-st-a", 16);
+
+      var tl = gsap.timeline({ paused: true });
+      NK.light(tl, "#er-strip", { 2007: 0, 2008: 6.9 });
+      NK.words(tl, "#er-a", [0.24, 1.35]);
+      tl.fromTo("#er-sym", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, 0.7);
+      tl.fromTo(["#er-sym .ar", "#er-ios .ar", "#er-and .ar"], { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+      NK.out(tl, "#er-a", 4.02);
+
+      NK.words(tl, "#er-b", [4.24, 6.88, 8.54]);
+      tl.fromTo("#er-ios", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, 4.85);
+      tl.to("#er-ios .ar", { opacity: 1, duration: 0.25, ease: "none" }, 5.8);
+      tl.to("#er-ios", { y: -40, duration: 0.8, ease: "power2.out" }, 5.8);
+      tl.fromTo("#er-and", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, 6.9);
+      tl.to("#er-and .ar", { opacity: 1, duration: 0.25, ease: "none" }, 7.5);
+      tl.to("#er-and", { y: -40, duration: 0.8, ease: "power2.out" }, 7.5);
+      // "Symbian empezó a quedarse atrás"
+      tl.to("#er-sym .ar", { opacity: 1, duration: 0.25, ease: "none" }, 8.6);
+      tl.to("#er-sym", { y: 80, opacity: 0.45, duration: 1.2, ease: "power2.inOut" }, 8.6);
+      tl.to("#er-cards > *", { opacity: 0, duration: 0.2, ease: "power2.in" }, 10.25);
+      NK.out(tl, "#er-b", 10.28);
+
+      NK.words(tl, "#er-c", [10.57, 12.87]);
+      tl.fromTo(".er-store", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out", stagger: 0.15 }, 10.6);
+      tl.fromTo("#er-st-n .er-app", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)", stagger: 0.25 }, 11.2);
+      tl.fromTo("#er-st-a .er-app", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)", stagger: 0.07 }, 13.0);
+      tl.to("#er-stores > *", { opacity: 0, duration: 0.2, ease: "power2.in" }, 15.1);
+      NK.out(tl, "#er-c", 15.12);
+      window.__timelines["error"] = tl;
+    })();
+  </script>
+</template>
