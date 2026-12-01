@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Cruz Azul vs Toluca</title>
+    <script src="assets/lib/gsap.min.js"></script>
+    <script src="assets/kit.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #0d1424;
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        background: #0d1424;
+        font-family: "Inter", sans-serif;
+      }
+      /* ---- shared pieces every scene uses ---- */
+      .bg {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 1920px;
+      }
+      .ch {
+        position: absolute;
+        width: 300px;
+        height: 540px;
+      }
+      .ch > div {
+        position: absolute;
+        inset: 0;
+      }
+      .ch svg {
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+      }
+      /* a club crest on its own: no plate behind it, a soft shadow so it reads on the stands */
+      .crest {
+        position: absolute;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .crest img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.9)) drop-shadow(0 10px 16px rgba(0, 0, 0, 0.55));
+      }
+      /* the big crest over a character's head: readable at a glance on a phone */
+      .crest.big {
+        width: 190px;
+        height: 190px;
+      }
+      .chip {
+        position: absolute;
+        white-space: nowrap;
+        font-family: "Archivo Black", sans-serif;
+        font-size: 32px;
+        color: #1b1300;
+        padding: 10px 26px;
+        border-radius: 14px;
+        text-align: center;
+        background: #ffd23f;
+        box-shadow: 0 6px 0 #b8901a;
+        transform: rotate(-2deg);
+      }
+      .chip.red {
+        background: #e4002b;
+        color: #ffffff;
+        box-shadow: 0 6px 0 #8f0019;
+      }
+      .chip.navy {
+        background: #13294b;
+        color: #ffffff;
+        box-shadow: 0 6px 0 #07152b;
+      }
+      .vs {
+        position: absolute;
+        width: 130px;
+        height: 130px;
+        border-radius: 50%;
+        background: #ffd23f;
+        border: 8px solid #111111;
+        font-family: "Archivo Black", sans-serif;
+        font-size: 52px;
+        line-height: 114px;
+        text-align: center;
+        color: #111111;
+      }
+      .photo {
+        position: absolute;
+        width: 460px;
+        padding: 18px 18px 0;
+        background: #ffffff;
+        border-radius: 14px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      }
+      .photo img {
+        display: block;
+        width: 424px;
+        height: 456px;
+        object-fit: cover;
+        border-radius: 6px;
+      }
+      .photo .name {
+        font-family: "Archivo Black", sans-serif;
+        font-size: 44px;
+        color: #111111;
+        text-align: center;
+        padding: 14px 0 6px;
+      }
+      .photo .credit {
+        font-family: "Inter", sans-serif;
+        font-weight: 700;
+        font-size: 18px;
+        color: #6b6b6b;
+        text-align: center;
+        padding-bottom: 12px;
+      }
+      .trophy {
+        position: absolute;
+      }
+      .trophy svg {
+        width: 100%;
+        height: 100%;
+      }
+      /* stadium scoreboard: two crests and the score */
+      .board {
+        position: absolute;
+        width: 760px;
+        height: 230px;
+        border-radius: 26px;
+        background: #0b0f1a;
+        border: 6px solid #2b3550;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), inset 0 0 0 4px #000;
+      }
+      .board .lbl {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 14px;
+        text-align: center;
+        font-family: "Archivo Black", sans-serif;
+        font-size: 28px;
+        color: #ffd23f;
+        letter-spacing: 0.04em;
+      }
+      .board .bc {
+        position: absolute;
+        top: 58px;
+        width: 150px;
+        height: 150px;
+      }
+      .board .bc img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.9));
+      }
+      .board .sc {
+        position: absolute;
+        left: 190px;
+        width: 380px;
+        top: 52px;
+        text-align: center;
+        font-family: "Archivo Black", sans-serif;
+        font-size: 140px;
+        line-height: 1;
+        color: #ffffff;
+        text-shadow: 0 0 18px rgba(255, 210, 63, 0.55);
+      }
+    </style>
+    <script>
+      // Scene helpers shared by every composition.
+      window.S = {
+        // a character with any number of mood layers: S.ch(el, [svg, svg…]); layer 0 shows first
+        ch: function (el, layers) {
+          el.innerHTML = layers
+            .map(function (s, i) {
+              return '<div class="m' + i + '" style="opacity:' + (i === 0 ? 1 : 0) + '">' + s + "</div>";
+            })
+            .join("");
+        },
+        // swap the visible mood layer of a character at time t (instant, on the beat)
+        mood: function (tl, sel, from, to, t) {
+          tl.set(sel + " .m" + from, { opacity: 0 }, t);
+          tl.set(sel + " .m" + to, { opacity: 1 }, t);
+        },
+        // scene in: the stage arrives out of a blur; scene out: it blurs away
+        enter: function (tl, sel) {
+          tl.fromTo(sel, { opacity: 0, filter: "blur(18px)", scale: 1.06 }, { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.35, ease: "power3.out" }, 0);
+        },
+        exit: function (tl, sel, t) {
+          tl.to(sel, { opacity: 0, filter: "blur(18px)", scale: 0.97, duration: 0.25, ease: "power2.in" }, t);
+        },
+        pop: function (tl, sel, t) {
+          tl.fromTo(sel, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, t);
+        },
+        // a small jump, the way the cartoon fans celebrate
+        jump: function (tl, sel, t, n) {
+          for (var i = 0; i < (n || 2); i++) {
+            tl.to(sel, { y: -40, duration: 0.16, ease: "power2.out" }, t + i * 0.34);
+            tl.to(sel, { y: 0, duration: 0.18, ease: "power2.in" }, t + i * 0.34 + 0.16);
+          }
+        },
+      };
+    </script>
+  </head>
+    <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="130.5" data-width="1080" data-height="1920">
+      <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0" data-duration="21" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="cdc" data-composition-id="cdc" data-composition-src="compositions/cdc.html" data-start="21" data-duration="22.5" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="racha" data-composition-id="racha" data-composition-src="compositions/racha.html" data-start="43.5" data-duration="17.3" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="liguilla" data-composition-id="liguilla" data-composition-src="compositions/liguilla.html" data-start="60.8" data-duration="28.7" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="banquillos" data-composition-id="banquillos" data-composition-src="compositions/banquillos.html" data-start="89.5" data-duration="18.5" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="cierre" data-composition-id="cierre" data-composition-src="compositions/cierre.html" data-start="108" data-duration="22.5" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="130.5" data-track-index="1" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index: 10"></div>
+
+      <audio id="sfx-00" class="clip" src="assets/sfx/pop.mp3" data-start="1.057" data-duration="0.720" data-track-index="3" data-volume="0.35"></audio><!-- trofeos de los dos campeones -->
+      <audio id="sfx-01" class="clip" src="assets/sfx/pop.mp3" data-start="7.077" data-duration="0.720" data-track-index="3" data-volume="0.35"></audio><!-- escudo Cruz Azul -->
+      <audio id="sfx-03" class="clip" src="assets/sfx/pop-high.mp3" data-start="8.093" data-duration="0.627" data-track-index="3" data-volume="0.35"></audio><!-- escudo Toluca -->
+      <audio id="sfx-04" class="clip" src="assets/sfx/pop.mp3" data-start="12.267" data-duration="0.720" data-track-index="3" data-volume="0.35"></audio><!-- tarjeta El Clásico -->
+      <audio id="sfx-05" class="clip" src="assets/sfx/whoosh.mp3" data-start="19.156" data-duration="0.575" data-track-index="3" data-volume="0.35"></audio><!-- chispas -->
+      <audio id="sfx-06" class="clip" src="assets/sfx/whoosh-low.mp3" data-start="20.842" data-duration="0.731" data-track-index="3" data-volume="0.35"></audio><!-- corte al Campeón de Campeones -->
+      <audio id="sfx-07" class="clip" src="assets/sfx/pop.mp3" data-start="22.147" data-duration="0.720" data-track-index="3" data-volume="0.35"></audio><!-- escudo Toluca -->
+      <audio id="sfx-08" class="clip" src="assets/sfx/pop-high.mp3" data-start="23.923" data-duration="0.627" data-track-index="3" data-volume="0.35"></audio><!-- Campeón Apertura 2025 -->
+      <audio id="sfx-09" class="clip" src="assets/sfx/pop.mp3" data-start="24.787" data-duration="0.720" data-track-index="3" data-volume="0.35"></audio><!-- escudo Cruz Azul -->
+      <audio id="sfx-10" class="clip" src="assets/sfx/pop-high.mp3" data-start="26.823" data-duration="0.627" data-track-index="3" data-volume="0.35"></audio><!-- Campeón Clausura 2026 -->
+      <audio id="sfx-11" class="clip" src="assets/sfx/sparkle.mp3" data-start="28.153" data-duration="1.802" data-track-index="3" data-volume="0.35"></audio><!-- trofeo Campeón de Campeones -->
+      <audio id="sfx-12" class="clip" src="assets/sfx/whoosh.mp3" data-start="30.656" data-duration="0.575" data-track-index="3" data-volume="0.35"></audio><!-- cae el marcador -->
+      <audio id="sfx-13" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="32.951" data-duration="2.116" data-track-index="3" data-volume="0.4"></audio><!-- 3-1 -->
+      <audio id="sfx-15" class="clip" src="assets/sfx/ping.mp3" data-start="40.791" data-duration="1.320" data-track-index="3" data-volume="0.35"></audio><!-- Semifinal Apertura 2026 -->
+      <audio id="sfx-16" class="clip" src="assets/sfx/whoosh-low.mp3" data-start="43.342" data-duration="0.731" data-track-index="3" data-volume="0.35"></audio><!-- corte a la racha -->
+      <audio id="sfx-17" class="clip" src="assets/sfx/pop.mp3" data-start="47.607" data-duration="0.720" data-track-index="3" data-volume="0.35"></audio><!-- Últimos 5 -->
+      <audio id="sfx-19" class="clip" src="assets/sfx/pop.mp3" data-start="50.657" data-duration="0.720" data-track-index="3" data-volume="0.35"></audio><!-- 0 derrotas -->
+      <audio id="sfx-20" class="clip" src="assets/sfx/chime.mp3" data-start="51.954" data-duration="2.544" data-track-index="3" data-volume="0.35"></audio><!-- victoria -->
+      <audio id="sfx-21" class="clip" src="assets/sfx/pop-high.mp3" data-start="53.573" data-duration="0.627" data-track-index="4" data-volume="0.35"></audio><!-- empates -->
+      <audio id="sfx-22" class="clip" src="assets/sfx/whoosh.mp3" data-start="54.596" data-duration="0.575" data-track-index="3" data-volume="0.35"></audio><!-- marcador fase regular -->
+      <audio id="sfx-23" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="59.511" data-duration="2.116" data-track-index="3" data-volume="0.4"></audio><!-- 3-3 -->
+      <audio id="sfx-24" class="clip" src="assets/sfx/whoosh-low.mp3" data-start="60.642" data-duration="0.731" data-track-index="4" data-volume="0.35"></audio><!-- corte a la Liguilla -->
+      <audio id="sfx-25" class="clip" src="assets/sfx/pop.mp3" data-start="63.857" data-duration="0.720" data-track-index="3" data-volume="0.35"></audio><!-- Series de Liguilla -->
+      <audio id="sfx-27" class="clip" src="assets/sfx/ping.mp3" data-start="69.841" data-duration="1.320" data-track-index="3" data-volume="0.35"></audio><!-- cuatro de Toluca -->
+      <audio id="sfx-28" class="clip" src="assets/sfx/pop.mp3" data-start="72.757" data-duration="0.720" data-track-index="3" data-volume="0.35"></audio><!-- una de Cruz Azul -->
+      <audio id="sfx-29" class="clip" src="assets/sfx/sparkle.mp3" data-start="74.153" data-duration="1.802" data-track-index="3" data-volume="0.35"></audio><!-- la sexta -->
+      <audio id="sfx-30" class="clip" src="assets/sfx/whoosh.mp3" data-start="76.946" data-duration="0.575" data-track-index="3" data-volume="0.35"></audio><!-- balanza a Cruz Azul -->
+      <audio id="sfx-31" class="clip" src="assets/sfx/whoosh-low.mp3" data-start="79.862" data-duration="0.731" data-track-index="3" data-volume="0.35"></audio><!-- balanza a Toluca -->
+      <audio id="sfx-32" class="clip" src="assets/sfx/pop.mp3" data-start="84.107" data-duration="0.720" data-track-index="3" data-volume="0.35"></audio><!-- 2.º Cruz Azul -->
+      <audio id="sfx-33" class="clip" src="assets/sfx/pop-high.mp3" data-start="85.123" data-duration="0.627" data-track-index="3" data-volume="0.35"></audio><!-- 5.º Toluca -->
+      <audio id="sfx-34" class="clip" src="assets/sfx/chime-high.mp3" data-start="88.188" data-duration="2.273" data-track-index="3" data-volume="0.35"></audio><!-- empate global pasa Cruz Azul -->
+      <audio id="sfx-35" class="clip" src="assets/sfx/whoosh.mp3" data-start="89.376" data-duration="0.575" data-track-index="4" data-volume="0.35"></audio><!-- corte a los banquillos -->
+      <audio id="sfx-36" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="91.851" data-duration="2.116" data-track-index="3" data-volume="0.4"></audio><!-- VS banquillos -->
+      <audio id="sfx-37" class="clip" src="assets/sfx/sparkle.mp3" data-start="93.953" data-duration="1.802" data-track-index="4" data-volume="0.35"></audio><!-- foto Mohamed -->
+      <audio id="sfx-38" class="clip" src="assets/sfx/pop.mp3" data-start="95.807" data-duration="0.720" data-track-index="3" data-volume="0.35"></audio><!-- bicampeón con Toluca -->
+      <audio id="sfx-39" class="clip" src="assets/sfx/error.mp3" data-start="99.122" data-duration="1.620" data-track-index="3" data-volume="0.5"></audio><!-- se va en diciembre -->
+      <audio id="sfx-40" class="clip" src="assets/sfx/pop-high.mp3" data-start="101.573" data-duration="0.627" data-track-index="3" data-volume="0.35"></audio><!-- última serie -->
+      <audio id="sfx-41" class="clip" src="assets/sfx/sparkle.mp3" data-start="104.253" data-duration="1.802" data-track-index="3" data-volume="0.35"></audio><!-- foto Huiqui -->
+      <audio id="sfx-42" class="clip" src="assets/sfx/chime.mp3" data-start="106.494" data-duration="2.544" data-track-index="3" data-volume="0.35"></audio><!-- bicampeonato -->
+      <audio id="sfx-43" class="clip" src="assets/sfx/whoosh-low.mp3" data-start="107.842" data-duration="0.731" data-track-index="4" data-volume="0.35"></audio><!-- corte al cierre -->
+      <audio id="sfx-44" class="clip" src="assets/sfx/pop.mp3" data-start="108.257" data-duration="0.720" data-track-index="5" data-volume="0.35"></audio><!-- lista -->
+      <audio id="sfx-45" class="clip" src="assets/sfx/pop-high.mp3" data-start="110.953" data-duration="0.627" data-track-index="3" data-volume="0.35"></audio><!-- check 1 -->
+      <audio id="sfx-46" class="clip" src="assets/sfx/pop.mp3" data-start="112.237" data-duration="0.720" data-track-index="3" data-volume="0.35"></audio><!-- check 2 -->
+      <audio id="sfx-47" class="clip" src="assets/sfx/pop-high.mp3" data-start="114.513" data-duration="0.627" data-track-index="3" data-volume="0.35"></audio><!-- check 3 -->
+      <audio id="sfx-48" class="clip" src="assets/sfx/pop.mp3" data-start="115.897" data-duration="0.720" data-track-index="3" data-volume="0.35"></audio><!-- check 4 -->
+      <audio id="sfx-49" class="clip" src="assets/sfx/sparkle.mp3" data-start="118.653" data-duration="1.802" data-track-index="3" data-volume="0.35"></audio><!-- trofeo final -->
+      <audio id="sfx-50" class="clip" src="assets/sfx/chime-high.mp3" data-start="121.088" data-duration="2.273" data-track-index="3" data-volume="0.35"></audio><!-- la final -->
+      <audio id="sfx-53" class="clip" src="assets/sfx/notification.mp3" data-start="126.894" data-duration="2.455" data-track-index="3" data-volume="0.35"></audio><!-- ¿Quién pasa a la final? -->
+      <audio id="sfx-54" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="127.401" data-duration="2.116" data-track-index="4" data-volume="0.4"></audio><!-- VS final -->
+      <audio id="sfx-55" class="clip" src="assets/sfx/pop.mp3" data-start="127.757" data-duration="0.720" data-track-index="5" data-volume="0.35"></audio><!-- Comenta abajo -->
+      <audio id="voz" class="clip" src="assets/audio/voz.mp3" data-start="0" data-track-index="2" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

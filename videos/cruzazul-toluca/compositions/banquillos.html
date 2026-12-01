@@ -1,0 +1,146 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #bq-stage {
+      position: absolute;
+      inset: 0;
+    }
+    .bq-coach {
+      top: 990px;
+      width: 240px;
+      height: 432px;
+    }
+    .bq-card {
+      position: absolute;
+      top: 520px;
+      width: 360px;
+      padding: 14px 14px 0;
+      background: #ffffff;
+      border-radius: 14px;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55);
+    }
+    .bq-card img {
+      display: block;
+      width: 332px;
+      height: 340px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+    .bq-card .name {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 30px;
+      white-space: nowrap;
+      color: #111111;
+      text-align: center;
+      padding: 10px 0 2px;
+    }
+    .bq-card .credit {
+      font-family: "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      color: #6b6b6b;
+      text-align: center;
+      padding-bottom: 10px;
+    }
+    /* a card without a photo: the club crest on a plate */
+    .bq-plate {
+      width: 332px;
+      height: 340px;
+      border-radius: 6px;
+      background: linear-gradient(160deg, #d0021b, #7a0010);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .bq-plate img {
+      width: 240px !important;
+      height: 240px !important;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.5));
+    }
+    .bq-chip {
+      font-size: 28px;
+      width: 390px;
+    }
+    #bq-vs {
+      left: 475px;
+      top: 1060px;
+    }
+    .bq-tr {
+      position: absolute;
+      top: 1000px;
+      width: 80px;
+      height: 92px;
+    }
+  </style>
+  <div id="root" data-composition-id="banquillos" data-width="1080" data-height="1920">
+    <div id="bq-stage-clip" class="clip" data-start="0" data-duration="18.5" data-track-index="0" data-layout-allow-overlap data-layout-ignore>
+      <div id="bq-stage">
+        <div id="bq-bg" class="bg"></div>
+        <div id="bq-hu" class="ch bq-coach" style="left: 150px"></div>
+        <div id="bq-mo" class="ch bq-coach" style="left: 690px"></div>
+        <div id="bq-vs" class="vs">VS</div>
+
+        <div id="bq-cmo" class="bq-card" style="left: 520px; transform: rotate(3deg)"><div class="bq-plate"><img src="assets/escudos/toluca.svg" alt="Toluca" /></div><div class="name">Antonio Mohamed</div><div id="bq-cr-mo" class="credit">DT de Toluca</div></div>
+        <div id="bq-m1" class="chip red bq-chip" style="left: 500px; top: 965px">Bicampeón con Toluca</div>
+        <div id="bq-m2" class="chip bq-chip" style="left: 500px; top: 965px">Se va en diciembre</div>
+        <div id="bq-m3" class="chip red bq-chip" style="left: 500px; top: 965px">¿Su última serie?</div>
+
+        <div id="bq-chu" class="bq-card" style="left: 150px; transform: rotate(-3deg)"><img src="assets/img/huiqui.jpg" alt="Joel Huiqui" /><div class="name">Joel Huiqui</div><div id="bq-cr-hu" class="credit">Foto: El Canal Del Chemo · CC BY 3.0</div></div>
+        <div id="bq-h1" class="chip navy bq-chip" style="left: 130px; top: 965px">Va por el bicampeonato</div>
+        <div id="bq-t1" class="bq-tr" style="left: 50px; top: 1100px"></div>
+        <div id="bq-t2" class="bq-tr" style="left: 400px; top: 1100px"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      KIT.stadium(document.getElementById("bq-bg"), ["#1650c4", "#ffffff", "#d0021b", "#e8e8e8", "#0d2f7a"], 47);
+      document.getElementById("bq-t1").innerHTML = KIT.trophy;
+      document.getElementById("bq-t2").innerHTML = KIT.trophy;
+      // Mohamed: grey hair, grey beard, glasses, Toluca tracksuit. Huiqui: long slicked-back dark hair, no beard, Cruz Azul tracksuit.
+      S.ch(document.getElementById("bq-mo"), [
+        KIT.coach({ team: "toluca", mood: "normal", hair: "short", hairColor: "#a8a8a8", beardColor: "#bdbdbd", glasses: true, skin: 0 }),
+        KIT.coach({ team: "toluca", mood: "happy", arms: "up", hair: "short", hairColor: "#a8a8a8", beardColor: "#bdbdbd", glasses: true, skin: 0 }),
+        KIT.coach({ team: "toluca", mood: "sad", hair: "short", hairColor: "#a8a8a8", beardColor: "#bdbdbd", glasses: true, skin: 0 }),
+      ]);
+      S.ch(document.getElementById("bq-hu"), [
+        KIT.coach({ team: "cruzazul", mood: "normal", hairColor: "#151515", beard: false, skin: 2 }),
+        KIT.coach({ team: "cruzazul", mood: "happy", arms: "up", hairColor: "#151515", beard: false, skin: 2 }),
+      ]);
+
+      var tl = gsap.timeline({ paused: true });
+      S.enter(tl, "#bq-stage");
+      tl.fromTo(["#bq-vs", ".bq-card", ".bq-chip", ".bq-tr", ".bq-coach"], { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+      // "una batalla interesante en los banquillos": both coaches walk in
+      tl.to(".bq-coach", { opacity: 1, duration: 0.01 }, 0.25);
+      tl.fromTo("#bq-hu", { x: -500 }, { x: 0, duration: 0.8, ease: "power3.out" }, 0.25);
+      tl.fromTo("#bq-mo", { x: 500 }, { x: 0, duration: 0.8, ease: "power3.out" }, 0.4);
+      S.pop(tl, "#bq-vs", 2.35);
+      // "Antonio Mohamed"
+      tl.fromTo("#bq-cmo", { opacity: 0, scale: 0.6, rotation: 14 }, { opacity: 1, scale: 1, rotation: 3, duration: 0.45, ease: "back.out(1.6)" }, 4.4);
+      S.mood(tl, "#bq-mo", 0, 1, 4.45);
+      tl.fromTo("#bq-m1", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 6.35);
+      tl.to("#bq-m1", { opacity: 0, duration: 0.15, ease: "none" }, 10.15);
+      // "dejará al Toluca en diciembre"
+      tl.fromTo("#bq-m2", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 10.3);
+      S.mood(tl, "#bq-mo", 1, 2, 10.3);
+      tl.to("#bq-m2", { opacity: 0, duration: 0.15, ease: "none" }, 12.0);
+      // "esta podría ser su última serie"
+      tl.fromTo("#bq-m3", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 12.1);
+      // "y por el otro, Joel Huiqui"
+      tl.to(["#bq-cmo", "#bq-m3"], { opacity: 0.25, scale: 0.85, duration: 0.3, ease: "power2.inOut" }, 13.8);
+      tl.fromTo("#bq-chu", { opacity: 0, scale: 0.6, rotation: -14 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.45, ease: "back.out(1.6)" }, 14.7);
+      // "busca llevar a Cruz Azul al bicampeonato"
+      tl.fromTo("#bq-h1", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 17.35);
+      S.mood(tl, "#bq-hu", 0, 1, 17.38);
+      tl.fromTo(".bq-tr", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)", stagger: 0.12 }, 17.6);
+      S.exit(tl, "#bq-stage", 18.25);
+      window.__timelines["banquillos"] = tl;
+    })();
+  </script>
+</template>

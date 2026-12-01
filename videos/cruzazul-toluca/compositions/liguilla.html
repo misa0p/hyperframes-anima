@@ -1,0 +1,244 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #lg-stage {
+      position: absolute;
+      inset: 0;
+    }
+    .lg-fan {
+      top: 1030px;
+      width: 220px;
+      height: 396px;
+    }
+    .lg-slot {
+      position: absolute;
+      width: 170px;
+      height: 190px;
+      border-radius: 22px;
+      background: rgba(10, 14, 26, 0.88);
+      border: 4px dashed rgba(255, 255, 255, 0.45);
+    }
+    .lg-slot img {
+      position: absolute;
+      left: 25px;
+      top: 18px;
+      width: 120px;
+      height: 120px;
+      object-fit: contain;
+      opacity: 0;
+    }
+    .lg-slot .n {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 140px;
+      text-align: center;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 26px;
+      color: #ffffff;
+      opacity: 0;
+    }
+    .lg-slot .q {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 26px;
+      text-align: center;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 90px;
+      color: #ffd23f;
+      opacity: 0;
+    }
+    #lg-beam {
+      position: absolute;
+      left: 190px;
+      top: 720px;
+      width: 700px;
+      height: 18px;
+      border-radius: 9px;
+      background: #ffd23f;
+      border: 4px solid #111111;
+      transform-origin: 50% 50%;
+    }
+    #lg-post {
+      position: absolute;
+      left: 515px;
+      top: 720px;
+      width: 50px;
+      height: 280px;
+    }
+    .lg-pan {
+      position: absolute;
+      top: 742px;
+      width: 260px;
+      height: 230px;
+      text-align: center;
+    }
+    .lg-pan .pl {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 150px;
+      height: 26px;
+      border-radius: 0 0 130px 130px;
+      background: #ffd23f;
+      border: 4px solid #111111;
+    }
+    .lg-pan img {
+      position: absolute;
+      left: 65px;
+      top: 20px;
+      width: 130px;
+      height: 130px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.9));
+    }
+    .lg-pan .t {
+      position: absolute;
+      left: -20px;
+      right: -20px;
+      top: 186px;
+      font-size: 28px;
+    }
+    .lg-row {
+      position: absolute;
+      left: 190px;
+      width: 700px;
+      height: 110px;
+      border-radius: 20px;
+      background: rgba(10, 14, 26, 0.9);
+      border: 4px solid rgba(255, 255, 255, 0.3);
+    }
+    .lg-row .p {
+      position: absolute;
+      left: 24px;
+      top: 18px;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 60px;
+      line-height: 70px;
+      color: #ffd23f;
+    }
+    .lg-row img {
+      position: absolute;
+      left: 150px;
+      top: 12px;
+      width: 82px;
+      height: 82px;
+      object-fit: contain;
+    }
+    .lg-row .nm {
+      position: absolute;
+      left: 260px;
+      top: 26px;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 46px;
+      color: #ffffff;
+    }
+  </style>
+  <div id="root" data-composition-id="liguilla" data-width="1080" data-height="1920">
+    <div id="lg-stage-clip" class="clip" data-start="0" data-duration="28.7" data-track-index="0" data-layout-allow-overlap data-layout-ignore>
+      <div id="lg-stage">
+        <div id="lg-bg" class="bg"></div>
+        <div id="lg-title" class="chip navy" style="left: 260px; top: 530px; width: 560px">Series de Liguilla</div>
+        <div id="lg-slots"></div>
+
+        <div id="lg-scale">
+          <svg id="lg-post" viewBox="0 0 50 280"><rect x="17" y="0" width="16" height="250" fill="#ffd23f" stroke="#111" stroke-width="4" /><rect x="0" y="246" width="50" height="30" rx="8" fill="#ffd23f" stroke="#111" stroke-width="4" /></svg>
+          <div id="lg-beam"></div>
+          <div id="lg-pl" class="lg-pan" style="left: 120px"><img src="assets/escudos/cruzazul.svg" alt="Cruz Azul" /><div class="pl"></div><div class="chip navy t">Racha reciente</div></div>
+          <div id="lg-pr" class="lg-pan" style="left: 700px"><img src="assets/escudos/toluca.svg" alt="Toluca" /><div class="pl"></div><div class="chip red t">Historia</div></div>
+        </div>
+
+        <div id="lg-r1" class="lg-row" style="top: 590px"><div class="p">2.º</div><img src="assets/escudos/cruzazul.svg" alt="" /><div class="nm">Cruz Azul</div></div>
+        <div id="lg-r2" class="lg-row" style="top: 720px"><div class="p">5.º</div><img src="assets/escudos/toluca.svg" alt="" /><div class="nm">Toluca</div></div>
+        <div id="lg-rule" class="chip" style="left: 170px; top: 870px; width: 740px; font-size: 30px">Empate global → pasa Cruz Azul</div>
+
+        <div id="lg-ca" class="ch lg-fan" style="left: 30px"></div>
+        <div id="lg-to" class="ch lg-fan" style="left: 830px"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      KIT.lockers(document.getElementById("lg-bg"), "#ffd23f");
+      // six series slots: 5 played (Toluca 4, Cruz Azul 1, order not shown) and this one
+      var slots = document.getElementById("lg-slots");
+      var pos = [[190, 620], [455, 620], [720, 620], [190, 840], [455, 840], [720, 840]];
+      pos.forEach(function (p, i) {
+        var d = document.createElement("div");
+        d.className = "lg-slot";
+        d.id = "lg-s" + i;
+        d.style.left = p[0] + "px";
+        d.style.top = p[1] + "px";
+        var crest = i < 4 ? "toluca" : i === 4 ? "cruzazul" : "";
+        d.innerHTML = (crest ? '<img src="assets/escudos/' + crest + '.svg" alt="" />' : '<div class="q">?</div>') + '<div class="n">' + (i < 4 ? "Toluca" : i === 4 ? "Cruz Azul" : "2026") + "</div>";
+        slots.appendChild(d);
+      });
+      S.ch(document.getElementById("lg-ca"), [
+        KIT.fan({ team: "cruzazul", num: 9, mood: "happy", skin: 1, hair: 0 }),
+        KIT.fan({ team: "cruzazul", num: 9, mood: "cheer", arms: "up", skin: 1, hair: 0 }),
+        KIT.fan({ team: "cruzazul", num: 9, mood: "worried", skin: 1, hair: 0 }),
+      ]);
+      S.ch(document.getElementById("lg-to"), [
+        KIT.fan({ team: "toluca", num: 10, mood: "happy", skin: 2, hair: 2 }),
+        KIT.fan({ team: "toluca", num: 10, mood: "cheer", arms: "up", skin: 2, hair: 2 }),
+        KIT.fan({ team: "toluca", num: 10, mood: "worried", skin: 2, hair: 2 }),
+      ]);
+
+      var tl = gsap.timeline({ paused: true });
+      S.enter(tl, "#lg-stage");
+      tl.fromTo(["#lg-title", ".lg-slot", "#lg-scale", ".lg-row", "#lg-rule"], { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+      // "se han enfrentado cinco veces en Liguilla"
+      tl.fromTo("#lg-title", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 3.1);
+      tl.fromTo("#lg-s0, #lg-s1, #lg-s2, #lg-s3, #lg-s4", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)", stagger: 0.08 }, 4.1);
+      // "los Diablos avanzaron en cuatro ocasiones"
+      [0, 1, 2, 3].forEach(function (i) {
+        var t = 9.3 + i * 0.15;
+        tl.set("#lg-s" + i, { backgroundColor: "#b10016", borderColor: "#ff6b7a", borderStyle: "solid" }, t);
+        tl.to(["#lg-s" + i + " img", "#lg-s" + i + " .n"], { opacity: 1, duration: 0.01 }, t);
+        tl.fromTo("#lg-s" + i, { scale: 1.25 }, { scale: 1, duration: 0.25, ease: "back.out(2)" }, t);
+      });
+      S.mood(tl, "#lg-to", 0, 1, 9.36);
+      S.mood(tl, "#lg-ca", 0, 2, 9.36);
+      // "Cruz Azul, solamente en una"
+      tl.set("#lg-s4", { backgroundColor: "#1650c4", borderColor: "#8fb2ff", borderStyle: "solid" }, 12.0);
+      tl.to(["#lg-s4 img", "#lg-s4 .n"], { opacity: 1, duration: 0.01 }, 12.0);
+      tl.fromTo("#lg-s4", { scale: 1.25 }, { scale: 1, duration: 0.25, ease: "back.out(2)" }, 12.0);
+      // "y esta será la sexta"
+      tl.fromTo("#lg-s5", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, 13.3);
+      tl.set("#lg-s5", { borderColor: "#ffd23f", borderStyle: "solid" }, 13.3);
+      tl.to(["#lg-s5 .q", "#lg-s5 .n"], { opacity: 1, duration: 0.01 }, 13.3);
+      S.mood(tl, "#lg-to", 1, 0, 13.3);
+      S.mood(tl, "#lg-ca", 2, 0, 13.3);
+      tl.to(["#lg-title", ".lg-slot"], { opacity: 0, duration: 0.25, ease: "power2.in" }, 14.1);
+      // the balance: recent form leans to Cruz Azul, Liguilla history to Toluca
+      tl.fromTo("#lg-scale", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "none" }, 14.35);
+      tl.to("#lg-beam", { rotation: -10, duration: 0.6, ease: "back.out(1.6)" }, 16.25);
+      tl.to("#lg-pl", { y: 60, duration: 0.6, ease: "back.out(1.6)" }, 16.25);
+      tl.to("#lg-pr", { y: -60, duration: 0.6, ease: "back.out(1.6)" }, 16.25);
+      S.mood(tl, "#lg-ca", 0, 1, 16.28);
+      tl.to("#lg-beam", { rotation: 12, duration: 0.7, ease: "back.out(1.6)" }, 19.2);
+      tl.to("#lg-pl", { y: -72, duration: 0.7, ease: "back.out(1.6)" }, 19.2);
+      tl.to("#lg-pr", { y: 72, duration: 0.7, ease: "back.out(1.6)" }, 19.2);
+      S.mood(tl, "#lg-ca", 1, 0, 19.2);
+      S.mood(tl, "#lg-to", 0, 1, 19.88);
+      tl.to("#lg-scale", { opacity: 0, duration: 0.25, ease: "power2.in" }, 20.45);
+      // "Cruz Azul terminó segundo y Toluca quinto"
+      S.mood(tl, "#lg-to", 1, 0, 20.7);
+      tl.fromTo("#lg-r1", { opacity: 0, x: -200 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, 23.35);
+      tl.fromTo("#lg-r2", { opacity: 0, x: 200 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, 24.35);
+      // "si empatan en el marcador global… pasa Cruz Azul"
+      tl.fromTo("#lg-rule", { opacity: 0, scale: 1.4, rotation: -8 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.3, ease: "power4.out" }, 27.7);
+      tl.to("#lg-r1", { borderColor: "#ffd23f", boxShadow: "0 0 30px rgba(255,210,63,0.6)", duration: 0.3, ease: "power2.out" }, 27.75);
+      S.mood(tl, "#lg-ca", 0, 1, 27.75);
+      S.mood(tl, "#lg-to", 0, 2, 27.75);
+      S.jump(tl, "#lg-ca", 27.8, 1);
+      S.exit(tl, "#lg-stage", 28.45);
+      window.__timelines["liguilla"] = tl;
+    })();
+  </script>
+</template>

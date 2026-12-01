@@ -1,0 +1,4 @@
+ligilla=liguilla
+rebancha=revancha
+wicky=huiqui
+al=el
