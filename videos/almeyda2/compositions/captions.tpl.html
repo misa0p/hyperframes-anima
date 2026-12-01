@@ -1,0 +1,47 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .cap {
+      position: absolute;
+      left: 140px;
+      width: 760px;
+      top: 310px;
+      text-align: center;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 76px;
+      line-height: 1.05;
+      color: #ffffff;
+      overflow: visible;
+      -webkit-text-stroke: 10px #111111;
+      paint-order: stroke fill;
+      text-shadow: 0 8px 0 rgba(0, 0, 0, 0.35);
+    }
+    .cap .w {
+      display: inline-block;
+    }
+    .cap .k {
+      color: #ffd23f;
+    }
+  </style>
+  <!-- generated from the voiceover by scratchpad/gen/captions.py: the script's own words on the voice's timing -->
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+<!--GROUPS-->
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      document.querySelectorAll(".cap").forEach(function (g) {
+        var st = parseFloat(g.getAttribute("data-start"));
+        var du = parseFloat(g.getAttribute("data-duration"));
+        // each group pops in (the first one is already up on frame 0, the thumbnail), and is killed hard at its end
+        if (st > 0) tl.fromTo(g.querySelectorAll(".w"), { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.12, ease: "back.out(2.5)", stagger: 0.05 }, st);
+        tl.set(g, { opacity: 0 }, st + du);
+      });
+      window.__timelines["captions"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,108 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #rg-stage {
+      position: absolute;
+      inset: 0;
+    }
+    #rg-years {
+      left: 270px;
+      top: 530px;
+      width: 540px;
+      font-size: 72px;
+      padding: 6px 0;
+    }
+    #rg-coach {
+      left: 390px;
+      top: 830px;
+    }
+    #rg-cm {
+      left: 485px;
+      top: 700px;
+      width: 110px;
+      height: 110px;
+    }
+    #rg-chv {
+      left: 690px;
+      top: 830px;
+    }
+    #rg-cc {
+      left: 785px;
+      top: 700px;
+      width: 110px;
+      height: 110px;
+    }
+    .rg-fan {
+      top: 900px;
+      width: 220px;
+      height: 396px;
+    }
+    #rg-vs {
+      left: 475px;
+      top: 980px;
+    }
+  </style>
+  <div id="root" data-composition-id="regreso" data-width="1080" data-height="1920">
+    <div id="rg-stage-clip" class="clip" data-start="0" data-duration="10.5" data-track-index="0" data-layout-allow-overlap data-layout-ignore>
+      <div id="rg-stage">
+        <div id="rg-bg" class="bg"></div>
+        <div id="rg-years" class="chip navy">2018 → <span id="rg-to">2018</span></div>
+        <div id="rg-mex" class="chip" style="left: 290px; top: 540px; width: 500px">De vuelta en México</div>
+        <div id="rg-m1" class="ch rg-fan" style="left: 20px"></div>
+        <div id="rg-m2" class="ch rg-fan" style="left: 840px"></div>
+        <div id="rg-cm" class="crest"><img src="assets/escudos/monterrey.svg" alt="Monterrey" /></div>
+        <div id="rg-coach" class="ch"></div>
+        <div id="rg-cc" class="crest"><img src="assets/escudos/chivas.svg" alt="Chivas" /></div>
+        <div id="rg-chv" class="ch"></div>
+        <div id="rg-vs" class="vs">VS</div>
+        <div id="rg-semi" class="chip red" style="left: 190px; top: 540px; width: 700px">Semifinal · 3 y 6 de diciembre</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      KIT.stadium(document.getElementById("rg-bg"), ["#13294b", "#ffffff", "#13294b", "#9fb7d9", "#1d3a66"], 57);
+      S.ch(document.getElementById("rg-coach"), [KIT.coach({ team: "neutral", mood: "happy" }), KIT.coach({ team: "mty", mood: "happy", arms: "up" }), KIT.coach({ team: "mty", mood: "smug", arms: "point" })]);
+      S.ch(document.getElementById("rg-m1"), [KIT.fan({ team: "mty", num: 9, mood: "cheer", arms: "up", skin: 1, hair: 0 })]);
+      S.ch(document.getElementById("rg-m2"), [KIT.fan({ team: "mty", num: 7, mood: "cheer", arms: "up", skin: 0, hair: 2, style: "long" })]);
+      S.ch(document.getElementById("rg-chv"), [KIT.fan({ team: "chivas", num: 10, mood: "normal", arms: "cross", skin: 0, hair: 0 })]);
+
+      var tl = gsap.timeline({ paused: true });
+      S.enter(tl, "#rg-stage");
+      tl.fromTo(["#rg-mex", "#rg-cm", "#rg-cc", "#rg-chv", "#rg-vs", "#rg-semi", ".rg-fan", "#rg-coach"], { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+      // "ocho años después de su salida": 2018 → 2026
+      var y = { v: 2018 };
+      var to = document.getElementById("rg-to");
+      tl.fromTo("#rg-years", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, 0.05);
+      tl.to(y, { v: 2026, duration: 1.2, ease: "power2.out", onUpdate: function () { to.textContent = Math.round(y.v); } }, 0.3);
+      tl.to("#rg-years", { opacity: 0, duration: 0.2, ease: "power2.in" }, 2.7);
+      // "regresó a México": he walks back in
+      tl.to("#rg-coach", { opacity: 1, duration: 0.01 }, 1.85);
+      tl.fromTo("#rg-coach", { x: -600 }, { x: 0, duration: 0.9, ease: "power3.out" }, 1.85);
+      tl.fromTo("#rg-mex", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 2.95);
+      tl.to("#rg-mex", { opacity: 0, duration: 0.2, ease: "power2.in" }, 5.4);
+      // "para dirigir a Monterrey": he spins into the Monterrey tracksuit
+      tl.to("#rg-coach", { scaleX: 0, duration: 0.15, ease: "power2.in" }, 5.6);
+      S.mood(tl, "#rg-coach", 0, 1, 5.75);
+      tl.to("#rg-coach", { scaleX: 1, duration: 0.18, ease: "back.out(2)" }, 5.75);
+      S.pop(tl, "#rg-cm", 5.8);
+      tl.to(".rg-fan", { opacity: 1, duration: 0.01 }, 5.8);
+      tl.fromTo(".rg-fan", { y: 500 }, { y: 0, duration: 0.45, ease: "back.out(1.4)", stagger: 0.1 }, 5.8);
+      S.jump(tl, ".rg-fan", 6.3, 1);
+      // "el destino lo puso frente a Chivas"
+      tl.to(".rg-fan", { y: 300, opacity: 0, duration: 0.35, ease: "power2.in" }, 6.75);
+      S.mood(tl, "#rg-coach", 1, 2, 6.8);
+      tl.to(["#rg-coach", "#rg-cm"], { x: -300, duration: 0.6, ease: "power3.inOut" }, 6.8);
+      tl.to(["#rg-chv", "#rg-cc"], { opacity: 1, duration: 0.01 }, 7.6);
+      tl.fromTo(["#rg-chv", "#rg-cc"], { x: 500 }, { x: 0, duration: 0.6, ease: "power3.out" }, 7.6);
+      S.pop(tl, "#rg-vs", 8.75);
+      tl.fromTo("#rg-semi", { opacity: 0, scale: 1.4, rotation: -8 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.3, ease: "power4.out" }, 9.2);
+      S.exit(tl, "#rg-stage", 10.25);
+      window.__timelines["regreso"] = tl;
+    })();
+  </script>
+</template>

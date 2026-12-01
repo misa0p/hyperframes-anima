@@ -1,0 +1,172 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #id-stage {
+      position: absolute;
+      inset: 0;
+    }
+    #id-coach {
+      left: 390px;
+      top: 900px;
+    }
+    .id-fan {
+      width: 220px;
+      height: 396px;
+    }
+    .id-tr {
+      position: absolute;
+      top: 600px;
+      width: 110px;
+      height: 127px;
+    }
+    .id-chip {
+      left: 190px;
+      width: 700px;
+    }
+    #id-photo {
+      left: 310px;
+      top: 520px;
+      transform: rotate(3deg);
+    }
+    #id-ex {
+      left: 360px;
+      top: 1120px;
+      width: 360px;
+      background: #ffffff;
+      box-shadow: 0 6px 0 #9a9a9a;
+    }
+    #id-ex-line {
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      top: 50%;
+      height: 8px;
+      margin-top: -4px;
+      border-radius: 4px;
+      background: #e4002b;
+      transform-origin: 0% 50%;
+    }
+    #id-idol {
+      left: 240px;
+      top: 1100px;
+      width: 600px;
+      font-size: 110px;
+      padding: 0;
+    }
+    .id-q {
+      position: absolute;
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 6px solid #111111;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 56px;
+      line-height: 78px;
+      text-align: center;
+      color: #111111;
+    }
+  </style>
+  <div id="root" data-composition-id="idolo" data-width="1080" data-height="1920">
+    <div id="id-stage-clip" class="clip" data-start="0" data-duration="19.2" data-track-index="0" data-layout-allow-overlap data-layout-ignore>
+      <div id="id-stage">
+        <div id="id-bg" class="bg"></div>
+        <div id="id-trs"></div>
+        <div id="id-crowd">
+          <div id="id-f1" class="ch id-fan" style="left: -10px; top: 1000px"></div>
+          <div id="id-f4" class="ch id-fan" style="left: 870px; top: 1000px"></div>
+          <div id="id-f2" class="ch id-fan" style="left: 190px; top: 1060px"></div>
+          <div id="id-f3" class="ch id-fan" style="left: 670px; top: 1060px"></div>
+          <div id="id-coach" class="ch"></div>
+        </div>
+        <div id="id-c1" class="chip id-chip" style="top: 540px">Defendía al club</div>
+        <div id="id-c2" class="chip id-chip" style="top: 630px">Hablaba de su grandeza</div>
+        <div id="id-c3" class="chip red id-chip" style="top: 720px">Chivas recuperó su identidad</div>
+        <div id="id-photo" class="photo"><img src="assets/img/almeyda.jpg" alt="Matías Almeyda" /><div class="name">Matías Almeyda</div><div class="credit">Foto: Los ruidos del deporte · CC BY-SA 2.0</div></div>
+        <div id="id-ex" class="chip">Exentrenador<div id="id-ex-line"></div></div>
+        <div id="id-idol" class="chip">ÍDOLO</div>
+        <div id="id-qs"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      KIT.stadium(document.getElementById("id-bg"), ["#d6001c", "#ffffff", "#1c3f94", "#f0f0f0", "#d6001c"], 41);
+      var trs = document.getElementById("id-trs");
+      [215, 365, 515, 665, 815].forEach(function (x) {
+        var t = document.createElement("div");
+        t.className = "id-tr";
+        t.style.left = x - 55 + "px";
+        t.innerHTML = KIT.trophy;
+        trs.appendChild(t);
+      });
+      var fans = [
+        ["id-f1", 7, 2, 1, ""],
+        ["id-f2", 10, 0, 0, ""],
+        ["id-f3", 11, 1, 3, "bun"],
+        ["id-f4", 9, 3, 2, ""],
+      ];
+      fans.forEach(function (f) {
+        S.ch(document.getElementById(f[0]), [
+          KIT.fan({ team: "chivas", num: f[1], mood: "happy", skin: f[2], hair: f[3], style: f[4] }),
+          KIT.fan({ team: "chivas", num: f[1], mood: "cheer", arms: "up", skin: f[2], hair: f[3], style: f[4] }),
+          KIT.fan({ team: "chivas", num: f[1], mood: "shock", skin: f[2], hair: f[3], style: f[4] }),
+        ]);
+      });
+      S.ch(document.getElementById("id-coach"), [KIT.coach({ team: "chivas", mood: "happy" }), KIT.coach({ team: "chivas", mood: "happy", arms: "up" }), KIT.coach({ team: "chivas", mood: "shock" })]);
+      var qs = document.getElementById("id-qs");
+      [[90, 930], [290, 990], [495, 820], [770, 990], [960, 930]].forEach(function (p) {
+        var q = document.createElement("div");
+        q.className = "id-q";
+        q.style.left = p[0] - 45 + "px";
+        q.style.top = p[1] - 45 + "px";
+        q.textContent = "?";
+        qs.appendChild(q);
+      });
+      var all = ["#id-f1", "#id-f2", "#id-f3", "#id-f4", "#id-coach"];
+
+      var tl = gsap.timeline({ paused: true });
+      S.enter(tl, "#id-stage");
+      tl.fromTo([".id-chip", "#id-photo", "#id-ex", "#id-idol", ".id-q"], { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+      // "no solamente fueron los trofeos": the trophies step aside
+      tl.fromTo(".id-tr", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)", stagger: 0.06 }, 0.1);
+      tl.to(".id-tr", { opacity: 0, y: -60, duration: 0.3, ease: "power2.in", stagger: 0.05 }, 1.45);
+      // "conectó con la afición": the fans come in around him and celebrate
+      tl.fromTo(".id-fan", { y: 500 }, { y: 0, duration: 0.5, ease: "back.out(1.4)", stagger: 0.08 }, 2.2);
+      all.forEach(function (s) {
+        S.mood(tl, s, 0, 1, 3.4);
+        S.mood(tl, s, 1, 0, 4.6);
+      });
+      S.jump(tl, ".id-fan", 3.45, 2);
+      tl.fromTo("#id-c1", { opacity: 0, x: -80 }, { opacity: 1, x: 0, duration: 0.35, ease: "expo.out" }, 4.04);
+      tl.fromTo("#id-c2", { opacity: 0, x: 80 }, { opacity: 1, x: 0, duration: 0.35, ease: "expo.out" }, 5.16);
+      S.jump(tl, ".id-fan", 7.65, 2);
+      tl.fromTo("#id-c3", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 10.15);
+      all.forEach(function (s) {
+        S.mood(tl, s, 0, 1, 10.15);
+      });
+      tl.to(".id-chip", { opacity: 0, duration: 0.2, ease: "power2.in" }, 11.7);
+      // "Almeyda no es simplemente un exentrenador… es un ídolo"
+      tl.to("#id-crowd", { filter: "blur(5px) brightness(0.65)", duration: 0.3, ease: "power2.out" }, 13.4);
+      tl.fromTo("#id-photo", { opacity: 0, scale: 0.6, rotation: 14 }, { opacity: 1, scale: 1, rotation: 3, duration: 0.45, ease: "back.out(1.6)" }, 13.5);
+      tl.fromTo("#id-ex", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.25, ease: "power4.out" }, 14.6);
+      tl.fromTo("#id-ex-line", { scaleX: 0 }, { scaleX: 1, duration: 0.25, ease: "power3.out" }, 15.15);
+      tl.to("#id-ex", { opacity: 0, duration: 0.15, ease: "none" }, 16.4);
+      tl.fromTo("#id-idol", { opacity: 0, scale: 2, rotation: -10 }, { opacity: 1, scale: 1, rotation: -4, duration: 0.35, ease: "back.out(2)" }, 16.5);
+      // "pero aquí viene lo curioso": everybody freezes
+      tl.to(["#id-photo", "#id-idol"], { opacity: 0, scale: 0.8, duration: 0.25, ease: "power2.in" }, 17.35);
+      tl.to("#id-crowd", { filter: "blur(0px) brightness(1)", duration: 0.3, ease: "power2.out" }, 17.45);
+      all.forEach(function (s) {
+        S.mood(tl, s, 1, 2, 17.5);
+      });
+      tl.to(".id-q", { opacity: 1, duration: 0.01 }, 18.35);
+      tl.fromTo(".id-q", { scale: 0.2 }, { scale: 1, duration: 0.3, ease: "back.out(3)", stagger: 0.05 }, 18.35);
+      S.exit(tl, "#id-stage", 18.95);
+      window.__timelines["idolo"] = tl;
+    })();
+  </script>
+</template>

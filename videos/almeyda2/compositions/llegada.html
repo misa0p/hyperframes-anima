@@ -1,0 +1,115 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #ll-stage {
+      position: absolute;
+      inset: 0;
+    }
+    #ll-dim {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      background: #0a0f1e;
+    }
+    #ll-year {
+      left: 330px;
+      top: 530px;
+      width: 420px;
+      font-size: 96px;
+      padding: 4px 0;
+    }
+    #ll-coach {
+      left: 390px;
+      top: 830px;
+    }
+    #ll-crest {
+      left: 485px;
+      top: 700px;
+      width: 110px;
+      height: 110px;
+    }
+    #ll-trophy {
+      left: 470px;
+      top: 650px;
+      width: 140px;
+      height: 161px;
+    }
+    .ll-conf {
+      position: absolute;
+      width: 18px;
+      height: 30px;
+      border-radius: 4px;
+    }
+  </style>
+  <div id="root" data-composition-id="llegada" data-width="1080" data-height="1920">
+    <div id="ll-stage-clip" class="clip" data-start="0" data-duration="13.7" data-track-index="0" data-layout-allow-overlap data-layout-ignore>
+      <div id="ll-stage">
+        <div id="ll-bg" class="bg"></div>
+        <div id="ll-dim"></div>
+        <div id="ll-f1" class="ch" style="left: 20px; top: 860px"></div>
+        <div id="ll-f2" class="ch" style="left: 760px; top: 860px"></div>
+        <div id="ll-crest" class="crest"><img src="assets/escudos/chivas.svg" alt="Chivas" /></div>
+        <div id="ll-trophy" class="trophy"></div>
+        <div id="ll-coach" class="ch"></div>
+        <div id="ll-year" class="chip"><span id="ll-count">2026</span></div>
+        <div id="ll-tag" class="chip red" style="left: 200px; top: 540px; width: 680px">Peleando por no descender</div>
+        <div id="ll-confetti"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      KIT.stadium(document.getElementById("ll-bg"), ["#d6001c", "#ffffff", "#1c3f94", "#f0f0f0"], 23);
+      document.getElementById("ll-trophy").innerHTML = KIT.trophy;
+      S.ch(document.getElementById("ll-f1"), [KIT.fan({ team: "chivas", num: 7, mood: "sad", skin: 2, hair: 1 }), KIT.fan({ team: "chivas", num: 7, mood: "cheer", arms: "up", skin: 2, hair: 1 })]);
+      S.ch(document.getElementById("ll-f2"), [KIT.fan({ team: "chivas", num: 11, mood: "worried", skin: 1, hair: 3, style: "bun" }), KIT.fan({ team: "chivas", num: 11, mood: "cheer", arms: "up", skin: 1, hair: 3, style: "bun" })]);
+      S.ch(document.getElementById("ll-coach"), [KIT.coach({ team: "chivas", mood: "normal" }), KIT.coach({ team: "chivas", mood: "happy", arms: "up" })]);
+      // confetti: a fixed scatter of red, white, blue and gold pieces
+      var cols = ["#d6001c", "#ffffff", "#1c3f94", "#ffd23f"];
+      var box = document.getElementById("ll-confetti");
+      for (var i = 0; i < 36; i++) {
+        var c = document.createElement("div");
+        c.className = "ll-conf";
+        c.style.left = ((i * 137) % 1040) + "px";
+        c.style.top = -60 - ((i * 53) % 300) + "px";
+        c.style.background = cols[i % 4];
+        box.appendChild(c);
+      }
+
+      var tl = gsap.timeline({ paused: true });
+      S.enter(tl, "#ll-stage");
+      tl.fromTo("#ll-dim", { opacity: 0.45 }, { opacity: 0.45, duration: 0.01 }, 0);
+      tl.fromTo(["#ll-coach", "#ll-crest", "#ll-trophy", "#ll-tag"], { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+      // "regresar a 2015": the year rewinds on the board
+      var y = { v: 2026 };
+      var cnt = document.getElementById("ll-count");
+      tl.fromTo("#ll-year", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, 0.3);
+      tl.to(y, { v: 2015, duration: 1.4, ease: "power2.out", onUpdate: function () { cnt.textContent = Math.round(y.v); } }, 0.5);
+      // "Almeyda llegó a Guadalajara": he walks into the middle
+      tl.to("#ll-coach", { opacity: 1, duration: 0.01 }, 2.85);
+      tl.fromTo("#ll-coach", { x: -600 }, { x: 0, duration: 0.9, ease: "power3.out" }, 2.85);
+      S.pop(tl, "#ll-crest", 3.6);
+      tl.to("#ll-year", { opacity: 0, y: -30, duration: 0.25, ease: "power2.in" }, 6.9);
+      // "los momentos más complicados"
+      tl.fromTo("#ll-tag", { opacity: 0, scale: 1.4, rotation: -8 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.3, ease: "power4.out" }, 7.15);
+      tl.to("#ll-tag", { opacity: 0, duration: 0.2, ease: "power2.in" }, 11.4);
+      // "lo convirtió en campeón": the lights come up and everybody celebrates
+      tl.to("#ll-dim", { opacity: 0, duration: 0.4, ease: "power2.out" }, 11.6);
+      S.mood(tl, "#ll-coach", 0, 1, 11.64);
+      S.mood(tl, "#ll-f1", 0, 1, 11.64);
+      S.mood(tl, "#ll-f2", 0, 1, 11.64);
+      tl.to("#ll-crest", { opacity: 0, duration: 0.15, ease: "none" }, 12.55);
+      tl.fromTo("#ll-trophy", { opacity: 0, y: 60, scale: 0.4 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(2)" }, 12.6);
+      S.jump(tl, ["#ll-f1", "#ll-f2"], 12.0, 3);
+      tl.fromTo(".ll-conf", { y: 0, rotation: 0 }, { y: 1400, rotation: 540, duration: 1.6, ease: "none", stagger: 0.015 }, 12.65);
+      S.exit(tl, "#ll-stage", 13.45);
+      window.__timelines["llegada"] = tl;
+    })();
+  </script>
+</template>

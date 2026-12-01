@@ -1,0 +1,149 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #tt-stage {
+      position: absolute;
+      inset: 0;
+    }
+    .tt-card {
+      position: absolute;
+      width: 170px;
+      height: 210px;
+      border-radius: 22px;
+      background: rgba(20, 16, 30, 0.88);
+      border: 3px solid rgba(255, 210, 63, 0.4);
+      text-align: center;
+    }
+    .tt-card .tr {
+      position: absolute;
+      left: 40px;
+      top: 16px;
+      width: 90px;
+      height: 104px;
+    }
+    .tt-card .nm {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 126px;
+      font-family: "Inter", sans-serif;
+      font-weight: 900;
+      font-size: 28px;
+      line-height: 1.05;
+      color: #ffffff;
+    }
+    .tt-card .yr {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 172px;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 26px;
+      color: #ffd23f;
+    }
+    #tt-slot {
+      background: transparent;
+      border: 4px dashed rgba(255, 255, 255, 0.5);
+    }
+    #tt-slot .nm {
+      top: 60px;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 72px;
+    }
+    #tt-coach {
+      left: 420px;
+      top: 990px;
+      width: 240px;
+      height: 432px;
+    }
+    .tt-fan {
+      top: 1030px;
+      width: 220px;
+      height: 396px;
+    }
+  </style>
+  <div id="root" data-composition-id="titulos" data-width="1080" data-height="1920">
+    <div id="tt-stage-clip" class="clip" data-start="0" data-duration="28.6" data-track-index="0" data-layout-allow-overlap data-layout-ignore>
+      <div id="tt-stage">
+        <div id="tt-bg" class="bg"></div>
+        <div id="tt-1" class="tt-card" style="left: 190px; top: 520px"><div class="tr"></div><div class="nm">Copa MX</div><div class="yr">AP 2015</div></div>
+        <div id="tt-2" class="tt-card" style="left: 455px; top: 520px"><div class="tr"></div><div class="nm" style="font-size: 25px">Supercopa MX</div><div class="yr">2016</div></div>
+        <div id="tt-3" class="tt-card" style="left: 720px; top: 520px"><div class="tr"></div><div class="nm">Copa MX</div><div class="yr">CL 2017</div></div>
+        <div id="tt-slot" class="tt-card" style="left: 320px; top: 750px"><div class="nm">?</div></div>
+        <div id="tt-4" class="tt-card" style="left: 320px; top: 750px"><div class="tr"></div><div class="nm">Liga MX</div><div class="yr">CL 2017</div></div>
+        <div id="tt-5" class="tt-card" style="left: 590px; top: 750px"><div class="tr"></div><div class="nm" style="font-size: 22px; top: 134px">Concachampions</div><div class="yr">2018</div></div>
+        <div id="tt-f1" class="ch tt-fan" style="left: 30px"></div>
+        <div id="tt-f2" class="ch tt-fan" style="left: 830px"></div>
+        <div id="tt-coach" class="ch"></div>
+        <div id="tt-11" class="chip" style="left: 40px; top: 975px; width: 340px">11 años después</div>
+        <div id="tt-50" class="chip" style="left: 690px; top: 975px; width: 320px">+5 décadas</div>
+        <div id="tt-total" class="chip red" style="left: 300px; top: 975px; width: 480px">5 títulos oficiales</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      KIT.lockers(document.getElementById("tt-bg"), "#d6001c");
+      document.querySelectorAll(".tt-card .tr").forEach(function (t) {
+        t.innerHTML = KIT.trophy;
+      });
+      S.ch(document.getElementById("tt-coach"), [
+        KIT.coach({ team: "chivas", mood: "normal" }),
+        KIT.coach({ team: "chivas", mood: "happy", arms: "up" }),
+        KIT.coach({ team: "chivas", mood: "smug", arms: "point" }),
+      ]);
+      S.ch(document.getElementById("tt-f1"), [KIT.fan({ team: "chivas", num: 10, mood: "happy", skin: 0, hair: 0 }), KIT.fan({ team: "chivas", num: 10, mood: "cheer", arms: "up", skin: 0, hair: 0 })]);
+      S.ch(document.getElementById("tt-f2"), [KIT.fan({ team: "chivas", num: 14, mood: "happy", skin: 3, hair: 2, style: "bun" }), KIT.fan({ team: "chivas", num: 14, mood: "cheer", arms: "up", skin: 3, hair: 2, style: "bun" })]);
+
+      var tl = gsap.timeline({ paused: true });
+      S.enter(tl, "#tt-stage");
+      tl.fromTo([".tt-card", "#tt-11", "#tt-50", "#tt-total"], { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+      var glow = function (id, t) {
+        tl.to(id, { scale: 1.12, borderColor: "#ffd23f", boxShadow: "0 0 40px rgba(255,210,63,0.6)", duration: 0.3, ease: "power2.out" }, t);
+        tl.to(id, { scale: 1, duration: 0.5, ease: "power2.inOut" }, t + 1.2);
+      };
+      // each title lands on its name
+      S.pop(tl, "#tt-1", 1.95);
+      S.jump(tl, "#tt-f1", 2.0, 1);
+      S.pop(tl, "#tt-2", 4.2);
+      S.jump(tl, "#tt-f2", 4.25, 1);
+      S.pop(tl, "#tt-3", 5.7);
+      // the empty slot waits for the big one
+      S.pop(tl, "#tt-slot", 7.0);
+      tl.to("#tt-slot", { borderColor: "#ffd23f", duration: 0.4, ease: "power2.out" }, 9.5);
+      // "volvió a ganar la Liga MX"
+      tl.set("#tt-slot", { opacity: 0 }, 12.1);
+      S.pop(tl, "#tt-4", 12.1);
+      glow("#tt-4", 12.5);
+      S.mood(tl, "#tt-coach", 0, 1, 12.13);
+      S.mood(tl, "#tt-f1", 0, 1, 12.13);
+      S.mood(tl, "#tt-f2", 0, 1, 12.13);
+      S.jump(tl, ["#tt-f1", "#tt-f2"], 12.2, 3);
+      tl.fromTo("#tt-11", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 13.4);
+      tl.to("#tt-11", { opacity: 0, duration: 0.2, ease: "power2.in" }, 15.3);
+      // "todavía tenía otra sorpresa": a knowing look
+      S.mood(tl, "#tt-coach", 1, 2, 14.6);
+      S.mood(tl, "#tt-f1", 1, 0, 14.6);
+      S.mood(tl, "#tt-f2", 1, 0, 14.6);
+      // "2018… la Concachampions"
+      S.pop(tl, "#tt-5", 19.45);
+      glow("#tt-5", 19.85);
+      S.mood(tl, "#tt-coach", 2, 1, 19.45);
+      S.mood(tl, "#tt-f1", 0, 1, 19.45);
+      S.mood(tl, "#tt-f2", 0, 1, 19.45);
+      S.jump(tl, ["#tt-f1", "#tt-f2"], 19.5, 2);
+      tl.fromTo("#tt-50", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 24.65);
+      tl.to("#tt-50", { opacity: 0, duration: 0.2, ease: "power2.in" }, 26.3);
+      // "en total… cinco títulos oficiales": all five light up
+      tl.to(".tt-card:not(#tt-slot)", { borderColor: "#ffd23f", boxShadow: "0 0 30px rgba(255,210,63,0.5)", duration: 0.3, ease: "power2.out", stagger: 0.08 }, 26.6);
+      tl.fromTo("#tt-total", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 26.62);
+      S.jump(tl, ["#tt-f1", "#tt-f2", "#tt-coach"], 26.7, 2);
+      S.exit(tl, "#tt-stage", 28.35);
+      window.__timelines["titulos"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Almeyda vs Chivas</title>
+    <script src="assets/lib/gsap.min.js"></script>
+    <script src="assets/kit.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #0d1424;
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        background: #0d1424;
+        font-family: "Inter", sans-serif;
+      }
+      /* ---- shared pieces every scene uses ---- */
+      .bg {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 1920px;
+      }
+      .ch {
+        position: absolute;
+        width: 300px;
+        height: 540px;
+      }
+      .ch > div {
+        position: absolute;
+        inset: 0;
+      }
+      .ch svg {
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+      }
+      .crest {
+        position: absolute;
+        border-radius: 50%;
+        background: #ffffff;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .crest img {
+        width: 76%;
+        height: 76%;
+        object-fit: contain;
+      }
+      .chip {
+        position: absolute;
+        white-space: nowrap;
+        font-family: "Archivo Black", sans-serif;
+        font-size: 32px;
+        color: #1b1300;
+        padding: 10px 26px;
+        border-radius: 14px;
+        text-align: center;
+        background: #ffd23f;
+        box-shadow: 0 6px 0 #b8901a;
+        transform: rotate(-2deg);
+      }
+      .chip.red {
+        background: #e4002b;
+        color: #ffffff;
+        box-shadow: 0 6px 0 #8f0019;
+      }
+      .chip.navy {
+        background: #13294b;
+        color: #ffffff;
+        box-shadow: 0 6px 0 #07152b;
+      }
+      .vs {
+        position: absolute;
+        width: 130px;
+        height: 130px;
+        border-radius: 50%;
+        background: #ffd23f;
+        border: 8px solid #111111;
+        font-family: "Archivo Black", sans-serif;
+        font-size: 52px;
+        line-height: 114px;
+        text-align: center;
+        color: #111111;
+      }
+      .photo {
+        position: absolute;
+        width: 460px;
+        padding: 18px 18px 0;
+        background: #ffffff;
+        border-radius: 14px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      }
+      .photo img {
+        display: block;
+        width: 424px;
+        height: 456px;
+        object-fit: cover;
+        border-radius: 6px;
+      }
+      .photo .name {
+        font-family: "Archivo Black", sans-serif;
+        font-size: 44px;
+        color: #111111;
+        text-align: center;
+        padding: 14px 0 6px;
+      }
+      .photo .credit {
+        font-family: "Inter", sans-serif;
+        font-weight: 700;
+        font-size: 18px;
+        color: #6b6b6b;
+        text-align: center;
+        padding-bottom: 12px;
+      }
+      .trophy {
+        position: absolute;
+      }
+      .trophy svg {
+        width: 100%;
+        height: 100%;
+      }
+    </style>
+    <script>
+      // Scene helpers shared by every composition.
+      window.S = {
+        // a character with any number of mood layers: S.ch(el, [svg, svg…]); layer 0 shows first
+        ch: function (el, layers) {
+          el.innerHTML = layers
+            .map(function (s, i) {
+              return '<div class="m' + i + '" style="opacity:' + (i === 0 ? 1 : 0) + '">' + s + "</div>";
+            })
+            .join("");
+        },
+        // swap the visible mood layer of a character at time t (instant, on the beat)
+        mood: function (tl, sel, from, to, t) {
+          tl.set(sel + " .m" + from, { opacity: 0 }, t);
+          tl.set(sel + " .m" + to, { opacity: 1 }, t);
+        },
+        // scene in: the stage arrives out of a blur; scene out: it blurs away
+        enter: function (tl, sel) {
+          tl.fromTo(sel, { opacity: 0, filter: "blur(18px)", scale: 1.06 }, { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.35, ease: "power3.out" }, 0);
+        },
+        exit: function (tl, sel, t) {
+          tl.to(sel, { opacity: 0, filter: "blur(18px)", scale: 0.97, duration: 0.25, ease: "power2.in" }, t);
+        },
+        pop: function (tl, sel, t) {
+          tl.fromTo(sel, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, t);
+        },
+        // a small jump, the way the cartoon fans celebrate
+        jump: function (tl, sel, t, n) {
+          for (var i = 0; i < (n || 2); i++) {
+            tl.to(sel, { y: -40, duration: 0.16, ease: "power2.out" }, t + i * 0.34);
+            tl.to(sel, { y: 0, duration: 0.18, ease: "power2.in" }, t + i * 0.34 + 0.16);
+          }
+        },
+      };
+    </script>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="100.6" data-width="1080" data-height="1920">
+      <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0" data-duration="12.7" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="llegada" data-composition-id="llegada" data-composition-src="compositions/llegada.html" data-start="12.7" data-duration="13.7" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="titulos" data-composition-id="titulos" data-composition-src="compositions/titulos.html" data-start="26.4" data-duration="28.6" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="idolo" data-composition-id="idolo" data-composition-src="compositions/idolo.html" data-start="55" data-duration="19.2" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="regreso" data-composition-id="regreso" data-composition-src="compositions/regreso.html" data-start="74.2" data-duration="10.5" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="cierre" data-composition-id="cierre" data-composition-src="compositions/cierre.html" data-start="84.7" data-duration="15.9" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="100.6" data-track-index="1" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index: 10"></div>
+
+      <audio id="voz" class="clip" src="assets/audio/voz.mp3" data-start="0" data-track-index="2" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

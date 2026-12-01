@@ -1,0 +1,149 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #hk-stage {
+      position: absolute;
+      inset: 0;
+    }
+    #hk-fan {
+      left: 80px;
+      top: 830px;
+    }
+    #hk-coach {
+      left: 700px;
+      top: 830px;
+    }
+    #hk-c1 {
+      left: 175px;
+      top: 700px;
+      width: 110px;
+      height: 110px;
+    }
+    #hk-c2 {
+      left: 795px;
+      top: 700px;
+      width: 110px;
+      height: 110px;
+    }
+    #hk-c2b {
+      left: 795px;
+      top: 700px;
+      width: 110px;
+      height: 110px;
+    }
+    #hk-trophy {
+      left: 790px;
+      top: 690px;
+      width: 120px;
+      height: 138px;
+    }
+    #hk-vs {
+      left: 475px;
+      top: 980px;
+    }
+    #hk-photo {
+      left: 310px;
+      top: 540px;
+      transform: rotate(-3deg);
+    }
+    .hk-fan3 {
+      top: 840px;
+    }
+    .hk-heart {
+      position: absolute;
+      width: 70px;
+      height: 64px;
+    }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hk-stage-clip" class="clip" data-start="0" data-duration="12.7" data-track-index="0" data-layout-allow-overlap data-layout-ignore>
+      <div id="hk-stage">
+        <div id="hk-bg" class="bg"></div>
+        <div id="hk-chip" class="chip" style="left: 290px; top: 540px; width: 500px">Semifinal · Apertura 2026</div>
+
+        <!-- 0–9 s: a Chivas fan and the coach who made them champions -->
+        <div id="hk-duo">
+          <div id="hk-c1" class="crest"><img src="assets/escudos/chivas.svg" alt="Chivas" /></div>
+          <div id="hk-c2" class="crest"><img src="assets/escudos/chivas.svg" alt="Chivas" /></div>
+          <div id="hk-c2b" class="crest"><img src="assets/escudos/monterrey.svg" alt="Monterrey" /></div>
+          <div id="hk-trophy" class="trophy"></div>
+          <div id="hk-fan" class="ch"></div>
+          <div id="hk-coach" class="ch"></div>
+          <div id="hk-vs" class="vs">VS</div>
+        </div>
+
+        <!-- 9–12.7 s: the fans who love him -->
+        <div id="hk-trio">
+          <div id="hk-f1" class="ch hk-fan3" style="left: 30px"></div>
+          <div id="hk-f2" class="ch hk-fan3" style="left: 390px; top: 790px"></div>
+          <div id="hk-f3" class="ch hk-fan3" style="left: 750px"></div>
+        </div>
+
+        <div id="hk-photo" class="photo"><img src="assets/img/almeyda.jpg" alt="Matías Almeyda" /><div class="name">Matías Almeyda</div><div class="credit">Foto: Los ruidos del deporte · CC BY-SA 2.0</div></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      KIT.stadium(document.getElementById("hk-bg"), ["#d6001c", "#ffffff", "#1c3f94", "#13294b", "#e8e8e8"], 11);
+      document.getElementById("hk-trophy").innerHTML = KIT.trophy;
+      S.ch(document.getElementById("hk-fan"), [
+        KIT.fan({ team: "chivas", num: 10, mood: "cheer", arms: "up", skin: 0, hair: 0 }),
+        KIT.fan({ team: "chivas", num: 10, mood: "worried", arms: "down", skin: 0, hair: 0 }),
+      ]);
+      S.ch(document.getElementById("hk-coach"), [
+        KIT.coach({ team: "chivas", mood: "happy", arms: "up" }),
+        KIT.coach({ team: "mty", mood: "smug", arms: "down" }),
+      ]);
+      S.ch(document.getElementById("hk-f1"), [KIT.fan({ team: "chivas", num: 7, mood: "happy", skin: 2, hair: 1 }), KIT.fan({ team: "chivas", num: 7, mood: "cheer", arms: "up", skin: 2, hair: 1 })]);
+      S.ch(document.getElementById("hk-f2"), [KIT.fan({ team: "chivas", num: 10, mood: "happy", skin: 1, hair: 2, style: "long" }), KIT.fan({ team: "chivas", num: 10, mood: "cheer", arms: "up", skin: 1, hair: 2, style: "long" })]);
+      S.ch(document.getElementById("hk-f3"), [KIT.fan({ team: "chivas", num: 9, mood: "happy", skin: 3, hair: 0 }), KIT.fan({ team: "chivas", num: 9, mood: "cheer", arms: "up", skin: 3, hair: 0 })]);
+      // hearts over the fans
+      var trio = document.getElementById("hk-trio");
+      [[145, 740], [505, 690], [865, 740]].forEach(function (p) {
+        var h = document.createElement("div");
+        h.className = "hk-heart";
+        h.style.left = p[0] + "px";
+        h.style.top = p[1] + "px";
+        h.innerHTML = '<svg viewBox="0 0 70 64"><path d="M35 62 C-12 30 4 -6 35 14 C66 -6 82 30 35 62 Z" fill="#ff3b5c" stroke="#111" stroke-width="4"/></svg>';
+        trio.appendChild(h);
+      });
+
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo(["#hk-c2b", "#hk-vs", "#hk-photo", "#hk-trio"], { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+      // "hizo campeón": the trophy rises over the coach
+      tl.fromTo("#hk-trophy", { opacity: 0, y: 40, scale: 0.5 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(2)" }, 1.55);
+      S.jump(tl, "#hk-fan", 1.6, 2);
+      // "ahora sea quien intenta eliminarlo": the coach spins and comes round in Monterrey colours
+      tl.to("#hk-trophy", { opacity: 0, y: -40, duration: 0.25, ease: "power2.in" }, 2.85);
+      tl.to("#hk-coach", { scaleX: 0, duration: 0.15, ease: "power2.in" }, 3.1);
+      S.mood(tl, "#hk-coach", 0, 1, 3.25);
+      tl.set("#hk-c2", { opacity: 0 }, 3.25);
+      tl.set("#hk-c2b", { opacity: 1 }, 3.25);
+      tl.to("#hk-coach", { scaleX: 1, duration: 0.18, ease: "back.out(2)" }, 3.25);
+      S.mood(tl, "#hk-fan", 0, 1, 4.12);
+      S.pop(tl, "#hk-vs", 4.15);
+      tl.to("#hk-chip", { opacity: 0, duration: 0.2, ease: "none" }, 5.0);
+      // "…Matías Almeyda": the real man
+      tl.to("#hk-duo", { filter: "blur(6px) brightness(0.6)", duration: 0.3, ease: "power2.out" }, 7.6);
+      tl.fromTo("#hk-photo", { opacity: 0, scale: 0.6, rotation: -12 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.45, ease: "back.out(1.6)" }, 7.7);
+      // "¿por qué los aficionados de Chivas lo quieren tanto?"
+      tl.to("#hk-photo", { opacity: 0, scale: 0.8, y: -40, duration: 0.25, ease: "power2.in" }, 9.0);
+      tl.to("#hk-duo", { opacity: 0, duration: 0.25, ease: "power2.in" }, 9.0);
+      tl.to("#hk-trio", { opacity: 1, duration: 0.01 }, 9.2);
+      tl.fromTo(".hk-fan3", { y: 500 }, { y: 0, duration: 0.5, ease: "back.out(1.4)", stagger: 0.1 }, 9.2);
+      tl.fromTo(".hk-heart", { opacity: 0, scale: 0.3 }, { opacity: 0, scale: 0.3, duration: 0.01 }, 9.2);
+      ["#hk-f1", "#hk-f2", "#hk-f3"].forEach(function (s) {
+        S.mood(tl, s, 0, 1, 11.4);
+      });
+      tl.to(".hk-heart", { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(3)", stagger: 0.1 }, 11.4);
+      S.jump(tl, ".hk-fan3", 11.45, 2);
+      S.exit(tl, "#hk-stage", 12.45);
+      window.__timelines["hook"] = tl;
+    })();
+  </script>
+</template>
