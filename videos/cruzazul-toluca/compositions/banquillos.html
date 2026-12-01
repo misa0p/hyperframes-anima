@@ -85,12 +85,12 @@
         <div id="bq-mo" class="ch bq-coach" style="left: 690px"></div>
         <div id="bq-vs" class="vs">VS</div>
 
-        <div id="bq-cmo" class="bq-card" style="left: 520px; transform: rotate(3deg)"><div class="bq-plate"><img src="assets/escudos/toluca.svg" alt="Toluca" /></div><div class="name">Antonio Mohamed</div><div id="bq-cr-mo" class="credit">DT de Toluca</div></div>
+        <div id="bq-cmo" class="bq-card" style="left: 520px; transform: rotate(3deg)"><img src="assets/img/mohamed.jpg" alt="Antonio Mohamed" /><div class="name">Antonio Mohamed</div><div id="bq-cr-mo" class="credit">DT de Toluca</div></div>
         <div id="bq-m1" class="chip red bq-chip" style="left: 500px; top: 965px">Bicampeón con Toluca</div>
         <div id="bq-m2" class="chip bq-chip" style="left: 500px; top: 965px">Se va en diciembre</div>
         <div id="bq-m3" class="chip red bq-chip" style="left: 500px; top: 965px">¿Su última serie?</div>
 
-        <div id="bq-chu" class="bq-card" style="left: 150px; transform: rotate(-3deg)"><img src="assets/img/huiqui.jpg" alt="Joel Huiqui" /><div class="name">Joel Huiqui</div><div id="bq-cr-hu" class="credit">Foto: El Canal Del Chemo · CC BY 3.0</div></div>
+        <div id="bq-chu" class="bq-card" style="left: 150px; transform: rotate(-3deg)"><img src="assets/img/huiqui.jpg" alt="Joel Huiqui" /><div class="name">Joel Huiqui</div><div id="bq-cr-hu" class="credit">DT de Cruz Azul</div></div>
         <div id="bq-h1" class="chip navy bq-chip" style="left: 130px; top: 965px">Va por el bicampeonato</div>
         <div id="bq-t1" class="bq-tr" style="left: 50px; top: 1100px"></div>
         <div id="bq-t2" class="bq-tr" style="left: 400px; top: 1100px"></div>
@@ -102,11 +102,11 @@
       KIT.stadium(document.getElementById("bq-bg"), ["#1650c4", "#ffffff", "#d0021b", "#e8e8e8", "#0d2f7a"], 47);
       document.getElementById("bq-t1").innerHTML = KIT.trophy;
       document.getElementById("bq-t2").innerHTML = KIT.trophy;
-      // Mohamed: grey hair, grey beard, glasses, Toluca tracksuit. Huiqui: long slicked-back dark hair, no beard, Cruz Azul tracksuit.
+      // Mohamed: short dark hair, short greying beard, glasses, Toluca tracksuit. Huiqui: long slicked-back dark hair, no beard, Cruz Azul tracksuit.
       S.ch(document.getElementById("bq-mo"), [
-        KIT.coach({ team: "toluca", mood: "normal", hair: "short", hairColor: "#a8a8a8", beardColor: "#bdbdbd", glasses: true, skin: 0 }),
-        KIT.coach({ team: "toluca", mood: "happy", arms: "up", hair: "short", hairColor: "#a8a8a8", beardColor: "#bdbdbd", glasses: true, skin: 0 }),
-        KIT.coach({ team: "toluca", mood: "sad", hair: "short", hairColor: "#a8a8a8", beardColor: "#bdbdbd", glasses: true, skin: 0 }),
+        KIT.coach({ team: "toluca", mood: "normal", hair: "short", hairColor: "#2b2522", beardColor: "#8c8580", glasses: true, skin: 0 }),
+        KIT.coach({ team: "toluca", mood: "happy", arms: "up", hair: "short", hairColor: "#2b2522", beardColor: "#8c8580", glasses: true, skin: 0 }),
+        KIT.coach({ team: "toluca", mood: "sad", hair: "short", hairColor: "#2b2522", beardColor: "#8c8580", glasses: true, skin: 0 }),
       ]);
       S.ch(document.getElementById("bq-hu"), [
         KIT.coach({ team: "cruzazul", mood: "normal", hairColor: "#151515", beard: false, skin: 2 }),
