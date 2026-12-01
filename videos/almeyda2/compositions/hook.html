@@ -18,28 +18,22 @@
       top: 830px;
     }
     #hk-c1 {
-      left: 175px;
-      top: 700px;
-      width: 110px;
-      height: 110px;
+      left: 135px;
+      top: 670px;
     }
     #hk-c2 {
-      left: 795px;
-      top: 700px;
-      width: 110px;
-      height: 110px;
+      left: 755px;
+      top: 670px;
     }
     #hk-c2b {
-      left: 795px;
-      top: 700px;
-      width: 110px;
-      height: 110px;
+      left: 755px;
+      top: 670px;
     }
     #hk-trophy {
-      left: 790px;
-      top: 690px;
-      width: 120px;
-      height: 138px;
+      left: 770px;
+      top: 660px;
+      width: 160px;
+      height: 184px;
     }
     #hk-vs {
       left: 475px;
@@ -67,9 +61,9 @@
 
         <!-- 0–9 s: a Chivas fan and the coach who made them champions -->
         <div id="hk-duo">
-          <div id="hk-c1" class="crest"><img src="assets/escudos/chivas.svg" alt="Chivas" /></div>
-          <div id="hk-c2" class="crest"><img src="assets/escudos/chivas.svg" alt="Chivas" /></div>
-          <div id="hk-c2b" class="crest"><img src="assets/escudos/monterrey.svg" alt="Monterrey" /></div>
+          <div id="hk-c1" class="crest big"><img src="assets/escudos/chivas.svg" alt="Chivas" /></div>
+          <div id="hk-c2" class="crest big"><img src="assets/escudos/chivas.svg" alt="Chivas" /></div>
+          <div id="hk-c2b" class="crest big"><img src="assets/escudos/monterrey.svg" alt="Monterrey" /></div>
           <div id="hk-trophy" class="trophy"></div>
           <div id="hk-fan" class="ch"></div>
           <div id="hk-coach" class="ch"></div>
@@ -116,6 +110,7 @@
       var tl = gsap.timeline({ paused: true });
       tl.fromTo(["#hk-c2b", "#hk-vs", "#hk-photo", "#hk-trio"], { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
       // "hizo campeón": the trophy rises over the coach
+      tl.to("#hk-c2", { opacity: 0, duration: 0.15, ease: "none" }, 1.5);
       tl.fromTo("#hk-trophy", { opacity: 0, y: 40, scale: 0.5 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(2)" }, 1.55);
       S.jump(tl, "#hk-fan", 1.6, 2);
       // "ahora sea quien intenta eliminarlo": the coach spins and comes round in Monterrey colours

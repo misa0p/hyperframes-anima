@@ -269,7 +269,7 @@
       '<path d="M80 168 l20 18 l20 -18" fill="none" stroke="' +
       t.trim +
       '" stroke-width="5"/>' +
-      (t.crest ? '<image href="' + t.crest + '" x="112" y="196" width="22" height="22"/>' : "") +
+      (t.crest ? '<image href="' + t.crest + '" x="108" y="192" width="30" height="30"/>' : "") +
       (arms !== "up" ? armSvg : "") +
       '<path d="M40 104 q0 -76 60 -76 q60 0 60 76 v80 q-14 12 -26 0 v-72 h-68 v72 q-12 12 -26 0 z" fill="' +
       hc +
