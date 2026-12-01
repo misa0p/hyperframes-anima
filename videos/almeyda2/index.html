@@ -49,26 +49,23 @@
         height: 100%;
         overflow: visible;
       }
+      /* a club crest on its own: no plate behind it, a soft shadow so it reads on the stands */
       .crest {
         position: absolute;
-        border-radius: 50%;
-        background: #ffffff;
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
         display: flex;
         align-items: center;
         justify-content: center;
       }
       .crest img {
-        width: 76%;
-        height: 76%;
+        width: 100%;
+        height: 100%;
         object-fit: contain;
+        filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.9)) drop-shadow(0 10px 16px rgba(0, 0, 0, 0.55));
       }
       /* the big crest over a character's head: readable at a glance on a phone */
       .crest.big {
         width: 190px;
         height: 190px;
-        border: 7px solid #ffffff;
-        box-shadow: 0 0 0 5px #111111, 0 12px 30px rgba(0, 0, 0, 0.5);
       }
       .chip {
         position: absolute;
@@ -181,16 +178,47 @@
     </script>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="100.6" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="102.6" data-width="1080" data-height="1920">
       <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0" data-duration="12.7" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
       <div id="llegada" data-composition-id="llegada" data-composition-src="compositions/llegada.html" data-start="12.7" data-duration="13.7" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
       <div id="titulos" data-composition-id="titulos" data-composition-src="compositions/titulos.html" data-start="26.4" data-duration="28.6" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
       <div id="idolo" data-composition-id="idolo" data-composition-src="compositions/idolo.html" data-start="55" data-duration="19.2" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
       <div id="regreso" data-composition-id="regreso" data-composition-src="compositions/regreso.html" data-start="74.2" data-duration="10.5" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
-      <div id="cierre" data-composition-id="cierre" data-composition-src="compositions/cierre.html" data-start="84.7" data-duration="15.9" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="cierre" data-composition-id="cierre" data-composition-src="compositions/cierre.html" data-start="84.7" data-duration="17.9" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
 
-      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="100.6" data-track-index="1" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index: 10"></div>
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="102.6" data-track-index="1" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index: 10"></div>
 
+      <audio id="sfx-00" class="clip" src="assets/sfx/pop.mp3" data-start="1.557" data-duration="0.720" data-track-index="3" data-volume="0.35"></audio><!-- trofeo sobre el entrenador -->
+      <audio id="sfx-01" class="clip" src="assets/sfx/whoosh-low.mp3" data-start="3.092" data-duration="0.731" data-track-index="3" data-volume="0.35"></audio><!-- el entrenador gira a Monterrey -->
+      <audio id="sfx-02" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="4.161" data-duration="2.116" data-track-index="3" data-volume="0.4"></audio><!-- VS -->
+      <audio id="sfx-03" class="clip" src="assets/sfx/sparkle.mp3" data-start="7.783" data-duration="1.802" data-track-index="3" data-volume="0.35"></audio><!-- foto de Almeyda -->
+      <audio id="sfx-04" class="clip" src="assets/sfx/pop-high.mp3" data-start="11.373" data-duration="0.627" data-track-index="3" data-volume="0.35"></audio><!-- corazones -->
+      <audio id="sfx-05" class="clip" src="assets/sfx/whoosh.mp3" data-start="12.576" data-duration="0.575" data-track-index="3" data-volume="0.35"></audio><!-- corte a 2015 -->
+      <audio id="sfx-06" class="clip" src="assets/sfx/error.mp3" data-start="19.172" data-duration="1.620" data-track-index="3" data-volume="0.5"></audio><!-- Peleando por no descender -->
+      <audio id="sfx-07" class="clip" src="assets/sfx/chime.mp3" data-start="24.924" data-duration="2.544" data-track-index="3" data-volume="0.35"></audio><!-- campeón, confeti -->
+      <audio id="sfx-08" class="clip" src="assets/sfx/whoosh-low.mp3" data-start="26.242" data-duration="0.731" data-track-index="4" data-volume="0.35"></audio><!-- corte al vestidor -->
+      <audio id="sfx-09" class="clip" src="assets/sfx/pop.mp3" data-start="28.317" data-duration="0.720" data-track-index="3" data-volume="0.35"></audio><!-- Copa MX -->
+      <audio id="sfx-10" class="clip" src="assets/sfx/pop-high.mp3" data-start="30.573" data-duration="0.627" data-track-index="3" data-volume="0.35"></audio><!-- Supercopa MX -->
+      <audio id="sfx-11" class="clip" src="assets/sfx/pop.mp3" data-start="32.057" data-duration="0.720" data-track-index="3" data-volume="0.35"></audio><!-- Copa MX 2017 -->
+      <audio id="sfx-12" class="clip" src="assets/sfx/pop-high.mp3" data-start="33.373" data-duration="0.627" data-track-index="3" data-volume="0.35"></audio><!-- hueco vacío -->
+      <audio id="sfx-13" class="clip" src="assets/sfx/chime-high.mp3" data-start="38.218" data-duration="2.273" data-track-index="3" data-volume="0.35"></audio><!-- Liga MX -->
+      <audio id="sfx-14" class="clip" src="assets/sfx/sparkle.mp3" data-start="45.913" data-duration="1.802" data-track-index="3" data-volume="0.35"></audio><!-- Concachampions -->
+      <audio id="sfx-15" class="clip" src="assets/sfx/ping.mp3" data-start="52.771" data-duration="1.320" data-track-index="3" data-volume="0.35"></audio><!-- cinco títulos -->
+      <audio id="sfx-16" class="clip" src="assets/sfx/whoosh.mp3" data-start="54.876" data-duration="0.575" data-track-index="3" data-volume="0.35"></audio><!-- corte a la afición -->
+      <audio id="sfx-17" class="clip" src="assets/sfx/sparkle.mp3" data-start="68.563" data-duration="1.802" data-track-index="3" data-volume="0.35"></audio><!-- foto de Almeyda -->
+      <audio id="sfx-18" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="71.511" data-duration="2.116" data-track-index="3" data-volume="0.4"></audio><!-- ÍDOLO -->
+      <audio id="sfx-19" class="clip" src="assets/sfx/pop.mp3" data-start="73.337" data-duration="0.720" data-track-index="4" data-volume="0.35"></audio><!-- signos de interrogación -->
+      <audio id="sfx-20" class="clip" src="assets/sfx/whoosh-low.mp3" data-start="74.042" data-duration="0.731" data-track-index="3" data-volume="0.35"></audio><!-- corte a Monterrey -->
+      <audio id="sfx-21" class="clip" src="assets/sfx/whoosh.mp3" data-start="79.856" data-duration="0.575" data-track-index="3" data-volume="0.35"></audio><!-- el entrenador gira a Monterrey -->
+      <audio id="sfx-22" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="82.961" data-duration="2.116" data-track-index="3" data-volume="0.4"></audio><!-- VS -->
+      <audio id="sfx-23" class="clip" src="assets/sfx/whoosh-low.mp3" data-start="84.542" data-duration="0.731" data-track-index="4" data-volume="0.35"></audio><!-- corte al cierre -->
+      <audio id="sfx-24" class="clip" src="assets/sfx/whoosh.mp3" data-start="87.196" data-duration="0.575" data-track-index="3" data-volume="0.35"></audio><!-- el entrenador gira -->
+      <audio id="sfx-25" class="clip" src="assets/sfx/whoosh-low.mp3" data-start="89.192" data-duration="0.731" data-track-index="3" data-volume="0.35"></audio><!-- el trofeo cae -->
+      <audio id="sfx-26" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="92.561" data-duration="2.116" data-track-index="3" data-volume="0.4"></audio><!-- VS -->
+      <audio id="sfx-27" class="clip" src="assets/sfx/sparkle.mp3" data-start="95.713" data-duration="1.802" data-track-index="3" data-volume="0.35"></audio><!-- foto final -->
+      <audio id="sfx-28" class="clip" src="assets/sfx/notification.mp3" data-start="98.654" data-duration="2.455" data-track-index="3" data-volume="0.35"></audio><!-- ¿Quién pasa a la final? -->
+      <audio id="sfx-29" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="99.411" data-duration="2.116" data-track-index="4" data-volume="0.4"></audio><!-- VS final -->
+      <audio id="sfx-30" class="clip" src="assets/sfx/pop.mp3" data-start="99.767" data-duration="0.720" data-track-index="5" data-volume="0.35"></audio><!-- Comenta abajo -->
       <audio id="voz" class="clip" src="assets/audio/voz.mp3" data-start="0" data-track-index="2" data-volume="1"></audio>
     </div>
     <script>
