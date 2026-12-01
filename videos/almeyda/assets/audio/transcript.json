@@ -1,0 +1,1604 @@
+[
+  {
+    "text": "¿Te",
+    "start": 0.05,
+    "end": 0.15,
+    "id": "w0"
+  },
+  {
+    "text": "imaginas",
+    "start": 0.15,
+    "end": 0.58,
+    "id": "w1"
+  },
+  {
+    "text": "que",
+    "start": 0.58,
+    "end": 0.72,
+    "id": "w2"
+  },
+  {
+    "text": "el",
+    "start": 0.74,
+    "end": 0.85,
+    "id": "w3"
+  },
+  {
+    "text": "entrenador",
+    "start": 0.85,
+    "end": 1.35,
+    "id": "w4"
+  },
+  {
+    "text": "que",
+    "start": 1.43,
+    "end": 1.54,
+    "id": "w5"
+  },
+  {
+    "text": "hizo",
+    "start": 1.54,
+    "end": 1.72,
+    "id": "w6"
+  },
+  {
+    "text": "campeón",
+    "start": 1.79,
+    "end": 2.2,
+    "id": "w7"
+  },
+  {
+    "text": "a",
+    "start": 2.2,
+    "end": 2.22,
+    "id": "w8"
+  },
+  {
+    "text": "tu",
+    "start": 2.28,
+    "end": 2.37,
+    "id": "w9"
+  },
+  {
+    "text": "equipo",
+    "start": 2.44,
+    "end": 2.79,
+    "id": "w10"
+  },
+  {
+    "text": "ahora",
+    "start": 3,
+    "end": 3.29,
+    "id": "w11"
+  },
+  {
+    "text": "sea",
+    "start": 3.29,
+    "end": 3.52,
+    "id": "w12"
+  },
+  {
+    "text": "quien",
+    "start": 3.52,
+    "end": 3.8,
+    "id": "w13"
+  },
+  {
+    "text": "intenta",
+    "start": 3.8,
+    "end": 4.14,
+    "id": "w14"
+  },
+  {
+    "text": "eliminarlo?",
+    "start": 4.14,
+    "end": 5.32,
+    "id": "w15"
+  },
+  {
+    "text": "Eso",
+    "start": 5.41,
+    "end": 5.54,
+    "id": "w16"
+  },
+  {
+    "text": "es",
+    "start": 5.54,
+    "end": 5.66,
+    "id": "w17"
+  },
+  {
+    "text": "exactamente",
+    "start": 5.75,
+    "end": 6.51,
+    "id": "w18"
+  },
+  {
+    "text": "lo",
+    "start": 6.51,
+    "end": 6.66,
+    "id": "w19"
+  },
+  {
+    "text": "que",
+    "start": 6.66,
+    "end": 6.88,
+    "id": "w20"
+  },
+  {
+    "text": "está",
+    "start": 6.88,
+    "end": 7.18,
+    "id": "w21"
+  },
+  {
+    "text": "pasando",
+    "start": 7.18,
+    "end": 7.69,
+    "id": "w22"
+  },
+  {
+    "text": "con",
+    "start": 7.76,
+    "end": 7.88,
+    "id": "w23"
+  },
+  {
+    "text": "Matías",
+    "start": 7.97,
+    "end": 8.36,
+    "id": "w24"
+  },
+  {
+    "text": "Almeida,",
+    "start": 8.36,
+    "end": 9.17,
+    "id": "w25"
+  },
+  {
+    "text": "pero¿por",
+    "start": 9.17,
+    "end": 9.85,
+    "id": "w26"
+  },
+  {
+    "text": "qué",
+    "start": 9.85,
+    "end": 10.01,
+    "id": "w27"
+  },
+  {
+    "text": "los",
+    "start": 10.01,
+    "end": 10.11,
+    "id": "w28"
+  },
+  {
+    "text": "aficionados",
+    "start": 10.22,
+    "end": 10.78,
+    "id": "w29"
+  },
+  {
+    "text": "de",
+    "start": 10.87,
+    "end": 10.94,
+    "id": "w30"
+  },
+  {
+    "text": "Chivas",
+    "start": 10.94,
+    "end": 11.41,
+    "id": "w31"
+  },
+  {
+    "text": "lo",
+    "start": 11.48,
+    "end": 11.58,
+    "id": "w32"
+  },
+  {
+    "text": "quieren",
+    "start": 11.58,
+    "end": 12.13,
+    "id": "w33"
+  },
+  {
+    "text": "tanto?",
+    "start": 12.21,
+    "end": 12.84,
+    "id": "w34"
+  },
+  {
+    "text": "Para",
+    "start": 12.93,
+    "end": 13.08,
+    "id": "w35"
+  },
+  {
+    "text": "entenderlo,",
+    "start": 13.08,
+    "end": 13.77,
+    "id": "w36"
+  },
+  {
+    "text": "hay",
+    "start": 13.82,
+    "end": 13.99,
+    "id": "w37"
+  },
+  {
+    "text": "que",
+    "start": 13.99,
+    "end": 14.17,
+    "id": "w38"
+  },
+  {
+    "text": "regresar",
+    "start": 14.17,
+    "end": 14.66,
+    "id": "w39"
+  },
+  {
+    "text": "a",
+    "start": 14.66,
+    "end": 14.72,
+    "id": "w40"
+  },
+  {
+    "text": "2015.",
+    "start": 14.72,
+    "end": 15.63,
+    "id": "w41"
+  },
+  {
+    "text": "Almeida",
+    "start": 15.77,
+    "end": 16.02,
+    "id": "w42"
+  },
+  {
+    "text": "llegó",
+    "start": 16.11,
+    "end": 16.4,
+    "id": "w43"
+  },
+  {
+    "text": "a",
+    "start": 16.4,
+    "end": 16.46,
+    "id": "w44"
+  },
+  {
+    "text": "Guadalajara",
+    "start": 16.46,
+    "end": 17.12,
+    "id": "w45"
+  },
+  {
+    "text": "cuando",
+    "start": 17.12,
+    "end": 17.47,
+    "id": "w46"
+  },
+  {
+    "text": "Chivas",
+    "start": 17.49,
+    "end": 17.84,
+    "id": "w47"
+  },
+  {
+    "text": "estaba",
+    "start": 17.84,
+    "end": 18.2,
+    "id": "w48"
+  },
+  {
+    "text": "pasando",
+    "start": 18.2,
+    "end": 18.47,
+    "id": "w49"
+  },
+  {
+    "text": "por",
+    "start": 18.67,
+    "end": 18.8,
+    "id": "w50"
+  },
+  {
+    "text": "uno",
+    "start": 18.8,
+    "end": 18.98,
+    "id": "w51"
+  },
+  {
+    "text": "de",
+    "start": 18.98,
+    "end": 19.09,
+    "id": "w52"
+  },
+  {
+    "text": "los",
+    "start": 19.09,
+    "end": 19.24,
+    "id": "w53"
+  },
+  {
+    "text": "momentos",
+    "start": 19.31,
+    "end": 19.76,
+    "id": "w54"
+  },
+  {
+    "text": "más",
+    "start": 19.76,
+    "end": 19.96,
+    "id": "w55"
+  },
+  {
+    "text": "complicados",
+    "start": 20.05,
+    "end": 20.59,
+    "id": "w56"
+  },
+  {
+    "text": "de",
+    "start": 20.66,
+    "end": 20.77,
+    "id": "w57"
+  },
+  {
+    "text": "su",
+    "start": 20.77,
+    "end": 20.89,
+    "id": "w58"
+  },
+  {
+    "text": "historia",
+    "start": 20.89,
+    "end": 21.4,
+    "id": "w59"
+  },
+  {
+    "text": "reciente,",
+    "start": 21.4,
+    "end": 22.08,
+    "id": "w60"
+  },
+  {
+    "text": "y",
+    "start": 22.08,
+    "end": 22.14,
+    "id": "w61"
+  },
+  {
+    "text": "en",
+    "start": 22.14,
+    "end": 22.18,
+    "id": "w62"
+  },
+  {
+    "text": "lugar",
+    "start": 22.26,
+    "end": 22.52,
+    "id": "w63"
+  },
+  {
+    "text": "de",
+    "start": 22.61,
+    "end": 22.69,
+    "id": "w64"
+  },
+  {
+    "text": "solamente",
+    "start": 22.69,
+    "end": 23.26,
+    "id": "w65"
+  },
+  {
+    "text": "salvar",
+    "start": 23.26,
+    "end": 23.6,
+    "id": "w66"
+  },
+  {
+    "text": "al",
+    "start": 23.64,
+    "end": 23.76,
+    "id": "w67"
+  },
+  {
+    "text": "equipo,",
+    "start": 23.76,
+    "end": 24.26,
+    "id": "w68"
+  },
+  {
+    "text": "lo",
+    "start": 24.26,
+    "end": 24.38,
+    "id": "w69"
+  },
+  {
+    "text": "convirtió",
+    "start": 24.38,
+    "end": 25,
+    "id": "w70"
+  },
+  {
+    "text": "en",
+    "start": 25.09,
+    "end": 25.2,
+    "id": "w71"
+  },
+  {
+    "text": "campeón.",
+    "start": 25.2,
+    "end": 26.2,
+    "id": "w72"
+  },
+  {
+    "text": "En",
+    "start": 26.29,
+    "end": 26.37,
+    "id": "w73"
+  },
+  {
+    "text": "apenas",
+    "start": 26.37,
+    "end": 26.83,
+    "id": "w74"
+  },
+  {
+    "text": "unos",
+    "start": 26.9,
+    "end": 27.22,
+    "id": "w75"
+  },
+  {
+    "text": "meses",
+    "start": 27.22,
+    "end": 27.64,
+    "id": "w76"
+  },
+  {
+    "text": "ganó",
+    "start": 27.64,
+    "end": 27.92,
+    "id": "w77"
+  },
+  {
+    "text": "la",
+    "start": 27.99,
+    "end": 28.14,
+    "id": "w78"
+  },
+  {
+    "text": "Copa",
+    "start": 28.14,
+    "end": 28.42,
+    "id": "w79"
+  },
+  {
+    "text": "MX,",
+    "start": 28.5,
+    "end": 28.76,
+    "id": "w80"
+  },
+  {
+    "text": "después",
+    "start": 28.85,
+    "end": 29.41,
+    "id": "w81"
+  },
+  {
+    "text": "consiguió",
+    "start": 29.41,
+    "end": 30.17,
+    "id": "w82"
+  },
+  {
+    "text": "la",
+    "start": 30.17,
+    "end": 30.34,
+    "id": "w83"
+  },
+  {
+    "text": "Super",
+    "start": 30.34,
+    "end": 30.76,
+    "id": "w84"
+  },
+  {
+    "text": "Copa",
+    "start": 30.76,
+    "end": 31.09,
+    "id": "w85"
+  },
+  {
+    "text": "MX,",
+    "start": 31.09,
+    "end": 31.52,
+    "id": "w86"
+  },
+  {
+    "text": "y",
+    "start": 31.52,
+    "end": 31.58,
+    "id": "w87"
+  },
+  {
+    "text": "en",
+    "start": 31.58,
+    "end": 31.7,
+    "id": "w88"
+  },
+  {
+    "text": "2017",
+    "start": 31.85,
+    "end": 32.49,
+    "id": "w89"
+  },
+  {
+    "text": "llegó",
+    "start": 32.64,
+    "end": 32.84,
+    "id": "w90"
+  },
+  {
+    "text": "el",
+    "start": 32.93,
+    "end": 32.98,
+    "id": "w91"
+  },
+  {
+    "text": "momento",
+    "start": 32.98,
+    "end": 33.47,
+    "id": "w92"
+  },
+  {
+    "text": "que",
+    "start": 33.54,
+    "end": 33.71,
+    "id": "w93"
+  },
+  {
+    "text": "hizo",
+    "start": 33.71,
+    "end": 34,
+    "id": "w94"
+  },
+  {
+    "text": "que",
+    "start": 34,
+    "end": 34.19,
+    "id": "w95"
+  },
+  {
+    "text": "los",
+    "start": 34.27,
+    "end": 34.44,
+    "id": "w96"
+  },
+  {
+    "text": "chivistas",
+    "start": 34.44,
+    "end": 35.06,
+    "id": "w97"
+  },
+  {
+    "text": "nunca",
+    "start": 35.14,
+    "end": 35.4,
+    "id": "w98"
+  },
+  {
+    "text": "lo",
+    "start": 35.49,
+    "end": 35.58,
+    "id": "w99"
+  },
+  {
+    "text": "olvidaran.",
+    "start": 35.58,
+    "end": 36.49,
+    "id": "w100"
+  },
+  {
+    "text": "Chivas",
+    "start": 36.61,
+    "end": 37,
+    "id": "w101"
+  },
+  {
+    "text": "volvió",
+    "start": 37,
+    "end": 37.45,
+    "id": "w102"
+  },
+  {
+    "text": "a",
+    "start": 37.5,
+    "end": 37.56,
+    "id": "w103"
+  },
+  {
+    "text": "ganar",
+    "start": 37.56,
+    "end": 37.96,
+    "id": "w104"
+  },
+  {
+    "text": "la",
+    "start": 37.96,
+    "end": 38.12,
+    "id": "w105"
+  },
+  {
+    "text": "Liga",
+    "start": 38.12,
+    "end": 38.44,
+    "id": "w106"
+  },
+  {
+    "text": "MX",
+    "start": 38.44,
+    "end": 38.6,
+    "id": "w107"
+  },
+  {
+    "text": "después",
+    "start": 38.6,
+    "end": 39.08,
+    "id": "w108"
+  },
+  {
+    "text": "de",
+    "start": 39.17,
+    "end": 39.31,
+    "id": "w109"
+  },
+  {
+    "text": "11",
+    "start": 39.52,
+    "end": 39.81,
+    "id": "w110"
+  },
+  {
+    "text": "años.",
+    "start": 39.81,
+    "end": 40.41,
+    "id": "w111"
+  },
+  {
+    "text": "Pero",
+    "start": 40.53,
+    "end": 40.7,
+    "id": "w112"
+  },
+  {
+    "text": "Almeida",
+    "start": 40.7,
+    "end": 41.15,
+    "id": "w113"
+  },
+  {
+    "text": "todavía",
+    "start": 41.15,
+    "end": 41.61,
+    "id": "w114"
+  },
+  {
+    "text": "tenía",
+    "start": 41.61,
+    "end": 41.94,
+    "id": "w115"
+  },
+  {
+    "text": "otra",
+    "start": 41.94,
+    "end": 42.16,
+    "id": "w116"
+  },
+  {
+    "text": "sorpresa.",
+    "start": 42.23,
+    "end": 42.96,
+    "id": "w117"
+  },
+  {
+    "text": "En",
+    "start": 43.05,
+    "end": 43.06,
+    "id": "w118"
+  },
+  {
+    "text": "2018,",
+    "start": 43.07,
+    "end": 43.84,
+    "id": "w119"
+  },
+  {
+    "text": "llevó",
+    "start": 43.84,
+    "end": 44.11,
+    "id": "w120"
+  },
+  {
+    "text": "al",
+    "start": 44.11,
+    "end": 44.22,
+    "id": "w121"
+  },
+  {
+    "text": "rebaño",
+    "start": 44.22,
+    "end": 44.55,
+    "id": "w122"
+  },
+  {
+    "text": "a",
+    "start": 44.55,
+    "end": 44.58,
+    "id": "w123"
+  },
+  {
+    "text": "ganarla",
+    "start": 44.62,
+    "end": 44.98,
+    "id": "w124"
+  },
+  {
+    "text": "con",
+    "start": 44.98,
+    "end": 45.14,
+    "id": "w125"
+  },
+  {
+    "text": "Cachampions,",
+    "start": 45.14,
+    "end": 45.75,
+    "id": "w126"
+  },
+  {
+    "text": "consiguiendo",
+    "start": 45.95,
+    "end": 46.49,
+    "id": "w127"
+  },
+  {
+    "text": "un",
+    "start": 46.49,
+    "end": 46.59,
+    "id": "w128"
+  },
+  {
+    "text": "título",
+    "start": 46.6,
+    "end": 46.93,
+    "id": "w129"
+  },
+  {
+    "text": "internacional",
+    "start": 46.93,
+    "end": 47.74,
+    "id": "w130"
+  },
+  {
+    "text": "que",
+    "start": 47.74,
+    "end": 47.9,
+    "id": "w131"
+  },
+  {
+    "text": "Chivas",
+    "start": 47.9,
+    "end": 48.24,
+    "id": "w132"
+  },
+  {
+    "text": "no",
+    "start": 48.33,
+    "end": 48.41,
+    "id": "w133"
+  },
+  {
+    "text": "ganaba",
+    "start": 48.41,
+    "end": 48.87,
+    "id": "w134"
+  },
+  {
+    "text": "desde",
+    "start": 48.94,
+    "end": 49.33,
+    "id": "w135"
+  },
+  {
+    "text": "hace",
+    "start": 49.33,
+    "end": 49.59,
+    "id": "w136"
+  },
+  {
+    "text": "más",
+    "start": 49.67,
+    "end": 49.92,
+    "id": "w137"
+  },
+  {
+    "text": "de",
+    "start": 49.92,
+    "end": 50.09,
+    "id": "w138"
+  },
+  {
+    "text": "5",
+    "start": 50.09,
+    "end": 50.34,
+    "id": "w139"
+  },
+  {
+    "text": "décadas.",
+    "start": 50.34,
+    "end": 51.03,
+    "id": "w140"
+  },
+  {
+    "text": "En",
+    "start": 51.33,
+    "end": 51.39,
+    "id": "w141"
+  },
+  {
+    "text": "total,",
+    "start": 51.39,
+    "end": 51.87,
+    "id": "w142"
+  },
+  {
+    "text": "5",
+    "start": 51.94,
+    "end": 52.15,
+    "id": "w143"
+  },
+  {
+    "text": "títulos",
+    "start": 52.15,
+    "end": 52.59,
+    "id": "w144"
+  },
+  {
+    "text": "oficiales,",
+    "start": 52.67,
+    "end": 53.46,
+    "id": "w145"
+  },
+  {
+    "text": "y",
+    "start": 53.52,
+    "end": 53.57,
+    "id": "w146"
+  },
+  {
+    "text": "no",
+    "start": 53.57,
+    "end": 53.71,
+    "id": "w147"
+  },
+  {
+    "text": "solamente",
+    "start": 53.72,
+    "end": 54.41,
+    "id": "w148"
+  },
+  {
+    "text": "fueron",
+    "start": 54.41,
+    "end": 54.79,
+    "id": "w149"
+  },
+  {
+    "text": "los",
+    "start": 54.87,
+    "end": 55.1,
+    "id": "w150"
+  },
+  {
+    "text": "trofeos.",
+    "start": 55.1,
+    "end": 55.92,
+    "id": "w151"
+  },
+  {
+    "text": "Almeida",
+    "start": 56.01,
+    "end": 56.38,
+    "id": "w152"
+  },
+  {
+    "text": "conectó",
+    "start": 56.38,
+    "end": 56.84,
+    "id": "w153"
+  },
+  {
+    "text": "con",
+    "start": 56.84,
+    "end": 57.04,
+    "id": "w154"
+  },
+  {
+    "text": "la",
+    "start": 57.04,
+    "end": 57.17,
+    "id": "w155"
+  },
+  {
+    "text": "afición,",
+    "start": 57.17,
+    "end": 57.76,
+    "id": "w156"
+  },
+  {
+    "text": "defendía",
+    "start": 57.76,
+    "end": 58.29,
+    "id": "w157"
+  },
+  {
+    "text": "al",
+    "start": 58.29,
+    "end": 58.42,
+    "id": "w158"
+  },
+  {
+    "text": "club,",
+    "start": 58.42,
+    "end": 58.71,
+    "id": "w159"
+  },
+  {
+    "text": "hablaba",
+    "start": 58.91,
+    "end": 59.28,
+    "id": "w160"
+  },
+  {
+    "text": "de",
+    "start": 59.28,
+    "end": 59.42,
+    "id": "w161"
+  },
+  {
+    "text": "su",
+    "start": 59.42,
+    "end": 59.48,
+    "id": "w162"
+  },
+  {
+    "text": "grandeza",
+    "start": 59.55,
+    "end": 60.08,
+    "id": "w163"
+  },
+  {
+    "text": "y",
+    "start": 60.08,
+    "end": 60.14,
+    "id": "w164"
+  },
+  {
+    "text": "consiguió",
+    "start": 60.14,
+    "end": 60.71,
+    "id": "w165"
+  },
+  {
+    "text": "que",
+    "start": 60.97,
+    "end": 61.07,
+    "id": "w166"
+  },
+  {
+    "text": "muchos",
+    "start": 61.07,
+    "end": 61.46,
+    "id": "w167"
+  },
+  {
+    "text": "aficionados",
+    "start": 61.46,
+    "end": 62.16,
+    "id": "w168"
+  },
+  {
+    "text": "sintieran",
+    "start": 62.16,
+    "end": 62.75,
+    "id": "w169"
+  },
+  {
+    "text": "que",
+    "start": 62.75,
+    "end": 62.94,
+    "id": "w170"
+  },
+  {
+    "text": "Chivas",
+    "start": 62.94,
+    "end": 63.33,
+    "id": "w171"
+  },
+  {
+    "text": "había",
+    "start": 63.33,
+    "end": 63.65,
+    "id": "w172"
+  },
+  {
+    "text": "recuperado",
+    "start": 63.66,
+    "end": 64.3,
+    "id": "w173"
+  },
+  {
+    "text": "su",
+    "start": 64.32,
+    "end": 64.44,
+    "id": "w174"
+  },
+  {
+    "text": "identidad.",
+    "start": 64.51,
+    "end": 65.32,
+    "id": "w175"
+  },
+  {
+    "text": "Por",
+    "start": 65.41,
+    "end": 65.53,
+    "id": "w176"
+  },
+  {
+    "text": "eso,",
+    "start": 65.53,
+    "end": 65.88,
+    "id": "w177"
+  },
+  {
+    "text": "para",
+    "start": 65.88,
+    "end": 66.16,
+    "id": "w178"
+  },
+  {
+    "text": "muchos",
+    "start": 66.16,
+    "end": 66.59,
+    "id": "w179"
+  },
+  {
+    "text": "chivistas,",
+    "start": 66.59,
+    "end": 67.36,
+    "id": "w180"
+  },
+  {
+    "text": "Almeida",
+    "start": 67.36,
+    "end": 67.85,
+    "id": "w181"
+  },
+  {
+    "text": "no",
+    "start": 67.85,
+    "end": 67.99,
+    "id": "w182"
+  },
+  {
+    "text": "es",
+    "start": 67.99,
+    "end": 68.11,
+    "id": "w183"
+  },
+  {
+    "text": "simplemente",
+    "start": 68.32,
+    "end": 68.88,
+    "id": "w184"
+  },
+  {
+    "text": "un",
+    "start": 68.95,
+    "end": 69.06,
+    "id": "w185"
+  },
+  {
+    "text": "ex",
+    "start": 69.06,
+    "end": 69.2,
+    "id": "w186"
+  },
+  {
+    "text": "entrenador,",
+    "start": 69.2,
+    "end": 70.05,
+    "id": "w187"
+  },
+  {
+    "text": "es",
+    "start": 70.05,
+    "end": 70.11,
+    "id": "w188"
+  },
+  {
+    "text": "un",
+    "start": 70.11,
+    "end": 70.33,
+    "id": "w189"
+  },
+  {
+    "text": "ídolo.",
+    "start": 70.33,
+    "end": 71,
+    "id": "w190"
+  },
+  {
+    "text": "Pero",
+    "start": 71.09,
+    "end": 71.26,
+    "id": "w191"
+  },
+  {
+    "text": "aquí",
+    "start": 71.26,
+    "end": 71.52,
+    "id": "w192"
+  },
+  {
+    "text": "viene",
+    "start": 71.52,
+    "end": 71.84,
+    "id": "w193"
+  },
+  {
+    "text": "lo",
+    "start": 71.84,
+    "end": 71.93,
+    "id": "w194"
+  },
+  {
+    "text": "curioso.",
+    "start": 71.98,
+    "end": 72.63,
+    "id": "w195"
+  },
+  {
+    "text": "8",
+    "start": 72.73,
+    "end": 72.86,
+    "id": "w196"
+  },
+  {
+    "text": "años",
+    "start": 72.86,
+    "end": 73.15,
+    "id": "w197"
+  },
+  {
+    "text": "después",
+    "start": 73.15,
+    "end": 73.66,
+    "id": "w198"
+  },
+  {
+    "text": "de",
+    "start": 73.66,
+    "end": 73.8,
+    "id": "w199"
+  },
+  {
+    "text": "su",
+    "start": 73.8,
+    "end": 73.94,
+    "id": "w200"
+  },
+  {
+    "text": "salida,",
+    "start": 73.94,
+    "end": 74.51,
+    "id": "w201"
+  },
+  {
+    "text": "Almeida",
+    "start": 74.51,
+    "end": 75,
+    "id": "w202"
+  },
+  {
+    "text": "regresó",
+    "start": 75,
+    "end": 75.51,
+    "id": "w203"
+  },
+  {
+    "text": "a",
+    "start": 75.51,
+    "end": 75.64,
+    "id": "w204"
+  },
+  {
+    "text": "México,",
+    "start": 75.64,
+    "end": 76.2,
+    "id": "w205"
+  },
+  {
+    "text": "solo",
+    "start": 76.27,
+    "end": 76.48,
+    "id": "w206"
+  },
+  {
+    "text": "que",
+    "start": 76.48,
+    "end": 76.66,
+    "id": "w207"
+  },
+  {
+    "text": "esta",
+    "start": 76.66,
+    "end": 76.9,
+    "id": "w208"
+  },
+  {
+    "text": "vez,",
+    "start": 76.9,
+    "end": 77.2,
+    "id": "w209"
+  },
+  {
+    "text": "para",
+    "start": 77.2,
+    "end": 77.42,
+    "id": "w210"
+  },
+  {
+    "text": "dirigir",
+    "start": 77.74,
+    "end": 77.88,
+    "id": "w211"
+  },
+  {
+    "text": "a",
+    "start": 77.88,
+    "end": 77.97,
+    "id": "w212"
+  },
+  {
+    "text": "Monterrey.",
+    "start": 77.97,
+    "end": 78.88,
+    "id": "w213"
+  },
+  {
+    "text": "Yahora,",
+    "start": 78.95,
+    "end": 79.45,
+    "id": "w214"
+  },
+  {
+    "text": "el",
+    "start": 79.45,
+    "end": 79.59,
+    "id": "w215"
+  },
+  {
+    "text": "destino",
+    "start": 79.59,
+    "end": 80.1,
+    "id": "w216"
+  },
+  {
+    "text": "lo",
+    "start": 80.1,
+    "end": 80.23,
+    "id": "w217"
+  },
+  {
+    "text": "puso",
+    "start": 80.31,
+    "end": 80.51,
+    "id": "w218"
+  },
+  {
+    "text": "frente",
+    "start": 80.55,
+    "end": 80.97,
+    "id": "w219"
+  },
+  {
+    "text": "a",
+    "start": 80.97,
+    "end": 81.04,
+    "id": "w220"
+  },
+  {
+    "text": "Chivas",
+    "start": 81.04,
+    "end": 81.44,
+    "id": "w221"
+  },
+  {
+    "text": "en",
+    "start": 81.53,
+    "end": 81.61,
+    "id": "w222"
+  },
+  {
+    "text": "una",
+    "start": 81.61,
+    "end": 81.67,
+    "id": "w223"
+  },
+  {
+    "text": "semifinal.",
+    "start": 81.88,
+    "end": 82.77,
+    "id": "w224"
+  },
+  {
+    "text": "El",
+    "start": 82.89,
+    "end": 82.9,
+    "id": "w225"
+  },
+  {
+    "text": "hombre",
+    "start": 82.91,
+    "end": 83.25,
+    "id": "w226"
+  },
+  {
+    "text": "que",
+    "start": 83.25,
+    "end": 83.41,
+    "id": "w227"
+  },
+  {
+    "text": "alguna",
+    "start": 83.43,
+    "end": 83.73,
+    "id": "w228"
+  },
+  {
+    "text": "vez",
+    "start": 83.78,
+    "end": 83.93,
+    "id": "w229"
+  },
+  {
+    "text": "hizo",
+    "start": 83.93,
+    "end": 84.15,
+    "id": "w230"
+  },
+  {
+    "text": "celebrada",
+    "start": 84.15,
+    "end": 84.66,
+    "id": "w231"
+  },
+  {
+    "text": "al",
+    "start": 84.66,
+    "end": 84.74,
+    "id": "w232"
+  },
+  {
+    "text": "rebaño,",
+    "start": 84.82,
+    "end": 85.17,
+    "id": "w233"
+  },
+  {
+    "text": "ahora",
+    "start": 85.24,
+    "end": 85.49,
+    "id": "w234"
+  },
+  {
+    "text": "puede",
+    "start": 85.49,
+    "end": 85.59,
+    "id": "w235"
+  },
+  {
+    "text": "ser",
+    "start": 85.79,
+    "end": 85.94,
+    "id": "w236"
+  },
+  {
+    "text": "quien",
+    "start": 85.94,
+    "end": 86.22,
+    "id": "w237"
+  },
+  {
+    "text": "termine",
+    "start": 86.22,
+    "end": 86.68,
+    "id": "w238"
+  },
+  {
+    "text": "con",
+    "start": 86.68,
+    "end": 86.84,
+    "id": "w239"
+  },
+  {
+    "text": "su",
+    "start": 86.93,
+    "end": 86.98,
+    "id": "w240"
+  },
+  {
+    "text": "sueño",
+    "start": 86.98,
+    "end": 87.34,
+    "id": "w241"
+  },
+  {
+    "text": "de",
+    "start": 87.34,
+    "end": 87.47,
+    "id": "w242"
+  },
+  {
+    "text": "ser",
+    "start": 87.54,
+    "end": 87.7,
+    "id": "w243"
+  },
+  {
+    "text": "campeón.",
+    "start": 87.7,
+    "end": 88.46,
+    "id": "w244"
+  },
+  {
+    "text": "Yquizá",
+    "start": 88.55,
+    "end": 88.82,
+    "id": "w245"
+  },
+  {
+    "text": "por",
+    "start": 88.91,
+    "end": 89.08,
+    "id": "w246"
+  },
+  {
+    "text": "eso",
+    "start": 89.11,
+    "end": 89.28,
+    "id": "w247"
+  },
+  {
+    "text": "esta",
+    "start": 89.28,
+    "end": 89.55,
+    "id": "w248"
+  },
+  {
+    "text": "serie",
+    "start": 89.55,
+    "end": 89.83,
+    "id": "w249"
+  },
+  {
+    "text": "sea",
+    "start": 89.91,
+    "end": 90.09,
+    "id": "w250"
+  },
+  {
+    "text": "mucho",
+    "start": 90.09,
+    "end": 90.42,
+    "id": "w251"
+  },
+  {
+    "text": "más",
+    "start": 90.5,
+    "end": 90.63,
+    "id": "w252"
+  },
+  {
+    "text": "que",
+    "start": 90.63,
+    "end": 90.83,
+    "id": "w253"
+  },
+  {
+    "text": "una",
+    "start": 90.83,
+    "end": 91.03,
+    "id": "w254"
+  },
+  {
+    "text": "semifinal.",
+    "start": 91.03,
+    "end": 91.96,
+    "id": "w255"
+  },
+  {
+    "text": "Porque",
+    "start": 92.05,
+    "end": 92.3,
+    "id": "w256"
+  },
+  {
+    "text": "para",
+    "start": 92.33,
+    "end": 92.56,
+    "id": "w257"
+  },
+  {
+    "text": "Chivas,",
+    "start": 92.59,
+    "end": 93.07,
+    "id": "w258"
+  },
+  {
+    "text": "Matías",
+    "start": 93.07,
+    "end": 93.43,
+    "id": "w259"
+  },
+  {
+    "text": "Almeida",
+    "start": 93.43,
+    "end": 93.85,
+    "id": "w260"
+  },
+  {
+    "text": "siempre",
+    "start": 93.85,
+    "end": 94.29,
+    "id": "w261"
+  },
+  {
+    "text": "será",
+    "start": 94.29,
+    "end": 94.52,
+    "id": "w262"
+  },
+  {
+    "text": "parte",
+    "start": 94.61,
+    "end": 94.75,
+    "id": "w263"
+  },
+  {
+    "text": "de",
+    "start": 94.95,
+    "end": 94.97,
+    "id": "w264"
+  },
+  {
+    "text": "su",
+    "start": 94.97,
+    "end": 95.09,
+    "id": "w265"
+  },
+  {
+    "text": "historia.",
+    "start": 95.09,
+    "end": 95.85,
+    "id": "w266"
+  }
+]

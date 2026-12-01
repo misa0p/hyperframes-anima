@@ -1,0 +1,108 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #ci-chivas {
+      left: 420px;
+      top: 700px;
+      width: 240px;
+      height: 240px;
+    }
+    #ci-mty {
+      left: 700px;
+      top: 1020px;
+      width: 150px;
+      height: 150px;
+    }
+    .ci-tr {
+      position: absolute;
+      width: 90px;
+      height: 104px;
+    }
+    #ci-row {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+    #ci-row .ci-tr {
+      top: 960px;
+    }
+    #ci-name {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 96px;
+      line-height: 1.04;
+      color: #f5c542;
+      text-transform: uppercase;
+      margin-top: 10px;
+    }
+  </style>
+  <div id="root" data-composition-id="cierre" data-width="1080" data-height="1920">
+    <!-- 82.9–88.0 s -->
+    <div id="ci-a" class="clip t-block" data-start="0" data-duration="5.55" data-track-index="1" style="top: 300px">
+      <div class="t-kicker"><span class="w">El hombre que hizo celebrar al Rebaño…</span></div>
+      <div class="t-big" style="font-size: 56px; margin-top: 8px"><span class="w">ahora puede terminar</span> <span class="w c-red">con su sueño</span></div>
+    </div>
+    <div id="ci-a-vis" class="clip" data-start="0" data-duration="5.55" data-track-index="2" data-layout-allow-overlap>
+      <div id="ci-chivas" class="crest"><img src="assets/escudos/chivas.svg" alt="Chivas" /></div>
+      <div class="ci-tr" style="left: 240px; top: 660px"></div>
+      <div class="ci-tr" style="left: 750px; top: 660px"></div>
+      <div class="ci-tr" style="left: 200px; top: 860px"></div>
+      <div class="ci-tr" style="left: 790px; top: 860px"></div>
+      <div id="ci-mty" class="crest"><img src="assets/escudos/monterrey.svg" alt="Monterrey" /></div>
+    </div>
+
+    <!-- 88.6–91.5 s -->
+    <div id="ci-b" class="clip t-block" data-start="5.55" data-duration="3.5" data-track-index="1" style="top: 600px">
+      <div class="t-kicker"><span class="w">Por eso esta serie es</span></div>
+      <div class="t-big" style="font-size: 92px"><span class="w">mucho más que</span> <span class="w c-gold">una semifinal</span></div>
+    </div>
+
+    <!-- 92.1–98 s -->
+    <div id="ci-c" class="clip t-block" data-start="9.05" data-duration="6.1" data-track-index="1" style="top: 300px">
+      <div class="t-kicker"><span class="w">Porque para Chivas…</span></div>
+      <div id="ci-name"><span class="w">Matías Almeyda</span></div>
+      <div class="t-kicker" style="margin-top: 10px; color: #ffffff"><span class="w">siempre será parte de su historia</span></div>
+    </div>
+    <div id="ci-c-vis" class="clip" data-start="9.05" data-duration="6.1" data-track-index="2">
+      <div id="ci-row">
+        <div class="ci-tr" style="left: 185px"></div>
+        <div class="ci-tr" style="left: 330px"></div>
+        <div class="ci-tr" style="left: 475px"></div>
+        <div class="ci-tr" style="left: 620px"></div>
+        <div class="ci-tr" style="left: 765px"></div>
+      </div>
+      <div id="ci-five" class="chip gold" style="left: 340px; top: 1100px; width: 400px">5 títulos con Chivas</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      document.querySelectorAll(".ci-tr").forEach(function (t) {
+        t.innerHTML = AL.trophy;
+      });
+      var tl = gsap.timeline({ paused: true });
+      AL.words(tl, "#ci-a", [0.29, 2.64, 4.38]);
+      tl.fromTo("#ci-chivas", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.45, ease: "expo.out" }, 0.3);
+      tl.fromTo("#ci-a-vis .ci-tr", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)", stagger: 0.12 }, 0.8);
+      // "ahora puede ser quien termine con su sueño": Monterrey steps in, the trophies dim
+      tl.fromTo("#ci-mty", { opacity: 0, x: 200 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, 2.64);
+      tl.to("#ci-a-vis .ci-tr", { opacity: 0.2, filter: "grayscale(1)", duration: 0.8, ease: "power2.inOut", stagger: 0.08 }, 4.4);
+      tl.to("#ci-a-vis > *", { opacity: 0, duration: 0.2, ease: "power2.in" }, 5.6);
+      AL.out(tl, "#ci-a", 5.62);
+
+      AL.words(tl, "#ci-b", [5.95, 7.4, 8.2]);
+      AL.out(tl, "#ci-b", 9.12);
+
+      AL.words(tl, "#ci-c", [9.45, 10.47, 11.25]);
+      tl.fromTo("#ci-row .ci-tr", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.8)", stagger: 0.1 }, 11.4);
+      tl.fromTo("#ci-five", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "power4.out" }, 12.5);
+      // the scene starts 0.25 s later in the film: pull every move back to stay on the voice
+      tl.shiftChildren(-0.25);
+      window.__timelines["cierre"] = tl;
+    })();
+  </script>
+</template>

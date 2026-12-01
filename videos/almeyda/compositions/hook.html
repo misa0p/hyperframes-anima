@@ -1,0 +1,95 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #hk-chivas {
+      left: 150px;
+      top: 750px;
+      width: 230px;
+      height: 230px;
+    }
+    #hk-mty {
+      left: 650px;
+      top: 750px;
+      width: 230px;
+      height: 230px;
+    }
+    #hk-vs {
+      position: absolute;
+      left: 430px;
+      top: 810px;
+      width: 180px;
+      text-align: center;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 70px;
+      color: #ffffff;
+    }
+    #hk-trophy {
+      position: absolute;
+      left: 215px;
+      top: 615px;
+      width: 100px;
+      height: 115px;
+    }
+    #hk-coach {
+      left: 190px;
+      top: 1010px;
+    }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <!-- 0–4.8 s: on screen at frame 0 for the thumbnail -->
+    <div id="hk-a" class="clip t-block" data-start="0" data-duration="5.1" data-track-index="1" style="top: 300px">
+      <div class="t-kicker" style="font-size: 42px">¿Te imaginas que el entrenador que hizo campeón a tu equipo</div>
+      <div class="t-big" style="font-size: 70px; margin-top: 8px"><span id="hk-now" class="w">ahora intente</span> <span id="hk-elim" class="w c-red">eliminarlo?</span></div>
+    </div>
+    <!-- 5.4–8.9 s -->
+    <div id="hk-b" class="clip t-block" data-start="5.1" data-duration="3.9" data-track-index="1" style="top: 320px">
+      <div class="t-kicker"><span class="w">Eso es lo que está pasando con</span></div>
+      <div class="t-big" style="font-size: 96px"><span class="w c-gold">Matías Almeyda</span></div>
+    </div>
+    <!-- 9.2–12.1 s -->
+    <div id="hk-c" class="clip t-block" data-start="9" data-duration="3.8" data-track-index="1" style="top: 300px">
+      <div class="t-kicker"><span class="w">¿Por qué los aficionados de</span> <span class="w c-red">Chivas</span></div>
+      <div class="t-big" style="font-size: 84px"><span class="w">lo quieren</span> <span class="w c-gold">tanto?</span></div>
+    </div>
+
+    <div id="hk-vis" class="clip" data-start="0" data-duration="12.8" data-track-index="2" data-layout-allow-overlap>
+      <div id="hk-trophy"></div>
+      <div id="hk-chivas" class="crest"><img src="assets/escudos/chivas.svg" alt="Chivas" /></div>
+      <div id="hk-vs">VS</div>
+      <div id="hk-mty" class="crest"><img src="assets/escudos/monterrey.svg" alt="Monterrey" /></div>
+      <div id="hk-coach" class="coach"><div class="hd"></div><div class="bd"></div><div class="nm">Almeyda</div></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      document.getElementById("hk-trophy").innerHTML = AL.trophy;
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo("#hk-coach .nm", { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+      // "hizo campeón": a trophy over Chivas
+      tl.fromTo("#hk-trophy", { opacity: 0, y: 20, scale: 0.6 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(2)" }, 1.8);
+      // "ahora… intenta eliminarlo": the coach walks over to the other side
+      tl.to("#hk-coach", { x: 500, duration: 0.9, ease: "power3.inOut" }, 3.0);
+      tl.fromTo("#hk-elim", { scale: 1 }, { scale: 1.12, duration: 0.15, ease: "power2.out", yoyo: true, repeat: 1 }, 4.15);
+      tl.to("#hk-chivas", { boxShadow: "0 0 0 10px #e4002b, 0 14px 40px rgba(0,0,0,0.5)", duration: 0.3, ease: "power2.out" }, 4.15);
+      AL.out(tl, "#hk-a", 4.92);
+
+      AL.words(tl, "#hk-b", [5.41, 7.95]);
+      tl.to("#hk-coach .nm", { opacity: 1, duration: 0.25, ease: "none" }, 7.95);
+      tl.fromTo("#hk-coach", { scale: 1 }, { scale: 1.12, duration: 0.18, ease: "power2.out", yoyo: true, repeat: 1 }, 7.95);
+      AL.out(tl, "#hk-b", 8.82);
+
+      // "¿por qué los aficionados de Chivas…": Chivas takes the centre
+      AL.words(tl, "#hk-c", [9.17, 10.9, 11.5, 12.15]);
+      tl.to(["#hk-mty", "#hk-vs", "#hk-coach"], { opacity: 0, duration: 0.3, ease: "power2.in" }, 9.2);
+      tl.to(["#hk-chivas", "#hk-trophy"], { x: 250, duration: 0.7, ease: "power3.inOut" }, 9.4);
+      tl.to("#hk-chivas", { scale: 1.25, duration: 0.7, ease: "power3.inOut" }, 9.4);
+      tl.to("#hk-vis > *", { opacity: 0, duration: 0.2, ease: "power2.in" }, 12.6);
+      AL.out(tl, "#hk-c", 12.62);
+      window.__timelines["hook"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,111 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #ll-year {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 220px;
+      line-height: 1;
+      color: #ffffff;
+    }
+    #ll-chivas {
+      left: 400px;
+      top: 620px;
+      width: 280px;
+      height: 280px;
+    }
+    #ll-down {
+      position: absolute;
+      left: 720px;
+      top: 640px;
+      width: 120px;
+      text-align: center;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 150px;
+      line-height: 1;
+      color: #ff4d6a;
+    }
+    #ll-coach {
+      left: 230px;
+      top: 700px;
+    }
+    #ll-strike {
+      position: absolute;
+      left: 0;
+      top: 50%;
+      width: 100%;
+      height: 12px;
+      margin-top: -6px;
+      border-radius: 6px;
+      background: #ff4d6a;
+      transform-origin: 0% 50%;
+    }
+    #ll-save {
+      position: relative;
+      display: inline-block;
+    }
+    #ll-trophy {
+      position: absolute;
+      left: 420px;
+      top: 720px;
+      width: 240px;
+      height: 276px;
+    }
+  </style>
+  <div id="root" data-composition-id="llegada" data-width="1080" data-height="1920">
+    <!-- 12.9–15.2 s -->
+    <div id="ll-a" class="clip t-block" data-start="0" data-duration="2.9" data-track-index="1" style="top: 560px">
+      <div class="t-kicker"><span class="w">Para entenderlo, hay que regresar a</span></div>
+      <div id="ll-year"><span id="ll-count">2026</span></div>
+    </div>
+
+    <!-- 15.8–21.6 s -->
+    <div id="ll-b" class="clip t-block" data-start="2.9" data-duration="6.2" data-track-index="1" style="top: 300px">
+      <div class="t-kicker"><span class="w">Almeyda llegó a Guadalajara…</span></div>
+      <div class="t-big" style="font-size: 58px; margin-top: 8px"><span class="w">en uno de los momentos</span> <span class="w c-red">más complicados</span></div>
+    </div>
+    <div id="ll-b-vis" class="clip" data-start="2.9" data-duration="6.2" data-track-index="2" data-layout-allow-overlap>
+      <div id="ll-chivas" class="crest"><img src="assets/escudos/chivas.svg" alt="Chivas" /></div>
+      <div id="ll-down">↓</div>
+      <div id="ll-coach" class="coach"><div class="hd"></div><div class="bd"></div><div class="nm">Almeyda</div></div>
+      <div id="ll-tag" class="chip red" style="left: 240px; top: 1000px; width: 600px">Peleando por no descender</div>
+    </div>
+
+    <!-- 22.1–25.6 s -->
+    <div id="ll-c" class="clip t-block" data-start="9.1" data-duration="4" data-track-index="1" style="top: 330px">
+      <div class="t-kicker"><span class="w">En lugar de solo</span> <span id="ll-save" class="w c-white">salvarlo<span id="ll-strike"></span></span></div>
+      <div class="t-big" style="font-size: 92px; margin-top: 10px"><span class="w">lo hizo</span> <span class="w c-gold">campeón</span></div>
+    </div>
+    <div id="ll-c-vis" class="clip" data-start="9.1" data-duration="4" data-track-index="2"><div id="ll-trophy"></div></div>
+  </div>
+  <script>
+    (function () {
+      document.getElementById("ll-trophy").innerHTML = AL.trophy;
+      var tl = gsap.timeline({ paused: true });
+      AL.words(tl, "#ll-a", [0.13]);
+      // the year rewinds 2026 → 2015, landing on "dos mil quince"
+      var y = { v: 2026 };
+      var c = document.getElementById("ll-count");
+      tl.fromTo("#ll-year", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "none" }, 0.6);
+      tl.to(y, { v: 2015, duration: 1.2, ease: "power2.out", onUpdate: function () { c.textContent = Math.round(y.v); } }, 0.75);
+      AL.out(tl, "#ll-a", 2.72);
+
+      AL.words(tl, "#ll-b", [2.97, 4.32, 6.6]);
+      tl.fromTo("#ll-chivas", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.45, ease: "expo.out" }, 3.0);
+      tl.fromTo("#ll-coach", { opacity: 0, x: -200 }, { opacity: 1, x: 0, duration: 0.7, ease: "power3.out" }, 3.4);
+      tl.fromTo("#ll-down", { opacity: 0, y: -60 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.in" }, 6.6);
+      tl.fromTo("#ll-tag", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: "power4.out" }, 7.2);
+      tl.to("#ll-chivas", { filter: "grayscale(0.7)", duration: 0.6, ease: "power2.out" }, 6.7);
+      tl.to("#ll-b-vis > *", { opacity: 0, duration: 0.2, ease: "power2.in" }, 8.9);
+      AL.out(tl, "#ll-b", 8.92);
+
+      AL.words(tl, "#ll-c", [9.28, 10.45, 11.46, 12.35]);
+      tl.fromTo("#ll-strike", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power3.out" }, 11.1);
+      tl.fromTo("#ll-trophy", { opacity: 0, scale: 0.4, y: 60 }, { opacity: 1, scale: 1, y: 0, duration: 0.6, ease: "back.out(1.6)" }, 12.35);
+      window.__timelines["llegada"] = tl;
+    })();
+  </script>
+</template>

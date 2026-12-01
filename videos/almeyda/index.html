@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Almeyda vs Chivas</title>
+    <script src="assets/lib/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #08101f;
+        --ink: #ffffff;
+        --muted: #b6c2d4;
+        --red: #e4002b;
+        --gold: #f5c542;
+        --blue: #6c9bff;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--ground);
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        background: var(--ground);
+        font-family: "Inter", sans-serif;
+      }
+      #bg {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        background: radial-gradient(ellipse at 50% 40%, #2a0f1c 0%, #140d22 45%, #08101f 100%);
+      }
+
+      .t-block {
+        position: absolute;
+        left: 130px;
+        width: 740px;
+        text-align: center;
+        color: #fff;
+      }
+      .t-kicker {
+        font-family: "Inter", sans-serif;
+        font-weight: 700;
+        font-size: 46px;
+        line-height: 1.22;
+        color: #b6c2d4;
+      }
+      .t-big {
+        font-family: "Archivo Black", sans-serif;
+        font-size: 80px;
+        line-height: 1.05;
+        text-transform: uppercase;
+        color: #fff;
+      }
+      .t-big .w,
+      .t-kicker .w {
+        display: inline-block;
+      }
+      .c-red {
+        color: #ff4d6a;
+      }
+      .c-gold {
+        color: #f5c542;
+      }
+      .c-white {
+        color: #ffffff;
+      }
+      .c-blue {
+        color: #8fb2ff;
+      }
+      .crest {
+        position: absolute;
+        border-radius: 50%;
+        background: #ffffff;
+        box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .crest img {
+        width: 74%;
+        height: 74%;
+        object-fit: contain;
+      }
+      .chip {
+        position: absolute;
+        white-space: nowrap;
+        font-family: "Inter", sans-serif;
+        font-weight: 900;
+        font-size: 32px;
+        color: #fff;
+        padding: 12px 24px;
+        border-radius: 999px;
+        text-align: center;
+        background: #1a2340;
+        border: 2px solid rgba(255, 255, 255, 0.22);
+      }
+      .chip.red {
+        background: #8f0d24;
+        border-color: #ff4d6a;
+      }
+      .chip.gold {
+        background: #5c4300;
+        border-color: #f5c542;
+      }
+      /* the coach: a simple silhouette, no likeness */
+      .coach {
+        position: absolute;
+        width: 150px;
+        height: 200px;
+      }
+      .coach .hd {
+        position: absolute;
+        left: 45px;
+        top: 0;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: #ffffff;
+      }
+      .coach .bd {
+        position: absolute;
+        left: 15px;
+        top: 70px;
+        width: 120px;
+        height: 110px;
+        border-radius: 60px 60px 18px 18px;
+        background: #ffffff;
+      }
+      .coach .nm {
+        position: absolute;
+        left: -40px;
+        top: 186px;
+        width: 230px;
+        text-align: center;
+        font-family: "Inter", sans-serif;
+        font-weight: 900;
+        font-size: 28px;
+        color: #f5c542;
+      }
+    </style>
+    <script>
+      window.AL = {
+        words: function (tl, sel, times) {
+          document.querySelectorAll(sel + " .w").forEach(function (w, i) {
+            tl.fromTo(w, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power4.out" }, times[i]);
+          });
+        },
+        out: function (tl, sel, t) {
+          tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: 0.16, ease: "power2.in" }, t);
+        },
+        trophy:
+          '<svg viewBox="0 0 200 230"><path d="M50 10 H150 V70 C150 110 125 135 100 138 C75 135 50 110 50 70 Z" fill="#f5c542"/><path d="M50 24 H22 C18 60 30 88 58 96" fill="none" stroke="#f5c542" stroke-width="12"/><path d="M150 24 H178 C182 60 170 88 142 96" fill="none" stroke="#f5c542" stroke-width="12"/><rect x="90" y="136" width="20" height="40" fill="#d9a92c"/><rect x="62" y="176" width="76" height="22" rx="4" fill="#f5c542"/><rect x="50" y="198" width="100" height="24" rx="4" fill="#b98a1f"/></svg>',
+      };
+    </script>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="98" data-width="1080" data-height="1920">
+      <div id="bg" class="clip" data-start="0" data-duration="98" data-track-index="2" data-layout-ignore></div>
+
+      <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0" data-duration="12.8" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 1"></div>
+      <div id="llegada" data-composition-id="llegada" data-composition-src="compositions/llegada.html" data-start="12.8" data-duration="13.1" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 1"></div>
+      <div id="titulos" data-composition-id="titulos" data-composition-src="compositions/titulos.html" data-start="25.9" data-duration="27.6" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 1"></div>
+      <div id="idolo" data-composition-id="idolo" data-composition-src="compositions/idolo.html" data-start="53.5" data-duration="19" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 1"></div>
+      <div id="regreso" data-composition-id="regreso" data-composition-src="compositions/regreso.html" data-start="72.5" data-duration="10.35" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 1"></div>
+      <div id="cierre" data-composition-id="cierre" data-composition-src="compositions/cierre.html" data-start="82.85" data-duration="15.15" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 1"></div>
+
+      <audio id="voz" class="clip" src="assets/audio/voz.mp3" data-start="0" data-track-index="1" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

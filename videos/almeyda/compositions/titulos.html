@@ -1,0 +1,133 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .tt-card {
+      position: absolute;
+      width: 220px;
+      height: 270px;
+      border-radius: 26px;
+      background: #1a1730;
+      border: 2px solid rgba(245, 197, 66, 0.35);
+      text-align: center;
+    }
+    .tt-card .tr {
+      position: absolute;
+      left: 60px;
+      top: 22px;
+      width: 100px;
+      height: 115px;
+    }
+    .tt-card .nm {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 150px;
+      font-family: "Inter", sans-serif;
+      font-weight: 900;
+      font-size: 30px;
+      line-height: 1.1;
+      color: #ffffff;
+    }
+    .tt-card .yr {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 222px;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 28px;
+      color: #f5c542;
+    }
+    #tt-n {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 170px;
+      line-height: 1;
+      color: #f5c542;
+    }
+  </style>
+  <div id="root" data-composition-id="titulos" data-width="1080" data-height="1920">
+    <!-- 26.3–31.5 s -->
+    <div id="tt-a" class="clip t-block" data-start="0" data-duration="5.85" data-track-index="1" style="top: 300px">
+      <div class="t-kicker"><span class="w">En apenas unos meses…</span></div>
+      <div class="t-big" style="font-size: 64px"><span class="w c-gold">Copa MX</span> <span class="w">y Supercopa MX</span></div>
+    </div>
+    <!-- 31.6–40.3 s -->
+    <div id="tt-b" class="clip t-block" data-start="5.85" data-duration="8.75" data-track-index="1" style="top: 300px">
+      <div class="t-kicker"><span class="w">En 2017, el momento que nunca olvidarán:</span></div>
+      <div class="t-big" style="font-size: 62px"><span class="w">campeón de</span> <span class="w c-gold">Liga MX</span></div>
+    </div>
+    <!-- 40.5–50.8 s -->
+    <div id="tt-c" class="clip t-block" data-start="14.6" data-duration="10.7" data-track-index="1" style="top: 300px">
+      <div class="t-kicker"><span class="w">Pero tenía otra sorpresa…</span> <span class="w c-white">2018:</span></div>
+      <div class="t-big" style="font-size: 62px"><span class="w c-gold">Concachampions</span></div>
+    </div>
+    <!-- 51.3–53.5 s -->
+    <div id="tt-d" class="clip t-block" data-start="25.3" data-duration="2.3" data-track-index="1" style="top: 290px">
+      <div class="t-kicker"><span class="w">En total…</span></div>
+      <div id="tt-n">5</div>
+    </div>
+
+    <div id="tt-cab" class="clip" data-start="0" data-duration="27.6" data-track-index="2" data-layout-allow-overlap>
+      <div id="tt-1" class="tt-card" style="left: 180px; top: 560px"><div class="tr"></div><div class="nm">Copa MX</div><div class="yr">AP 2015</div></div>
+      <div id="tt-2" class="tt-card" style="left: 430px; top: 560px"><div class="tr"></div><div class="nm">Supercopa MX</div><div class="yr">2016</div></div>
+      <div id="tt-3" class="tt-card" style="left: 680px; top: 560px"><div class="tr"></div><div class="nm">Copa MX</div><div class="yr">CL 2017</div></div>
+      <div id="tt-slot" class="tt-card" style="left: 305px; top: 860px; background: transparent; border: 3px dashed rgba(255,255,255,0.35)"><div class="nm" style="top: 100px; font-size: 64px; font-family: Archivo Black">?</div></div>
+      <div id="tt-4" class="tt-card" style="left: 305px; top: 860px"><div class="tr"></div><div class="nm">Liga MX</div><div class="yr">CL 2017</div></div>
+      <div id="tt-5" class="tt-card" style="left: 555px; top: 860px"><div class="tr"></div><div class="nm" style="font-size: 25px">Concachampions</div><div class="yr">2018</div></div>
+      <div id="tt-11" class="chip gold" style="left: 270px; top: 1150px; width: 290px">11 años después</div>
+      <div id="tt-50" class="chip gold" style="left: 530px; top: 1150px; width: 290px">+5 décadas</div>
+      <div id="tt-total" class="chip red" style="left: 290px; top: 1150px; width: 500px">títulos oficiales</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      document.querySelectorAll(".tt-card .tr").forEach(function (t) {
+        t.innerHTML = AL.trophy;
+      });
+      var tl = gsap.timeline({ paused: true });
+      var pop = function (id, t) {
+        tl.fromTo(id, { opacity: 0, scale: 0.5, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)" }, t);
+      };
+      var glow = function (id, t) {
+        tl.to(id, { scale: 1.12, borderColor: "#f5c542", boxShadow: "0 0 40px rgba(245,197,66,0.55)", duration: 0.3, ease: "power2.out" }, t);
+        tl.to(id, { scale: 1, duration: 0.5, ease: "power2.inOut" }, t + 1.2);
+      };
+      tl.fromTo(["#tt-11", "#tt-50", "#tt-total"], { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+
+      AL.words(tl, "#tt-a", [0.4, 2.2, 4.4]);
+      pop("#tt-1", 2.24);
+      pop("#tt-2", 4.44);
+      AL.out(tl, "#tt-a", 5.7);
+
+      // 2017: the Copa MX of that spring, then the league title on "Liga MX"
+      AL.words(tl, "#tt-b", [5.95, 10.7, 12.2]);
+      pop("#tt-3", 6.2);
+      // an empty slot waits for the big one
+      tl.fromTo("#tt-slot", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.8)" }, 7.6);
+      tl.to("#tt-slot", { borderColor: "#f5c542", duration: 0.4, ease: "power2.out" }, 9.7);
+      tl.to("#tt-slot", { opacity: 0, duration: 0.15, ease: "none" }, 12.2);
+      pop("#tt-4", 12.2);
+      glow("#tt-4", 12.6);
+      tl.fromTo("#tt-11", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 13.4);
+      tl.to("#tt-11", { opacity: 0, duration: 0.15, ease: "power2.in" }, 14.98);
+      AL.out(tl, "#tt-b", 14.42);
+
+      AL.words(tl, "#tt-c", [14.63, 17.17, 19.24]);
+      pop("#tt-5", 19.24);
+      glow("#tt-5", 19.6);
+      tl.fromTo("#tt-50", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 23.75);
+      tl.to("#tt-50", { opacity: 0, duration: 0.2, ease: "power2.in" }, 25.1);
+      AL.out(tl, "#tt-c", 25.12);
+
+      // "en total… cinco títulos oficiales": all five light up together
+      AL.words(tl, "#tt-d", [25.43]);
+      tl.fromTo("#tt-n", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.35, ease: "expo.out" }, 26.0);
+      tl.to(".tt-card", { borderColor: "#f5c542", boxShadow: "0 0 30px rgba(245,197,66,0.45)", duration: 0.3, ease: "power2.out", stagger: 0.06 }, 26.0);
+      tl.fromTo("#tt-total", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "power4.out" }, 26.3);
+      window.__timelines["titulos"] = tl;
+    })();
+  </script>
+</template>
