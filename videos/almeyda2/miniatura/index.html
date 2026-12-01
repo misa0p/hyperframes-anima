@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Miniatura · Almeyda vs Chivas</title>
+    <script src="assets/kit.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #0d1424;
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #0d1424;
+      }
+      #bg {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 1920px;
+      }
+      #shade {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 1920px;
+        background: radial-gradient(ellipse at 50% 45%, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0.55) 100%);
+      }
+      .t {
+        position: absolute;
+        left: 110px;
+        width: 860px;
+        text-align: center;
+        font-family: "Archivo Black", sans-serif;
+        line-height: 1.02;
+        text-transform: uppercase;
+        -webkit-text-stroke: 14px #111111;
+        paint-order: stroke fill;
+        text-shadow: 0 10px 0 rgba(0, 0, 0, 0.4);
+      }
+      #t1 {
+        top: 300px;
+        font-size: 64px;
+        color: #ffffff;
+      }
+      #t2 {
+        top: 385px;
+        font-size: 116px;
+        color: #ffd23f;
+      }
+      #photo {
+        position: absolute;
+        left: 300px;
+        top: 650px;
+        width: 480px;
+        padding: 18px 18px 0;
+        background: #ffffff;
+        border-radius: 16px;
+        transform: rotate(-3deg);
+        box-shadow: 0 28px 70px rgba(0, 0, 0, 0.6);
+      }
+      #photo img {
+        display: block;
+        width: 444px;
+        height: 470px;
+        object-fit: cover;
+        border-radius: 8px;
+      }
+      #photo .nm {
+        font-family: "Archivo Black", sans-serif;
+        font-size: 46px;
+        text-align: center;
+        color: #111111;
+        padding: 12px 0 4px;
+      }
+      #photo .cr {
+        font-family: "Inter", sans-serif;
+        font-weight: 700;
+        font-size: 18px;
+        text-align: center;
+        color: #6b6b6b;
+        padding-bottom: 12px;
+      }
+      .crest {
+        position: absolute;
+        width: 230px;
+        height: 230px;
+      }
+      .crest img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.95)) drop-shadow(0 12px 18px rgba(0, 0, 0, 0.6));
+      }
+      #arrow {
+        position: absolute;
+        left: 0;
+        top: 1130px;
+        width: 1080px;
+        text-align: center;
+        font-family: "Archivo Black", sans-serif;
+        font-size: 120px;
+        color: #ffd23f;
+        -webkit-text-stroke: 12px #111111;
+        paint-order: stroke fill;
+      }
+      #semi {
+        position: absolute;
+        left: 330px;
+        top: 1030px;
+        width: 420px;
+        padding: 12px 0;
+        border-radius: 16px;
+        background: #e4002b;
+        box-shadow: 0 8px 0 #8f0019;
+        transform: rotate(-4deg);
+        text-align: center;
+        font-family: "Archivo Black", sans-serif;
+        font-size: 50px;
+        color: #ffffff;
+      }
+      .ch {
+        position: absolute;
+        width: 340px;
+        height: 612px;
+      }
+      .ch svg {
+        width: 100%;
+        height: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="miniatura" data-start="0" data-duration="1" data-width="1080" data-height="1920" data-no-timeline>
+      <div id="bg"></div>
+      <div id="shade"></div>
+      <div id="fan" class="ch" style="left: -20px; top: 1250px"></div>
+      <div id="coach" class="ch" style="left: 760px; top: 1250px"></div>
+      <div class="crest" style="left: 50px; top: 760px"><img src="assets/escudos/chivas.svg" alt="Chivas" /></div>
+      <div class="crest" style="left: 800px; top: 760px"><img src="assets/escudos/monterrey.svg" alt="Monterrey" /></div>
+      <div id="photo"><img src="assets/img/almeyda.jpg" alt="Matías Almeyda" /><div class="nm">Matías Almeyda</div><div class="cr">Foto: Los ruidos del deporte · CC BY-SA 2.0</div></div>
+      <div id="semi">SEMIFINAL</div>
+      <div id="t1" class="t">El ídolo de Chivas…</div>
+      <div id="t2" class="t">¿ahora su rival?</div>
+    </div>
+    <script>
+      KIT.stadium(document.getElementById("bg"), ["#d6001c", "#ffffff", "#1c3f94", "#13294b", "#ffffff"], 77);
+      document.getElementById("fan").innerHTML = KIT.fan({ team: "chivas", num: 10, mood: "worried", skin: 0, hair: 0 });
+      document.getElementById("coach").innerHTML = KIT.coach({ team: "mty", mood: "smug", arms: "down" });
+    </script>
+  </body>
+</html>

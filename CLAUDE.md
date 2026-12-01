@@ -106,3 +106,7 @@ skills/                 → AI agent skill definitions
 
 - Docs: https://hyperframes.heygen.com/introduction
 - Catalog (50+ blocks): https://hyperframes.heygen.com/catalog/blocks/data-chart
+
+## Preferencias del dueño de este fork (vídeos)
+
+- Cada vídeo que se pida va acompañado de una **miniatura** (portada): imagen vertical 1080×1920 en PNG, hecha como composición fija en `videos/<proyecto>/miniatura/index.html` (con los mismos personajes, escudos y fotos del vídeo), exportada a `videos/<proyecto>/miniatura.png` con `snapshot --at 0` y entregada junto con el MP4. El PNG no se sube a git (supera el límite de 500 KB, igual que los MP4): se regenera desde su composición. Debe leerse en pequeño (texto grande, pocas palabras, un sujeto claro) y respetar la zona segura de Shorts/TikTok.
