@@ -1,0 +1,126 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #be-stage {
+      position: absolute;
+      inset: 0;
+    }
+    #be-rm {
+      left: 80px;
+      top: 830px;
+    }
+    #be-pu {
+      left: 700px;
+      top: 830px;
+    }
+    #be-crm {
+      left: 135px;
+      top: 670px;
+    }
+    #be-cpu {
+      left: 755px;
+      top: 670px;
+    }
+    #be-year {
+      left: 340px;
+      top: 540px;
+      width: 400px;
+      font-size: 90px;
+      padding: 4px 0;
+    }
+    #be-board {
+      left: 160px;
+      top: 560px;
+    }
+    #be-castro {
+      left: 390px;
+      top: 820px;
+      transform: rotate(-3deg);
+    }
+    #be-friendly {
+      left: 170px;
+      top: 540px;
+      width: 740px;
+      font-size: 30px;
+    }
+    #be-gal {
+      left: 220px;
+      top: 620px;
+      width: 640px;
+      font-size: 30px;
+    }
+  </style>
+  <div id="root" data-composition-id="bernabeu" data-width="1080" data-height="1920">
+    <div id="be-stage-clip" class="clip" data-start="0" data-duration="16.7" data-track-index="0" data-layout-allow-overlap data-layout-ignore>
+      <div id="be-stage">
+        <div id="be-bg" class="bg"></div>
+        <div id="be-year" class="chip">2004</div>
+        <div id="be-crm" class="crest big"><img src="assets/escudos/realmadrid.svg" alt="Real Madrid" /></div>
+        <div id="be-cpu" class="crest big"><img src="assets/escudos/pumas.svg" alt="Pumas" /></div>
+        <div id="be-rm" class="ch"></div>
+        <div id="be-pu" class="ch"></div>
+        <div id="be-board" class="board">
+          <div class="lbl">SANTIAGO BERNABÉU · 2004</div>
+          <div class="bc" style="left: 30px"><img src="assets/escudos/realmadrid.svg" alt="Real Madrid" /></div>
+          <div class="sc">0–<span id="be-s">0</span></div>
+          <div class="bc" style="left: 580px"><img src="assets/escudos/pumas.svg" alt="Pumas" /></div>
+        </div>
+        <div id="be-castro" class="pc"><img src="assets/img/castro.jpg" alt="Israel Castro" /><div class="name">Israel Castro</div><div class="credit">Foto: Hefebreo · CC BY 2.0</div></div>
+        <div id="be-friendly" class="chip navy">Trofeo Santiago Bernabéu · amistoso</div>
+        <div id="be-gal" class="chip">…ante los Galácticos, en su casa</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      KIT.stadium(document.getElementById("be-bg"), ["#ffffff", "#e8e8e8", "#3a2a7a", "#c9a227", "#ffffff"], 5);
+      S.ch(document.getElementById("be-rm"), [
+        KIT.fan({ team: "realmadrid", num: 7, mood: "smug", arms: "cross", skin: 0, hair: 3 }),
+        KIT.fan({ team: "realmadrid", num: 7, mood: "shock", skin: 0, hair: 3 }),
+      ]);
+      S.ch(document.getElementById("be-pu"), [
+        KIT.fan({ team: "pumas", num: 10, mood: "normal", skin: 1, hair: 0 }),
+        KIT.fan({ team: "pumas", num: 10, mood: "cheer", arms: "up", skin: 1, hair: 0 }),
+      ]);
+
+      var tl = gsap.timeline({ paused: true });
+      S.enter(tl, "#be-stage");
+      tl.fromTo(["#be-crm", "#be-cpu", "#be-rm", "#be-pu", "#be-board", "#be-castro", "#be-friendly", "#be-gal"], { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+      // "en 2004…"
+      tl.fromTo("#be-year", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, 0.6);
+      tl.to("#be-year", { opacity: 0, duration: 0.2, ease: "power2.in" }, 3.8);
+      // "fue a Madrid y le ganó al Real Madrid"
+      tl.to(["#be-rm", "#be-pu"], { opacity: 1, duration: 0.01 }, 4.0);
+      tl.fromTo("#be-pu", { x: 500 }, { x: 0, duration: 0.7, ease: "power3.out" }, 4.0);
+      tl.fromTo("#be-rm", { y: 400 }, { y: 0, duration: 0.5, ease: "back.out(1.4)" }, 4.3);
+      S.pop(tl, "#be-crm", 5.35);
+      S.pop(tl, "#be-cpu", 5.6);
+      // the scoreboard, and "uno a cero" lands on the words
+      tl.to(["#be-crm", "#be-cpu"], { opacity: 0, duration: 0.2, ease: "none" }, 6.6);
+      tl.fromTo("#be-board", { opacity: 0, y: -300 }, { opacity: 1, y: 0, duration: 0.5, ease: "back.out(1.4)" }, 6.7);
+      var sEl = document.getElementById("be-s");
+      var sc = { v: 0 };
+      tl.fromTo(sc, { v: 0 }, { v: 1, duration: 0.01, ease: "none", onUpdate: function () { sEl.textContent = Math.round(sc.v); } }, 7.95);
+      tl.fromTo("#be-board .sc", { scale: 1 }, { scale: 1.18, duration: 0.15, ease: "power2.out", yoyo: true, repeat: 1 }, 7.95);
+      S.mood(tl, "#be-pu", 0, 1, 7.95);
+      S.mood(tl, "#be-rm", 0, 1, 7.95);
+      S.jump(tl, "#be-pu", 8.0, 2);
+      // "con gol de Israel Castro"
+      tl.fromTo("#be-castro", { opacity: 0, scale: 0.6, rotation: -14 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.45, ease: "back.out(1.6)" }, 9.2);
+      // "sí, era un torneo amistoso… pero era el Real Madrid de los Galácticos, en su propia casa"
+      tl.to(["#be-board", "#be-castro"], { opacity: 0, duration: 0.25, ease: "power2.in" }, 10.4);
+      tl.fromTo("#be-friendly", { opacity: 0, scale: 1.4, rotation: -8 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.3, ease: "power4.out" }, 10.6);
+      tl.fromTo("#be-gal", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, 13.9);
+      S.pop(tl, "#be-crm", 13.9);
+      tl.to("#be-crm", { y: 80, duration: 0.01 }, 13.89);
+      S.pop(tl, "#be-cpu", 14.1);
+      tl.to("#be-cpu", { y: 80, duration: 0.01 }, 14.09);
+      S.exit(tl, "#be-stage", 16.45);
+      window.__timelines["bernabeu"] = tl;
+    })();
+  </script>
+</template>

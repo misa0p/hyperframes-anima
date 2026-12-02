@@ -1,0 +1,5 @@
+gold=gol
+tricampeonato=tricampeonato
+7=siete
+15=quince
+10=uno

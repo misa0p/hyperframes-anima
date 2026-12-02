@@ -1,0 +1,182 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #db-stage {
+      position: absolute;
+      inset: 0;
+    }
+    #db-scale {
+      position: absolute;
+      inset: 0;
+    }
+    #db-post {
+      position: absolute;
+      left: 468px;
+      top: 600px;
+      width: 24px;
+      height: 470px;
+      background: #d4af37;
+      border: 4px solid #111111;
+      border-radius: 8px;
+    }
+    #db-crest {
+      left: 395px;
+      top: 1010px;
+      width: 170px;
+      height: 170px;
+    }
+    #db-beam {
+      position: absolute;
+      left: 200px;
+      top: 590px;
+      width: 560px;
+      height: 26px;
+      background: #d4af37;
+      border: 4px solid #111111;
+      border-radius: 13px;
+      transform-origin: 50% 50%;
+    }
+    .db-pan {
+      position: absolute;
+      top: 14px;
+      width: 240px;
+      height: 380px;
+      transform-origin: 50% 0;
+    }
+    .db-pan .str {
+      position: absolute;
+      left: 118px;
+      top: 0;
+      width: 4px;
+      height: 380px;
+      background: #111111;
+    }
+    .db-pan .plate {
+      position: absolute;
+      left: 0;
+      top: 372px;
+      width: 240px;
+      height: 22px;
+      background: #d4af37;
+      border: 4px solid #111111;
+      border-radius: 0 0 40px 40px;
+    }
+    .db-pan .it {
+      position: absolute;
+      left: 10px;
+      width: 220px;
+      padding: 6px 0;
+      border-radius: 12px;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 26px;
+      text-align: center;
+      color: #ffffff;
+      background: #13294b;
+      border: 3px solid #d4af37;
+    }
+    #db-weight {
+      position: absolute;
+      left: 10px;
+      top: 200px;
+      width: 220px;
+      height: 170px;
+      border-radius: 18px;
+      background: #2a2a2a;
+      border: 5px solid #111111;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 34px;
+      line-height: 1.05;
+      text-align: center;
+      color: #ffffff;
+      padding-top: 30px;
+      box-sizing: border-box;
+    }
+    #db-prob {
+      left: 160px;
+      top: 1100px;
+      font-size: 34px;
+    }
+    #db-q {
+      position: absolute;
+      left: 140px;
+      top: 620px;
+      width: 760px;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 92px;
+      line-height: 1.05;
+      text-align: center;
+      color: #ffffff;
+      -webkit-text-stroke: 8px #111111;
+      paint-order: stroke fill;
+    }
+    #db-q .y {
+      color: #ffd23f;
+    }
+  </style>
+  <div id="root" data-composition-id="debate" data-width="1080" data-height="1920">
+    <div id="db-stage-clip" class="clip" data-start="0" data-duration="22" data-track-index="0" data-layout-allow-overlap data-layout-ignore>
+      <div id="db-stage">
+        <div id="db-bg" class="bg"></div>
+        <div id="db-scale">
+          <div id="db-post"></div>
+          <div id="db-crest" class="crest"><img src="assets/escudos/pumas.svg" alt="Pumas" /></div>
+          <div id="db-beam">
+            <div id="db-pl" class="db-pan" style="left: -120px">
+              <div class="str"></div>
+              <div class="plate"></div>
+              <div id="db-weight">15 AÑOS SIN TÍTULO</div>
+            </div>
+            <div id="db-pr" class="db-pan" style="left: 440px">
+              <div class="str"></div>
+              <div class="plate"></div>
+              <div class="it" style="top: 324px">Historia</div>
+              <div class="it" style="top: 270px">Títulos</div>
+              <div class="it" style="top: 216px">Identidad</div>
+              <div class="it" style="top: 162px">Afición</div>
+              <div class="it" style="top: 108px">Ídolos</div>
+              <div class="it" style="top: 54px">Momentos</div>
+            </div>
+          </div>
+        </div>
+        <div id="db-prob" class="chip red">Si es sí… Pumas tiene un problema</div>
+        <div id="db-q">QUIZÁ NUNCA DEJÓ DE SER <span class="y">GRANDE</span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      KIT.stadium(document.getElementById("db-bg"), ["#0b2a5b", "#123a78", "#d4af37", "#0b2a5b", "#ffffff"], 53);
+
+      var tl = gsap.timeline({ paused: true });
+      S.enter(tl, "#db-stage");
+      tl.fromTo(["#db-scale", "#db-weight", ".db-pan .it", "#db-prob", "#db-q"], { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+      // "ahí es donde empieza el verdadero debate"
+      tl.fromTo("#db-scale", { opacity: 0, y: -120 }, { opacity: 1, y: 0, duration: 0.5, ease: "back.out(1.4)" }, 1.6);
+      // "¿un equipo deja de ser grande porque lleva muchos años sin ser campeón?"
+      tl.fromTo("#db-weight", { opacity: 0, y: -300 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.in" }, 5.45);
+      tl.fromTo("#db-beam", { rotation: 0 }, { rotation: -14, duration: 0.5, ease: "back.out(2)" }, 5.83);
+      tl.fromTo(".db-pan", { rotation: 0 }, { rotation: 14, duration: 0.5, ease: "back.out(2)" }, 5.83);
+      // "si la respuesta es sí, entonces Pumas tiene un problema"
+      tl.fromTo("#db-prob", { opacity: 0, scale: 1.4, rotation: -6 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.3, ease: "power4.out" }, 8.46);
+      tl.to("#db-prob", { opacity: 0, duration: 0.2, ease: "none" }, 11.6);
+      // "pero si ser grande también significa tener historia, títulos, identidad…"
+      [12.24, 13.01, 13.62, 14.37, 15.1, 16.88].forEach(function (t, i) {
+        tl.fromTo(".db-pan .it:nth-of-type(" + (i + 3) + ")", { opacity: 0, y: -160 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.in" }, t - 0.3);
+      });
+      // "…que marcaron al fútbol mexicano": the scale swings the other way
+      tl.to("#db-beam", { rotation: 14, duration: 0.7, ease: "back.out(1.6)" }, 18.47);
+      tl.to(".db-pan", { rotation: -14, duration: 0.7, ease: "back.out(1.6)" }, 18.47);
+      tl.fromTo("#db-crest img", { filter: "drop-shadow(0 0 0px #ffd23f)" }, { filter: "drop-shadow(0 0 28px #ffd23f)", duration: 0.4, ease: "power2.out" }, 19.23);
+      // "entonces, quizá Pumas nunca dejó de ser grande," — alone on screen
+      tl.to("#db-scale", { opacity: 0, filter: "blur(14px)", duration: 0.35, ease: "power2.in" }, 19.6);
+      tl.fromTo("#db-q", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 20.0);
+      tl.fromTo("#db-q .y", { scale: 1 }, { scale: 1.1, duration: 0.2, ease: "power2.out", yoyo: true, repeat: 1 }, 21.6);
+      tl.to("#db-q", { opacity: 0, filter: "blur(14px)", duration: 0.25, ease: "power2.in" }, 21.75);
+      window.__timelines["debate"] = tl;
+    })();
+  </script>
+</template>

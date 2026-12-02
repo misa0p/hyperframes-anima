@@ -1,0 +1,202 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #sq-stage {
+      position: absolute;
+      inset: 0;
+    }
+    #sq-fan {
+      left: 390px;
+      top: 900px;
+    }
+    #sq-year {
+      position: absolute;
+      left: 190px;
+      top: 560px;
+      width: 700px;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 190px;
+      line-height: 1;
+      text-align: center;
+      color: #ffd23f;
+      -webkit-text-stroke: 8px #111111;
+      paint-order: stroke fill;
+    }
+    #sq-15 {
+      left: 215px;
+      top: 780px;
+      width: 650px;
+      font-size: 46px;
+    }
+    .sq-row {
+      position: absolute;
+      left: 140px;
+      width: 760px;
+      height: 170px;
+    }
+    .sq-row .c {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 170px;
+      height: 170px;
+    }
+    .sq-row .c img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.9)) drop-shadow(0 10px 16px rgba(0, 0, 0, 0.55));
+    }
+    .sq-row .chip {
+      left: 200px;
+      top: 20px;
+      font-size: 40px;
+      padding: 8px 24px;
+    }
+    .sq-row .tr {
+      position: absolute;
+      top: 96px;
+      width: 58px;
+      height: 68px;
+    }
+    #sq-who {
+      left: 240px;
+      top: 580px;
+      width: 600px;
+      font-size: 52px;
+    }
+    #sq-cpu {
+      left: 440px;
+      top: 720px;
+      width: 200px;
+      height: 200px;
+    }
+    #sq-board {
+      left: 160px;
+      top: 560px;
+    }
+    #sq-min {
+      left: 700px;
+      top: 800px;
+      font-size: 40px;
+    }
+    #sq-near {
+      left: 230px;
+      top: 820px;
+      width: 620px;
+      font-size: 38px;
+    }
+  </style>
+  <div id="root" data-composition-id="sequia" data-width="1080" data-height="1920">
+    <div id="sq-stage-clip" class="clip" data-start="0" data-duration="28.1" data-track-index="0" data-layout-allow-overlap data-layout-ignore>
+      <div id="sq-stage">
+        <div id="sq-bg" class="bg"></div>
+        <div id="sq-year">2011</div>
+        <div id="sq-15" class="chip red">15 AÑOS SIN TÍTULO</div>
+        <div id="sq-rows">
+          <div id="sq-am" class="sq-row" style="top: 540px">
+            <div class="c"><img src="assets/escudos/america.svg" alt="América" /></div>
+            <div class="chip">Tricampeón</div>
+          </div>
+          <div id="sq-to" class="sq-row" style="top: 740px">
+            <div class="c"><img src="assets/escudos/toluca.svg" alt="Toluca" /></div>
+            <div class="chip red">Bicampeón</div>
+          </div>
+          <div id="sq-cz" class="sq-row" style="top: 940px">
+            <div class="c"><img src="assets/escudos/cruzazul.svg" alt="Cruz Azul" /></div>
+            <div class="chip navy">Su décima estrella</div>
+          </div>
+        </div>
+        <div id="sq-who" class="chip">¿Contra quién?</div>
+        <div id="sq-cpu" class="crest"><img src="assets/escudos/pumas.svg" alt="Pumas" /></div>
+        <div id="sq-board" class="board">
+          <div class="lbl">FINAL CLAUSURA 2026 · EN CU</div>
+          <div class="bc" style="left: 30px"><img src="assets/escudos/pumas.svg" alt="Pumas" /></div>
+          <div class="sc"><span id="sq-a">1</span>–<span id="sq-b">0</span></div>
+          <div class="bc" style="left: 580px"><img src="assets/escudos/cruzazul.svg" alt="Cruz Azul" /></div>
+        </div>
+        <div id="sq-min" class="chip red">90+'</div>
+        <div id="sq-near" class="chip navy">A minutos de acabar la sequía</div>
+        <div id="sq-fan" class="ch"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      KIT.stadium(document.getElementById("sq-bg"), ["#0b2a5b", "#123a78", "#d4af37", "#1650c4", "#0b2a5b"], 41);
+      S.ch(document.getElementById("sq-fan"), [
+        KIT.fan({ team: "pumas", num: 10, mood: "normal", skin: 1, hair: 0 }),
+        KIT.fan({ team: "pumas", num: 10, mood: "worried", skin: 1, hair: 0 }),
+        KIT.fan({ team: "pumas", num: 10, mood: "cheer", arms: "up", skin: 1, hair: 0 }),
+        KIT.fan({ team: "pumas", num: 10, mood: "shock", skin: 1, hair: 0 }),
+        KIT.fan({ team: "pumas", num: 10, mood: "sad", skin: 1, hair: 0 }),
+      ]);
+      [["sq-am", 3], ["sq-to", 2]].forEach(function (r) {
+        var row = document.getElementById(r[0]);
+        for (var i = 0; i < r[1]; i++) {
+          var t = document.createElement("div");
+          t.className = "tr";
+          t.style.left = 205 + i * 70 + "px";
+          t.innerHTML = KIT.trophy;
+          row.appendChild(t);
+        }
+      });
+
+      var tl = gsap.timeline({ paused: true });
+      S.enter(tl, "#sq-stage");
+      tl.fromTo(["#sq-year", "#sq-15", ".sq-row", ".sq-row .tr", "#sq-who", "#sq-cpu", "#sq-board", "#sq-min", "#sq-near"], { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+      // "pero aquí está el problema"
+      S.mood(tl, "#sq-fan", 0, 1, 1.55);
+      // "no gana la liga desde 2011… 15 años": the counter runs to today
+      tl.to("#sq-fan", { y: 120, duration: 0.3, ease: "power2.inOut" }, 2.6);
+      tl.fromTo("#sq-year", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 3.0);
+      var yEl = document.getElementById("sq-year");
+      var yr = { v: 2011 };
+      tl.fromTo(yr, { v: 2011 }, { v: 2026, duration: 1.4, ease: "power1.in", onUpdate: function () { yEl.textContent = Math.round(yr.v); } }, 3.5);
+      tl.fromTo("#sq-15", { opacity: 0, scale: 1.5, rotation: -6 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.3, ease: "power4.out" }, 5.4);
+      // "mientras tanto…": the rivals lift trophies
+      tl.to(["#sq-year", "#sq-15", "#sq-fan"], { opacity: 0, duration: 0.25, ease: "power2.in" }, 6.6);
+      [["#sq-am", 7.3], ["#sq-to", 9.2], ["#sq-cz", 10.4]].forEach(function (r) {
+        tl.fromTo(r[0], { opacity: 0, x: -260 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, r[1]);
+      });
+      tl.fromTo("#sq-am .tr", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2.5)", stagger: 0.12 }, 7.75);
+      tl.fromTo("#sq-to .tr", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2.5)", stagger: 0.12 }, 9.6);
+      tl.fromTo("#sq-cz .chip", { scale: 1 }, { scale: 1.12, duration: 0.15, ease: "power2.out", yoyo: true, repeat: 1 }, 11.4);
+      // "¿contra quién? Contra Pumas."
+      tl.to("#sq-rows", { opacity: 0, duration: 0.25, ease: "power2.in" }, 12.5);
+      tl.fromTo("#sq-who", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 12.75);
+      S.pop(tl, "#sq-cpu", 14.35);
+      tl.fromTo("#sq-cpu", { rotation: 0 }, { rotation: -8, duration: 0.08, ease: "power2.out", yoyo: true, repeat: 3 }, 14.8);
+      // "en la final del Clausura 2026, Pumas ganaba en su propia casa…"
+      tl.to(["#sq-who", "#sq-cpu"], { opacity: 0, duration: 0.2, ease: "none" }, 15.0);
+      tl.fromTo("#sq-board", { opacity: 0, y: -300 }, { opacity: 1, y: 0, duration: 0.5, ease: "back.out(1.4)" }, 15.1);
+      tl.set("#sq-fan", { y: 0 }, 15.0);
+      S.mood(tl, "#sq-fan", 1, 2, 15.0);
+      tl.fromTo("#sq-fan", { opacity: 0, y: 400 }, { opacity: 1, y: 0, duration: 0.5, ease: "back.out(1.4)", immediateRender: false }, 15.3);
+      S.jump(tl, "#sq-fan", 17.66, 2);
+      // "…y perdió el título con un gol en el último minuto"
+      var aEl = document.getElementById("sq-b");
+      var b = { v: 0 };
+      var upd = function () { aEl.textContent = Math.round(b.v); };
+      tl.fromTo(b, { v: 0 }, { v: 1, duration: 0.01, ease: "none", onUpdate: upd }, 18.86);
+      tl.fromTo("#sq-board .sc", { scale: 1, x: 0 }, { scale: 1.18, duration: 0.15, ease: "power2.out", yoyo: true, repeat: 1 }, 18.86);
+      S.mood(tl, "#sq-fan", 2, 1, 18.86);
+      tl.to(b, { v: 2, duration: 0.01, ease: "none", onUpdate: upd }, 20.95);
+      tl.to("#sq-board .sc", { scale: 1.25, x: 10, duration: 0.07, ease: "power2.out", yoyo: true, repeat: 5 }, 20.95);
+      tl.fromTo("#sq-min", { opacity: 0, scale: 1.6, rotation: 10 }, { opacity: 1, scale: 1, rotation: 6, duration: 0.25, ease: "power4.out" }, 20.95);
+      S.mood(tl, "#sq-fan", 1, 3, 20.95);
+      // "estuvo a minutos de terminar con la sequía… eso pesa demasiado"
+      tl.to(["#sq-board", "#sq-min"], { opacity: 0, duration: 0.25, ease: "power2.in" }, 22.2);
+      tl.fromTo("#sq-near", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, 22.45);
+      tl.to("#sq-near", { y: -260, duration: 0.4, ease: "power2.inOut" }, 23.3);
+      S.mood(tl, "#sq-fan", 3, 4, 25.32);
+      tl.to("#sq-fan", { y: 30, duration: 1.2, ease: "power2.out" }, 25.32);
+      S.exit(tl, "#sq-stage", 27.85);
+      window.__timelines["sequia"] = tl;
+    })();
+  </script>
+</template>

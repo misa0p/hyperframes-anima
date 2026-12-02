@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>¿Pumas sigue siendo grande?</title>
+    <script src="assets/lib/gsap.min.js"></script>
+    <script src="assets/kit.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #0d1424;
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        background: #0d1424;
+        font-family: "Inter", sans-serif;
+      }
+      /* ---- shared pieces every scene uses ---- */
+      .bg {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 1920px;
+      }
+      .ch {
+        position: absolute;
+        width: 300px;
+        height: 540px;
+      }
+      .ch > div {
+        position: absolute;
+        inset: 0;
+      }
+      .ch svg {
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+      }
+      /* a club crest on its own: no plate behind it, a soft shadow so it reads on the stands */
+      .crest {
+        position: absolute;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .crest img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.9)) drop-shadow(0 10px 16px rgba(0, 0, 0, 0.55));
+      }
+      /* the big crest over a character's head: readable at a glance on a phone */
+      .crest.big {
+        width: 190px;
+        height: 190px;
+      }
+      .chip {
+        position: absolute;
+        white-space: nowrap;
+        font-family: "Archivo Black", sans-serif;
+        font-size: 32px;
+        color: #1b1300;
+        padding: 10px 26px;
+        border-radius: 14px;
+        text-align: center;
+        background: #ffd23f;
+        box-shadow: 0 6px 0 #b8901a;
+        transform: rotate(-2deg);
+      }
+      .chip.red {
+        background: #e4002b;
+        color: #ffffff;
+        box-shadow: 0 6px 0 #8f0019;
+      }
+      .chip.navy {
+        background: #13294b;
+        color: #ffffff;
+        box-shadow: 0 6px 0 #07152b;
+      }
+      .vs {
+        position: absolute;
+        width: 130px;
+        height: 130px;
+        border-radius: 50%;
+        background: #ffd23f;
+        border: 8px solid #111111;
+        font-family: "Archivo Black", sans-serif;
+        font-size: 52px;
+        line-height: 114px;
+        text-align: center;
+        color: #111111;
+      }
+      .photo {
+        position: absolute;
+        width: 460px;
+        padding: 18px 18px 0;
+        background: #ffffff;
+        border-radius: 14px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      }
+      .photo img {
+        display: block;
+        width: 424px;
+        height: 456px;
+        object-fit: cover;
+        border-radius: 6px;
+      }
+      .photo .name {
+        font-family: "Archivo Black", sans-serif;
+        font-size: 44px;
+        color: #111111;
+        text-align: center;
+        padding: 14px 0 6px;
+      }
+      .photo .credit {
+        font-family: "Inter", sans-serif;
+        font-weight: 700;
+        font-size: 18px;
+        color: #6b6b6b;
+        text-align: center;
+        padding-bottom: 12px;
+      }
+      .trophy {
+        position: absolute;
+      }
+      .trophy svg {
+        width: 100%;
+        height: 100%;
+      }
+      /* stadium scoreboard: two crests and the score */
+      .board {
+        position: absolute;
+        width: 760px;
+        height: 230px;
+        border-radius: 26px;
+        background: #0b0f1a;
+        border: 6px solid #2b3550;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), inset 0 0 0 4px #000;
+      }
+      .board .lbl {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 14px;
+        text-align: center;
+        font-family: "Archivo Black", sans-serif;
+        font-size: 28px;
+        color: #ffd23f;
+        letter-spacing: 0.04em;
+      }
+      .board .bc {
+        position: absolute;
+        top: 58px;
+        width: 150px;
+        height: 150px;
+      }
+      .board .bc img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.9));
+      }
+      .board .sc {
+        position: absolute;
+        left: 190px;
+        width: 380px;
+        top: 52px;
+        text-align: center;
+        font-family: "Archivo Black", sans-serif;
+        font-size: 140px;
+        line-height: 1;
+        color: #ffffff;
+        text-shadow: 0 0 18px rgba(255, 210, 63, 0.55);
+      }
+      /* small photo card for the legends grid */
+      .pc {
+        position: absolute;
+        width: 300px;
+        padding: 12px 12px 0;
+        background: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+      }
+      .pc img {
+        display: block;
+        width: 276px;
+        height: 284px;
+        object-fit: cover;
+        border-radius: 6px;
+      }
+      .pc .name {
+        font-family: "Archivo Black", sans-serif;
+        font-size: 30px;
+        color: #111111;
+        text-align: center;
+        padding: 8px 0 0;
+        white-space: nowrap;
+      }
+      .pc .credit {
+        font-family: "Inter", sans-serif;
+        font-weight: 700;
+        font-size: 15px;
+        color: #6b6b6b;
+        text-align: center;
+        padding: 2px 0 8px;
+        white-space: nowrap;
+      }
+    </style>
+    <script>
+      // Scene helpers shared by every composition.
+      window.S = {
+        // a character with any number of mood layers: S.ch(el, [svg, svg…]); layer 0 shows first
+        ch: function (el, layers) {
+          el.innerHTML = layers
+            .map(function (s, i) {
+              return '<div class="m' + i + '" style="opacity:' + (i === 0 ? 1 : 0) + '">' + s + "</div>";
+            })
+            .join("");
+        },
+        // swap the visible mood layer of a character at time t (instant, on the beat)
+        mood: function (tl, sel, from, to, t) {
+          tl.set(sel + " .m" + from, { opacity: 0 }, t);
+          tl.set(sel + " .m" + to, { opacity: 1 }, t);
+        },
+        // scene in: the stage arrives out of a blur; scene out: it blurs away
+        enter: function (tl, sel) {
+          tl.fromTo(sel, { opacity: 0, filter: "blur(18px)", scale: 1.06 }, { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.35, ease: "power3.out" }, 0);
+        },
+        exit: function (tl, sel, t) {
+          tl.to(sel, { opacity: 0, filter: "blur(18px)", scale: 0.97, duration: 0.25, ease: "power2.in" }, t);
+        },
+        pop: function (tl, sel, t) {
+          tl.fromTo(sel, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, t);
+        },
+        // a small jump, the way the cartoon fans celebrate
+        jump: function (tl, sel, t, n) {
+          for (var i = 0; i < (n || 2); i++) {
+            tl.to(sel, { y: -40, duration: 0.16, ease: "power2.out" }, t + i * 0.34);
+            tl.to(sel, { y: 0, duration: 0.18, ease: "power2.in" }, t + i * 0.34 + 0.16);
+          }
+        },
+      };
+    </script>
+  </head>
+      <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="129.6" data-width="1080" data-height="1920">
+      <div id="gancho" data-composition-id="gancho" data-composition-src="compositions/gancho.html" data-start="0" data-duration="8.2" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="idolos" data-composition-id="idolos" data-composition-src="compositions/idolos.html" data-start="8.2" data-duration="7.7" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="bernabeu" data-composition-id="bernabeu" data-composition-src="compositions/bernabeu.html" data-start="15.9" data-duration="16.7" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="grandes" data-composition-id="grandes" data-composition-src="compositions/grandes.html" data-start="32.6" data-duration="12.6" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="criterios" data-composition-id="criterios" data-composition-src="compositions/criterios.html" data-start="45.2" data-duration="17.2" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="sequia" data-composition-id="sequia" data-composition-src="compositions/sequia.html" data-start="62.4" data-duration="28.1" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="debate" data-composition-id="debate" data-composition-src="compositions/debate.html" data-start="90.5" data-duration="22" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="frase" data-composition-id="frase" data-composition-src="compositions/frase.html" data-start="112.5" data-duration="4.7" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="cierre" data-composition-id="cierre" data-composition-src="compositions/cierre.html" data-start="117.2" data-duration="12.4" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="129.6" data-track-index="1" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index: 10"></div>
+
+      <audio id="voz" class="clip" src="assets/audio/voz.mp3" data-start="0" data-track-index="2" data-volume="1"></audio>
+      <audio id="sfx-00" class="clip" src="assets/sfx/pop-high.mp3" data-start="2.053" data-duration="0.627" data-track-index="3" data-volume="0.35"></audio><!-- signo de pregunta -->
+      <audio id="sfx-01" class="clip" src="assets/sfx/whoosh-low.mp3" data-start="3.142" data-duration="0.731" data-track-index="4" data-volume="0.35"></audio><!-- aficionados entran -->
+      <audio id="sfx-02" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="7.131" data-duration="2.116" data-track-index="5" data-volume="0.4"></audio><!-- escudo tiembla -->
+      <audio id="sfx-03" class="clip" src="assets/sfx/whoosh.mp3" data-start="8.076" data-duration="0.575" data-track-index="3" data-volume="0.35"></audio><!-- escena ídolos -->
+      <audio id="sfx-04" class="clip" src="assets/sfx/pop.mp3" data-start="8.987" data-duration="0.720" data-track-index="4" data-volume="0.35"></audio><!-- 7 títulos -->
+      <audio id="sfx-05" class="clip" src="assets/sfx/sparkle.mp3" data-start="9.233" data-duration="1.802" data-track-index="5" data-volume="0.35"></audio><!-- trofeos -->
+      <audio id="sfx-06" class="clip" src="assets/sfx/pop.mp3" data-start="11.797" data-duration="0.720" data-track-index="3" data-volume="0.35"></audio><!-- Hugo -->
+      <audio id="sfx-07" class="clip" src="assets/sfx/pop.mp3" data-start="12.917" data-duration="0.720" data-track-index="4" data-volume="0.35"></audio><!-- Cabinho -->
+      <audio id="sfx-08" class="clip" src="assets/sfx/pop.mp3" data-start="13.697" data-duration="0.720" data-track-index="5" data-volume="0.35"></audio><!-- García -->
+      <audio id="sfx-09" class="clip" src="assets/sfx/pop.mp3" data-start="14.737" data-duration="0.720" data-track-index="3" data-volume="0.35"></audio><!-- Campos -->
+      <audio id="sfx-10" class="clip" src="assets/sfx/whoosh.mp3" data-start="15.776" data-duration="0.575" data-track-index="4" data-volume="0.35"></audio><!-- escena Bernabéu -->
+      <audio id="sfx-11" class="clip" src="assets/sfx/pop.mp3" data-start="16.437" data-duration="0.720" data-track-index="5" data-volume="0.35"></audio><!-- 2004 -->
+      <audio id="sfx-12" class="clip" src="assets/sfx/whoosh.mp3" data-start="19.776" data-duration="0.575" data-track-index="3" data-volume="0.35"></audio><!-- aficionados -->
+      <audio id="sfx-13" class="clip" src="assets/sfx/pop.mp3" data-start="21.187" data-duration="0.720" data-track-index="4" data-volume="0.35"></audio><!-- escudo RM -->
+      <audio id="sfx-14" class="clip" src="assets/sfx/pop-high.mp3" data-start="21.453" data-duration="0.627" data-track-index="5" data-volume="0.35"></audio><!-- escudo Pumas -->
+      <audio id="sfx-15" class="clip" src="assets/sfx/whoosh-low.mp3" data-start="22.442" data-duration="0.731" data-track-index="3" data-volume="0.35"></audio><!-- marcador -->
+      <audio id="sfx-16" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="23.831" data-duration="2.116" data-track-index="4" data-volume="0.4"></audio><!-- gol -->
+      <audio id="sfx-17" class="clip" src="assets/sfx/chime.mp3" data-start="23.524" data-duration="2.544" data-track-index="5" data-volume="0.35"></audio><!-- gol -->
+      <audio id="sfx-18" class="clip" src="assets/sfx/pop.mp3" data-start="25.037" data-duration="0.720" data-track-index="3" data-volume="0.35"></audio><!-- Israel Castro -->
+      <audio id="sfx-19" class="clip" src="assets/sfx/pop-high.mp3" data-start="26.453" data-duration="0.627" data-track-index="4" data-volume="0.35"></audio><!-- amistoso -->
+      <audio id="sfx-20" class="clip" src="assets/sfx/pop.mp3" data-start="29.737" data-duration="0.720" data-track-index="5" data-volume="0.35"></audio><!-- Galácticos -->
+      <audio id="sfx-21" class="clip" src="assets/sfx/whoosh.mp3" data-start="32.476" data-duration="0.575" data-track-index="3" data-volume="0.35"></audio><!-- escena grandes -->
+      <audio id="sfx-22" class="clip" src="assets/sfx/pop.mp3" data-start="34.837" data-duration="0.720" data-track-index="4" data-volume="0.35"></audio><!-- escudos -->
+      <audio id="sfx-23" class="clip" src="assets/sfx/pop-high.mp3" data-start="35.213" data-duration="0.627" data-track-index="5" data-volume="0.35"></audio><!-- escudos -->
+      <audio id="sfx-24" class="clip" src="assets/sfx/pop.mp3" data-start="35.537" data-duration="0.720" data-track-index="3" data-volume="0.35"></audio><!-- grandes de México -->
+      <audio id="sfx-25" class="clip" src="assets/sfx/whoosh-low.mp3" data-start="37.042" data-duration="0.731" data-track-index="4" data-volume="0.35"></audio><!-- aficionados rivales -->
+      <audio id="sfx-26" class="clip" src="assets/sfx/notification.mp3" data-start="37.974" data-duration="2.455" data-track-index="5" data-volume="0.35"></audio><!-- globo 1 -->
+      <audio id="sfx-27" class="clip" src="assets/sfx/notification.mp3" data-start="38.724" data-duration="2.455" data-track-index="3" data-volume="0.35"></audio><!-- globo 2 -->
+      <audio id="sfx-28" class="clip" src="assets/sfx/pop-high.mp3" data-start="40.403" data-duration="0.627" data-track-index="4" data-volume="0.35"></audio><!-- signo -->
+      <audio id="sfx-29" class="clip" src="assets/sfx/ping.mp3" data-start="41.921" data-duration="1.320" data-track-index="5" data-volume="0.35"></audio><!-- qué hace grande -->
+      <audio id="sfx-30" class="clip" src="assets/sfx/whoosh.mp3" data-start="45.076" data-duration="0.575" data-track-index="3" data-volume="0.35"></audio><!-- escena criterios -->
+      <audio id="sfx-31" class="clip" src="assets/sfx/whoosh.mp3" data-start="45.876" data-duration="0.575" data-track-index="4" data-volume="0.35"></audio><!-- títulos -->
+      <audio id="sfx-32" class="clip" src="assets/sfx/sparkle.mp3" data-start="47.183" data-duration="1.802" data-track-index="5" data-volume="0.35"></audio><!-- trofeos -->
+      <audio id="sfx-33" class="clip" src="assets/sfx/whoosh.mp3" data-start="48.076" data-duration="0.575" data-track-index="3" data-volume="0.35"></audio><!-- historia -->
+      <audio id="sfx-34" class="clip" src="assets/sfx/whoosh.mp3" data-start="51.576" data-duration="0.575" data-track-index="4" data-volume="0.35"></audio><!-- identidad -->
+      <audio id="sfx-35" class="clip" src="assets/sfx/pop.mp3" data-start="54.537" data-duration="0.720" data-track-index="5" data-volume="0.35"></audio><!-- escudo -->
+      <audio id="sfx-36" class="clip" src="assets/sfx/pop-high.mp3" data-start="56.753" data-duration="0.627" data-track-index="3" data-volume="0.35"></audio><!-- cantera -->
+      <audio id="sfx-37" class="clip" src="assets/sfx/whoosh-low.mp3" data-start="57.042" data-duration="0.731" data-track-index="4" data-volume="0.35"></audio><!-- canteranos -->
+      <audio id="sfx-38" class="clip" src="assets/sfx/chime-high.mp3" data-start="60.918" data-duration="2.273" data-track-index="5" data-volume="0.35"></audio><!-- Mundiales -->
+      <audio id="sfx-39" class="clip" src="assets/sfx/whoosh.mp3" data-start="62.276" data-duration="0.575" data-track-index="3" data-volume="0.35"></audio><!-- escena sequía -->
+      <audio id="sfx-40" class="clip" src="assets/sfx/pop.mp3" data-start="65.337" data-duration="0.720" data-track-index="4" data-volume="0.35"></audio><!-- 2011 -->
+      <audio id="sfx-41" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="67.781" data-duration="2.116" data-track-index="5" data-volume="0.4"></audio><!-- 15 años -->
+      <audio id="sfx-42" class="clip" src="assets/sfx/whoosh.mp3" data-start="69.576" data-duration="0.575" data-track-index="3" data-volume="0.35"></audio><!-- América -->
+      <audio id="sfx-43" class="clip" src="assets/sfx/sparkle.mp3" data-start="70.183" data-duration="1.802" data-track-index="4" data-volume="0.35"></audio><!-- tri -->
+      <audio id="sfx-44" class="clip" src="assets/sfx/whoosh.mp3" data-start="71.476" data-duration="0.575" data-track-index="5" data-volume="0.35"></audio><!-- Toluca -->
+      <audio id="sfx-45" class="clip" src="assets/sfx/sparkle.mp3" data-start="72.033" data-duration="1.802" data-track-index="3" data-volume="0.35"></audio><!-- bi -->
+      <audio id="sfx-46" class="clip" src="assets/sfx/whoosh.mp3" data-start="72.676" data-duration="0.575" data-track-index="4" data-volume="0.35"></audio><!-- Cruz Azul -->
+      <audio id="sfx-47" class="clip" src="assets/sfx/chime.mp3" data-start="73.424" data-duration="2.544" data-track-index="5" data-volume="0.35"></audio><!-- décima -->
+      <audio id="sfx-48" class="clip" src="assets/sfx/pop-high.mp3" data-start="75.103" data-duration="0.627" data-track-index="3" data-volume="0.35"></audio><!-- contra quién -->
+      <audio id="sfx-49" class="clip" src="assets/sfx/pop.mp3" data-start="76.687" data-duration="0.720" data-track-index="4" data-volume="0.35"></audio><!-- Pumas -->
+      <audio id="sfx-50" class="clip" src="assets/sfx/whoosh-low.mp3" data-start="77.342" data-duration="0.731" data-track-index="5" data-volume="0.35"></audio><!-- marcador final -->
+      <audio id="sfx-51" class="clip" src="assets/sfx/chime-high.mp3" data-start="79.728" data-duration="2.273" data-track-index="3" data-volume="0.35"></audio><!-- Pumas ganaba -->
+      <audio id="sfx-52" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="81.241" data-duration="2.116" data-track-index="4" data-volume="0.4"></audio><!-- 1-1 -->
+      <audio id="sfx-53" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="83.331" data-duration="2.116" data-track-index="5" data-volume="0.4"></audio><!-- 1-2 -->
+      <audio id="sfx-54" class="clip" src="assets/sfx/error.mp3" data-start="82.652" data-duration="1.620" data-track-index="3" data-volume="0.5"></audio><!-- último minuto -->
+      <audio id="sfx-55" class="clip" src="assets/sfx/pop.mp3" data-start="84.787" data-duration="0.720" data-track-index="4" data-volume="0.35"></audio><!-- a minutos -->
+      <audio id="sfx-56" class="clip" src="assets/sfx/whoosh.mp3" data-start="90.376" data-duration="0.575" data-track-index="5" data-volume="0.35"></audio><!-- escena debate -->
+      <audio id="sfx-57" class="clip" src="assets/sfx/whoosh-low.mp3" data-start="91.942" data-duration="0.731" data-track-index="3" data-volume="0.35"></audio><!-- balanza -->
+      <audio id="sfx-58" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="96.281" data-duration="2.116" data-track-index="4" data-volume="0.4"></audio><!-- 15 años pesa -->
+      <audio id="sfx-59" class="clip" src="assets/sfx/error.mp3" data-start="98.262" data-duration="1.620" data-track-index="5" data-volume="0.5"></audio><!-- problema -->
+      <audio id="sfx-60" class="clip" src="assets/sfx/pop-high.mp3" data-start="102.693" data-duration="0.627" data-track-index="3" data-volume="0.35"></audio><!-- historia -->
+      <audio id="sfx-61" class="clip" src="assets/sfx/pop-high.mp3" data-start="103.463" data-duration="0.627" data-track-index="4" data-volume="0.35"></audio><!-- títulos -->
+      <audio id="sfx-62" class="clip" src="assets/sfx/pop-high.mp3" data-start="104.073" data-duration="0.627" data-track-index="5" data-volume="0.35"></audio><!-- identidad -->
+      <audio id="sfx-63" class="clip" src="assets/sfx/pop-high.mp3" data-start="104.823" data-duration="0.627" data-track-index="3" data-volume="0.35"></audio><!-- afición -->
+      <audio id="sfx-64" class="clip" src="assets/sfx/pop-high.mp3" data-start="105.553" data-duration="0.627" data-track-index="4" data-volume="0.35"></audio><!-- ídolos -->
+      <audio id="sfx-65" class="clip" src="assets/sfx/pop-high.mp3" data-start="107.333" data-duration="0.627" data-track-index="5" data-volume="0.35"></audio><!-- momentos -->
+      <audio id="sfx-66" class="clip" src="assets/sfx/whoosh.mp3" data-start="108.846" data-duration="0.575" data-track-index="3" data-volume="0.35"></audio><!-- balanza gira -->
+      <audio id="sfx-67" class="clip" src="assets/sfx/sparkle.mp3" data-start="109.763" data-duration="1.802" data-track-index="4" data-volume="0.35"></audio><!-- escudo brilla -->
+      <audio id="sfx-68" class="clip" src="assets/sfx/whoosh-low.mp3" data-start="110.342" data-duration="0.731" data-track-index="5" data-volume="0.35"></audio><!-- quizá nunca -->
+      <audio id="sfx-69" class="clip" src="assets/sfx/whoosh-low.mp3" data-start="112.342" data-duration="0.731" data-track-index="3" data-volume="0.35"></audio><!-- frase -->
+      <audio id="sfx-70" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="114.611" data-duration="2.116" data-track-index="4" data-volume="0.4"></audio><!-- como uno -->
+      <audio id="sfx-71" class="clip" src="assets/sfx/whoosh.mp3" data-start="118.326" data-duration="0.575" data-track-index="5" data-volume="0.35"></audio><!-- dejar de ganar -->
+      <audio id="sfx-72" class="clip" src="assets/sfx/pop.mp3" data-start="120.137" data-duration="0.720" data-track-index="3" data-volume="0.35"></audio><!-- distinto -->
+      <audio id="sfx-73" class="clip" src="assets/sfx/whoosh.mp3" data-start="120.926" data-duration="0.575" data-track-index="4" data-volume="0.35"></audio><!-- dejar de ser grande -->
+      <audio id="sfx-74" class="clip" src="assets/sfx/pop.mp3" data-start="122.937" data-duration="0.720" data-track-index="5" data-volume="0.35"></audio><!-- encuesta -->
+      <audio id="sfx-75" class="clip" src="assets/sfx/ping.mp3" data-start="123.871" data-duration="1.320" data-track-index="3" data-volume="0.35"></audio><!-- sí -->
+      <audio id="sfx-76" class="clip" src="assets/sfx/pop-high.mp3" data-start="125.783" data-duration="0.627" data-track-index="4" data-volume="0.35"></audio><!-- ya no -->
+      <audio id="sfx-77" class="clip" src="assets/sfx/pop.mp3" data-start="126.587" data-duration="0.720" data-track-index="5" data-volume="0.35"></audio><!-- escudo -->
+      <audio id="sfx-78" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="126.731" data-duration="2.116" data-track-index="3" data-volume="0.4"></audio><!-- pregunta final -->
+      <audio id="sfx-79" class="clip" src="assets/sfx/notification.mp3" data-start="127.124" data-duration="2.455" data-track-index="4" data-volume="0.35"></audio><!-- comenta -->
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

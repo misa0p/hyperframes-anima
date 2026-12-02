@@ -1,0 +1,2000 @@
+[
+  {
+    "text": "¿Pumas",
+    "start": 0.08,
+    "end": 0.4,
+    "id": "w0"
+  },
+  {
+    "text": "realmente",
+    "start": 0.48,
+    "end": 1.24,
+    "id": "w1"
+  },
+  {
+    "text": "es",
+    "start": 1.24,
+    "end": 1.41,
+    "id": "w2"
+  },
+  {
+    "text": "un",
+    "start": 1.41,
+    "end": 1.57,
+    "id": "w3"
+  },
+  {
+    "text": "equipo",
+    "start": 1.59,
+    "end": 2.09,
+    "id": "w4"
+  },
+  {
+    "text": "grande",
+    "start": 2.09,
+    "end": 2.5,
+    "id": "w5"
+  },
+  {
+    "text": "o",
+    "start": 2.84,
+    "end": 2.94,
+    "id": "w6"
+  },
+  {
+    "text": "solo",
+    "start": 2.94,
+    "end": 3.19,
+    "id": "w7"
+  },
+  {
+    "text": "nos",
+    "start": 3.22,
+    "end": 3.4,
+    "id": "w8"
+  },
+  {
+    "text": "acostumbramos",
+    "start": 3.4,
+    "end": 4.24,
+    "id": "w9"
+  },
+  {
+    "text": "a",
+    "start": 4.32,
+    "end": 4.36,
+    "id": "w10"
+  },
+  {
+    "text": "decir",
+    "start": 4.36,
+    "end": 4.77,
+    "id": "w11"
+  },
+  {
+    "text": "que",
+    "start": 4.77,
+    "end": 5,
+    "id": "w12"
+  },
+  {
+    "text": "lo",
+    "start": 5.04,
+    "end": 5.15,
+    "id": "w13"
+  },
+  {
+    "text": "es?",
+    "start": 5.15,
+    "end": 5.62,
+    "id": "w14"
+  },
+  {
+    "text": "Porque",
+    "start": 5.75,
+    "end": 6.12,
+    "id": "w15"
+  },
+  {
+    "text": "hay",
+    "start": 6.16,
+    "end": 6.38,
+    "id": "w16"
+  },
+  {
+    "text": "algo",
+    "start": 6.38,
+    "end": 6.67,
+    "id": "w17"
+  },
+  {
+    "text": "que",
+    "start": 6.75,
+    "end": 6.87,
+    "id": "w18"
+  },
+  {
+    "text": "no",
+    "start": 6.97,
+    "end": 7.12,
+    "id": "w19"
+  },
+  {
+    "text": "tiene",
+    "start": 7.17,
+    "end": 7.54,
+    "id": "w20"
+  },
+  {
+    "text": "sentido,",
+    "start": 7.56,
+    "end": 8.2,
+    "id": "w21"
+  },
+  {
+    "text": "Pumas",
+    "start": 8.29,
+    "end": 8.65,
+    "id": "w22"
+  },
+  {
+    "text": "tiene",
+    "start": 8.65,
+    "end": 9.1,
+    "id": "w23"
+  },
+  {
+    "text": "7",
+    "start": 9.1,
+    "end": 9.36,
+    "id": "w24"
+  },
+  {
+    "text": "títulos",
+    "start": 9.45,
+    "end": 10,
+    "id": "w25"
+  },
+  {
+    "text": "de",
+    "start": 10,
+    "end": 10.18,
+    "id": "w26"
+  },
+  {
+    "text": "liga,",
+    "start": 10.18,
+    "end": 10.62,
+    "id": "w27"
+  },
+  {
+    "text": "ha",
+    "start": 10.66,
+    "end": 10.74,
+    "id": "w28"
+  },
+  {
+    "text": "tenido",
+    "start": 10.74,
+    "end": 10.81,
+    "id": "w29"
+  },
+  {
+    "text": "jugadores",
+    "start": 10.81,
+    "end": 11.54,
+    "id": "w30"
+  },
+  {
+    "text": "como",
+    "start": 11.67,
+    "end": 11.89,
+    "id": "w31"
+  },
+  {
+    "text": "Hugo",
+    "start": 11.89,
+    "end": 12.24,
+    "id": "w32"
+  },
+  {
+    "text": "Sánchez,",
+    "start": 12.24,
+    "end": 13.01,
+    "id": "w33"
+  },
+  {
+    "text": "Cabinho,",
+    "start": 13.01,
+    "end": 13.79,
+    "id": "w34"
+  },
+  {
+    "text": "Luis",
+    "start": 13.79,
+    "end": 14.04,
+    "id": "w35"
+  },
+  {
+    "text": "Garcia,",
+    "start": 14.39,
+    "end": 14.83,
+    "id": "w36"
+  },
+  {
+    "text": "Jorge",
+    "start": 14.83,
+    "end": 15.27,
+    "id": "w37"
+  },
+  {
+    "text": "Campos,",
+    "start": 15.27,
+    "end": 15.98,
+    "id": "w38"
+  },
+  {
+    "text": "incluso",
+    "start": 15.98,
+    "end": 16.43,
+    "id": "w39"
+  },
+  {
+    "text": "en",
+    "start": 16.43,
+    "end": 16.54,
+    "id": "w40"
+  },
+  {
+    "text": "2004",
+    "start": 16.54,
+    "end": 16.7,
+    "id": "w41"
+  },
+  {
+    "text": "hizo",
+    "start": 17.34,
+    "end": 17.57,
+    "id": "w42"
+  },
+  {
+    "text": "algo",
+    "start": 17.57,
+    "end": 17.86,
+    "id": "w43"
+  },
+  {
+    "text": "que",
+    "start": 17.86,
+    "end": 18,
+    "id": "w44"
+  },
+  {
+    "text": "parece",
+    "start": 18,
+    "end": 18.38,
+    "id": "w45"
+  },
+  {
+    "text": "sacado",
+    "start": 18.51,
+    "end": 18.77,
+    "id": "w46"
+  },
+  {
+    "text": "de",
+    "start": 18.86,
+    "end": 18.95,
+    "id": "w47"
+  },
+  {
+    "text": "una",
+    "start": 18.96,
+    "end": 19.18,
+    "id": "w48"
+  },
+  {
+    "text": "película,",
+    "start": 19.18,
+    "end": 19.88,
+    "id": "w49"
+  },
+  {
+    "text": "fue",
+    "start": 19.93,
+    "end": 20.13,
+    "id": "w50"
+  },
+  {
+    "text": "a",
+    "start": 20.13,
+    "end": 20.2,
+    "id": "w51"
+  },
+  {
+    "text": "Madrid",
+    "start": 20.2,
+    "end": 20.64,
+    "id": "w52"
+  },
+  {
+    "text": "y",
+    "start": 20.64,
+    "end": 20.71,
+    "id": "w53"
+  },
+  {
+    "text": "le",
+    "start": 20.71,
+    "end": 20.84,
+    "id": "w54"
+  },
+  {
+    "text": "ganó",
+    "start": 20.84,
+    "end": 21.14,
+    "id": "w55"
+  },
+  {
+    "text": "al",
+    "start": 21.23,
+    "end": 21.28,
+    "id": "w56"
+  },
+  {
+    "text": "Real",
+    "start": 21.28,
+    "end": 21.57,
+    "id": "w57"
+  },
+  {
+    "text": "Madrid",
+    "start": 21.6,
+    "end": 22,
+    "id": "w58"
+  },
+  {
+    "text": "en",
+    "start": 22.05,
+    "end": 22.13,
+    "id": "w59"
+  },
+  {
+    "text": "el",
+    "start": 22.23,
+    "end": 22.29,
+    "id": "w60"
+  },
+  {
+    "text": "Santiago",
+    "start": 22.29,
+    "end": 22.85,
+    "id": "w61"
+  },
+  {
+    "text": "Bernabéu,",
+    "start": 22.89,
+    "end": 23.56,
+    "id": "w62"
+  },
+  {
+    "text": "1-0",
+    "start": 23.87,
+    "end": 24.44,
+    "id": "w63"
+  },
+  {
+    "text": "con",
+    "start": 24.44,
+    "end": 24.74,
+    "id": "w64"
+  },
+  {
+    "text": "Gold",
+    "start": 24.74,
+    "end": 25.14,
+    "id": "w65"
+  },
+  {
+    "text": "Israel",
+    "start": 25.14,
+    "end": 25.74,
+    "id": "w66"
+  },
+  {
+    "text": "Castro.",
+    "start": 25.74,
+    "end": 26.37,
+    "id": "w67"
+  },
+  {
+    "text": "Sí,",
+    "start": 26.51,
+    "end": 26.66,
+    "id": "w68"
+  },
+  {
+    "text": "era",
+    "start": 26.66,
+    "end": 26.87,
+    "id": "w69"
+  },
+  {
+    "text": "un",
+    "start": 26.87,
+    "end": 27.01,
+    "id": "w70"
+  },
+  {
+    "text": "torneo",
+    "start": 27.01,
+    "end": 27.43,
+    "id": "w71"
+  },
+  {
+    "text": "amistoso,",
+    "start": 27.43,
+    "end": 28.13,
+    "id": "w72"
+  },
+  {
+    "text": "pero",
+    "start": 28.13,
+    "end": 28.42,
+    "id": "w73"
+  },
+  {
+    "text": "era",
+    "start": 28.42,
+    "end": 28.63,
+    "id": "w74"
+  },
+  {
+    "text": "el",
+    "start": 28.63,
+    "end": 28.77,
+    "id": "w75"
+  },
+  {
+    "text": "Real",
+    "start": 28.77,
+    "end": 28.88,
+    "id": "w76"
+  },
+  {
+    "text": "Madrid",
+    "start": 29.23,
+    "end": 29.49,
+    "id": "w77"
+  },
+  {
+    "text": "de",
+    "start": 29.56,
+    "end": 29.63,
+    "id": "w78"
+  },
+  {
+    "text": "los",
+    "start": 29.63,
+    "end": 29.84,
+    "id": "w79"
+  },
+  {
+    "text": "Galácticos,",
+    "start": 29.84,
+    "end": 30.82,
+    "id": "w80"
+  },
+  {
+    "text": "en",
+    "start": 30.82,
+    "end": 30.98,
+    "id": "w81"
+  },
+  {
+    "text": "su",
+    "start": 30.98,
+    "end": 31.14,
+    "id": "w82"
+  },
+  {
+    "text": "propia",
+    "start": 31.14,
+    "end": 31.5,
+    "id": "w83"
+  },
+  {
+    "text": "casa,",
+    "start": 32.17,
+    "end": 32.64,
+    "id": "w84"
+  },
+  {
+    "text": "y",
+    "start": 32.64,
+    "end": 32.77,
+    "id": "w85"
+  },
+  {
+    "text": "aun",
+    "start": 32.77,
+    "end": 32.96,
+    "id": "w86"
+  },
+  {
+    "text": "así",
+    "start": 32.96,
+    "end": 33.2,
+    "id": "w87"
+  },
+  {
+    "text": "cada",
+    "start": 33.2,
+    "end": 33.52,
+    "id": "w88"
+  },
+  {
+    "text": "vez",
+    "start": 33.52,
+    "end": 33.69,
+    "id": "w89"
+  },
+  {
+    "text": "que",
+    "start": 33.77,
+    "end": 34,
+    "id": "w90"
+  },
+  {
+    "text": "se",
+    "start": 34,
+    "end": 34.14,
+    "id": "w91"
+  },
+  {
+    "text": "habla",
+    "start": 34.19,
+    "end": 34.55,
+    "id": "w92"
+  },
+  {
+    "text": "de",
+    "start": 34.55,
+    "end": 34.7,
+    "id": "w93"
+  },
+  {
+    "text": "los",
+    "start": 34.71,
+    "end": 34.95,
+    "id": "w94"
+  },
+  {
+    "text": "grandes",
+    "start": 34.95,
+    "end": 35.5,
+    "id": "w95"
+  },
+  {
+    "text": "de",
+    "start": 35.5,
+    "end": 35.66,
+    "id": "w96"
+  },
+  {
+    "text": "México",
+    "start": 35.66,
+    "end": 36.13,
+    "id": "w97"
+  },
+  {
+    "text": "aparece",
+    "start": 36.13,
+    "end": 36.68,
+    "id": "w98"
+  },
+  {
+    "text": "la",
+    "start": 36.68,
+    "end": 36.84,
+    "id": "w99"
+  },
+  {
+    "text": "misma",
+    "start": 36.84,
+    "end": 37.23,
+    "id": "w100"
+  },
+  {
+    "text": "discusión,",
+    "start": 37.23,
+    "end": 38.16,
+    "id": "w101"
+  },
+  {
+    "text": "Pumas",
+    "start": 38.16,
+    "end": 38.64,
+    "id": "w102"
+  },
+  {
+    "text": "ya",
+    "start": 38.79,
+    "end": 38.87,
+    "id": "w103"
+  },
+  {
+    "text": "no",
+    "start": 38.87,
+    "end": 39.05,
+    "id": "w104"
+  },
+  {
+    "text": "es",
+    "start": 39.14,
+    "end": 39.29,
+    "id": "w105"
+  },
+  {
+    "text": "grande.",
+    "start": 39.29,
+    "end": 40.28,
+    "id": "w106"
+  },
+  {
+    "text": "Entonces",
+    "start": 40.41,
+    "end": 40.83,
+    "id": "w107"
+  },
+  {
+    "text": "viene",
+    "start": 40.83,
+    "end": 41.17,
+    "id": "w108"
+  },
+  {
+    "text": "la",
+    "start": 41.17,
+    "end": 41.3,
+    "id": "w109"
+  },
+  {
+    "text": "pregunta,¿qué",
+    "start": 41.3,
+    "end": 42.25,
+    "id": "w110"
+  },
+  {
+    "text": "necesita",
+    "start": 42.25,
+    "end": 42.78,
+    "id": "w111"
+  },
+  {
+    "text": "un",
+    "start": 42.78,
+    "end": 43.12,
+    "id": "w112"
+  },
+  {
+    "text": "equipo",
+    "start": 43.12,
+    "end": 43.34,
+    "id": "w113"
+  },
+  {
+    "text": "para",
+    "start": 43.5,
+    "end": 43.61,
+    "id": "w114"
+  },
+  {
+    "text": "ser",
+    "start": 43.61,
+    "end": 43.77,
+    "id": "w115"
+  },
+  {
+    "text": "considerado",
+    "start": 43.83,
+    "end": 44.52,
+    "id": "w116"
+  },
+  {
+    "text": "grande?",
+    "start": 44.6,
+    "end": 45.28,
+    "id": "w117"
+  },
+  {
+    "text": "Si",
+    "start": 45.28,
+    "end": 45.43,
+    "id": "w118"
+  },
+  {
+    "text": "hablamos",
+    "start": 45.43,
+    "end": 45.92,
+    "id": "w119"
+  },
+  {
+    "text": "de",
+    "start": 45.92,
+    "end": 46.04,
+    "id": "w120"
+  },
+  {
+    "text": "títulos,",
+    "start": 46.04,
+    "end": 46.55,
+    "id": "w121"
+  },
+  {
+    "text": "Pumas",
+    "start": 46.65,
+    "end": 46.87,
+    "id": "w122"
+  },
+  {
+    "text": "tiene",
+    "start": 46.89,
+    "end": 47.2,
+    "id": "w123"
+  },
+  {
+    "text": "7,",
+    "start": 47.2,
+    "end": 47.51,
+    "id": "w124"
+  },
+  {
+    "text": "si",
+    "start": 47.51,
+    "end": 47.63,
+    "id": "w125"
+  },
+  {
+    "text": "hablamos",
+    "start": 47.63,
+    "end": 48.13,
+    "id": "w126"
+  },
+  {
+    "text": "de",
+    "start": 48.15,
+    "end": 48.25,
+    "id": "w127"
+  },
+  {
+    "text": "historia",
+    "start": 48.25,
+    "end": 48.75,
+    "id": "w128"
+  },
+  {
+    "text": "tiene",
+    "start": 48.75,
+    "end": 49.04,
+    "id": "w129"
+  },
+  {
+    "text": "décadas",
+    "start": 49.15,
+    "end": 49.5,
+    "id": "w130"
+  },
+  {
+    "text": "siendo",
+    "start": 49.5,
+    "end": 49.95,
+    "id": "w131"
+  },
+  {
+    "text": "protagonista",
+    "start": 50.15,
+    "end": 50.84,
+    "id": "w132"
+  },
+  {
+    "text": "y",
+    "start": 50.84,
+    "end": 50.91,
+    "id": "w133"
+  },
+  {
+    "text": "si",
+    "start": 50.91,
+    "end": 51.04,
+    "id": "w134"
+  },
+  {
+    "text": "hablamos",
+    "start": 51.04,
+    "end": 51.58,
+    "id": "w135"
+  },
+  {
+    "text": "de",
+    "start": 51.58,
+    "end": 51.66,
+    "id": "w136"
+  },
+  {
+    "text": "identidad",
+    "start": 51.76,
+    "end": 52.32,
+    "id": "w137"
+  },
+  {
+    "text": "probablemente",
+    "start": 52.32,
+    "end": 53.21,
+    "id": "w138"
+  },
+  {
+    "text": "sea",
+    "start": 53.24,
+    "end": 53.41,
+    "id": "w139"
+  },
+  {
+    "text": "uno",
+    "start": 53.41,
+    "end": 53.61,
+    "id": "w140"
+  },
+  {
+    "text": "de",
+    "start": 53.61,
+    "end": 53.74,
+    "id": "w141"
+  },
+  {
+    "text": "los",
+    "start": 53.74,
+    "end": 53.94,
+    "id": "w142"
+  },
+  {
+    "text": "equipos",
+    "start": 53.94,
+    "end": 54.41,
+    "id": "w143"
+  },
+  {
+    "text": "más",
+    "start": 54.41,
+    "end": 54.61,
+    "id": "w144"
+  },
+  {
+    "text": "reconocibles",
+    "start": 54.61,
+    "end": 55.21,
+    "id": "w145"
+  },
+  {
+    "text": "de",
+    "start": 55.21,
+    "end": 55.66,
+    "id": "w146"
+  },
+  {
+    "text": "México.",
+    "start": 55.79,
+    "end": 56.66,
+    "id": "w147"
+  },
+  {
+    "text": "Su",
+    "start": 56.66,
+    "end": 56.79,
+    "id": "w148"
+  },
+  {
+    "text": "cantera",
+    "start": 56.79,
+    "end": 57.16,
+    "id": "w149"
+  },
+  {
+    "text": "ha",
+    "start": 57.16,
+    "end": 57.28,
+    "id": "w150"
+  },
+  {
+    "text": "formado",
+    "start": 57.28,
+    "end": 57.68,
+    "id": "w151"
+  },
+  {
+    "text": "decenas",
+    "start": 57.68,
+    "end": 58.08,
+    "id": "w152"
+  },
+  {
+    "text": "de",
+    "start": 58.08,
+    "end": 58.16,
+    "id": "w153"
+  },
+  {
+    "text": "futbolistas",
+    "start": 58.21,
+    "end": 58.82,
+    "id": "w154"
+  },
+  {
+    "text": "que",
+    "start": 58.82,
+    "end": 58.99,
+    "id": "w155"
+  },
+  {
+    "text": "incluso",
+    "start": 58.99,
+    "end": 59.16,
+    "id": "w156"
+  },
+  {
+    "text": "llegaron",
+    "start": 59.51,
+    "end": 59.85,
+    "id": "w157"
+  },
+  {
+    "text": "a",
+    "start": 59.88,
+    "end": 59.91,
+    "id": "w158"
+  },
+  {
+    "text": "representar",
+    "start": 59.91,
+    "end": 60.55,
+    "id": "w159"
+  },
+  {
+    "text": "a",
+    "start": 60.55,
+    "end": 60.6,
+    "id": "w160"
+  },
+  {
+    "text": "México",
+    "start": 60.6,
+    "end": 61.1,
+    "id": "w161"
+  },
+  {
+    "text": "en",
+    "start": 61.23,
+    "end": 61.31,
+    "id": "w162"
+  },
+  {
+    "text": "Mundiales,",
+    "start": 61.31,
+    "end": 62.5,
+    "id": "w163"
+  },
+  {
+    "text": "pero",
+    "start": 62.5,
+    "end": 62.74,
+    "id": "w164"
+  },
+  {
+    "text": "aquí",
+    "start": 62.84,
+    "end": 63.14,
+    "id": "w165"
+  },
+  {
+    "text": "está",
+    "start": 63.14,
+    "end": 63.46,
+    "id": "w166"
+  },
+  {
+    "text": "el",
+    "start": 63.46,
+    "end": 63.6,
+    "id": "w167"
+  },
+  {
+    "text": "problema,",
+    "start": 63.95,
+    "end": 64.43,
+    "id": "w168"
+  },
+  {
+    "text": "Pumas",
+    "start": 64.43,
+    "end": 64.83,
+    "id": "w169"
+  },
+  {
+    "text": "no",
+    "start": 64.83,
+    "end": 64.99,
+    "id": "w170"
+  },
+  {
+    "text": "gana",
+    "start": 64.99,
+    "end": 65.31,
+    "id": "w171"
+  },
+  {
+    "text": "la",
+    "start": 65.31,
+    "end": 65.47,
+    "id": "w172"
+  },
+  {
+    "text": "liga",
+    "start": 65.47,
+    "end": 65.75,
+    "id": "w173"
+  },
+  {
+    "text": "desde",
+    "start": 65.81,
+    "end": 66.1,
+    "id": "w174"
+  },
+  {
+    "text": "2011,",
+    "start": 66.19,
+    "end": 67.33,
+    "id": "w175"
+  },
+  {
+    "text": "15",
+    "start": 67.34,
+    "end": 67.83,
+    "id": "w176"
+  },
+  {
+    "text": "años,",
+    "start": 67.83,
+    "end": 68.26,
+    "id": "w177"
+  },
+  {
+    "text": "y",
+    "start": 68.26,
+    "end": 68.39,
+    "id": "w178"
+  },
+  {
+    "text": "mientras",
+    "start": 68.39,
+    "end": 68.89,
+    "id": "w179"
+  },
+  {
+    "text": "tanto",
+    "start": 68.89,
+    "end": 69.24,
+    "id": "w180"
+  },
+  {
+    "text": "América",
+    "start": 69.24,
+    "end": 69.73,
+    "id": "w181"
+  },
+  {
+    "text": "ganó",
+    "start": 69.73,
+    "end": 70.01,
+    "id": "w182"
+  },
+  {
+    "text": "un",
+    "start": 70.01,
+    "end": 70.15,
+    "id": "w183"
+  },
+  {
+    "text": "tri-campeonato,",
+    "start": 70.15,
+    "end": 71.27,
+    "id": "w184"
+  },
+  {
+    "text": "Toluca",
+    "start": 71.27,
+    "end": 71.69,
+    "id": "w185"
+  },
+  {
+    "text": "fue",
+    "start": 71.69,
+    "end": 71.88,
+    "id": "w186"
+  },
+  {
+    "text": "bicampeón",
+    "start": 71.93,
+    "end": 72.5,
+    "id": "w187"
+  },
+  {
+    "text": "y",
+    "start": 72.58,
+    "end": 72.6,
+    "id": "w188"
+  },
+  {
+    "text": "Cruz",
+    "start": 72.6,
+    "end": 72.88,
+    "id": "w189"
+  },
+  {
+    "text": "Azul",
+    "start": 72.88,
+    "end": 73.16,
+    "id": "w190"
+  },
+  {
+    "text": "ganó",
+    "start": 73.16,
+    "end": 73.44,
+    "id": "w191"
+  },
+  {
+    "text": "su",
+    "start": 73.44,
+    "end": 73.45,
+    "id": "w192"
+  },
+  {
+    "text": "décima",
+    "start": 73.79,
+    "end": 74.16,
+    "id": "w193"
+  },
+  {
+    "text": "estrella,¿contra",
+    "start": 74.16,
+    "end": 75.55,
+    "id": "w194"
+  },
+  {
+    "text": "quién?",
+    "start": 75.55,
+    "end": 76.16,
+    "id": "w195"
+  },
+  {
+    "text": "Contra",
+    "start": 76.39,
+    "end": 76.76,
+    "id": "w196"
+  },
+  {
+    "text": "Pumas.",
+    "start": 76.8,
+    "end": 77.26,
+    "id": "w197"
+  },
+  {
+    "text": "En",
+    "start": 77.26,
+    "end": 77.39,
+    "id": "w198"
+  },
+  {
+    "text": "la",
+    "start": 77.39,
+    "end": 77.52,
+    "id": "w199"
+  },
+  {
+    "text": "final",
+    "start": 77.52,
+    "end": 77.86,
+    "id": "w200"
+  },
+  {
+    "text": "del",
+    "start": 77.86,
+    "end": 78.06,
+    "id": "w201"
+  },
+  {
+    "text": "clausura",
+    "start": 78.06,
+    "end": 78.51,
+    "id": "w202"
+  },
+  {
+    "text": "2026,",
+    "start": 78.61,
+    "end": 79.54,
+    "id": "w203"
+  },
+  {
+    "text": "Pumas",
+    "start": 79.54,
+    "end": 79.76,
+    "id": "w204"
+  },
+  {
+    "text": "ganaba",
+    "start": 80.06,
+    "end": 80.26,
+    "id": "w205"
+  },
+  {
+    "text": "en",
+    "start": 80.26,
+    "end": 80.35,
+    "id": "w206"
+  },
+  {
+    "text": "su",
+    "start": 80.44,
+    "end": 80.52,
+    "id": "w207"
+  },
+  {
+    "text": "propia",
+    "start": 80.52,
+    "end": 80.88,
+    "id": "w208"
+  },
+  {
+    "text": "casa",
+    "start": 80.93,
+    "end": 81.2,
+    "id": "w209"
+  },
+  {
+    "text": "y",
+    "start": 81.2,
+    "end": 81.26,
+    "id": "w210"
+  },
+  {
+    "text": "perdió",
+    "start": 81.26,
+    "end": 81.65,
+    "id": "w211"
+  },
+  {
+    "text": "el",
+    "start": 81.65,
+    "end": 81.78,
+    "id": "w212"
+  },
+  {
+    "text": "título",
+    "start": 81.78,
+    "end": 82.19,
+    "id": "w213"
+  },
+  {
+    "text": "con",
+    "start": 82.19,
+    "end": 82.38,
+    "id": "w214"
+  },
+  {
+    "text": "un",
+    "start": 82.67,
+    "end": 82.72,
+    "id": "w215"
+  },
+  {
+    "text": "gol",
+    "start": 82.72,
+    "end": 82.94,
+    "id": "w216"
+  },
+  {
+    "text": "en",
+    "start": 83.02,
+    "end": 83.17,
+    "id": "w217"
+  },
+  {
+    "text": "el",
+    "start": 83.17,
+    "end": 83.35,
+    "id": "w218"
+  },
+  {
+    "text": "último",
+    "start": 83.35,
+    "end": 83.79,
+    "id": "w219"
+  },
+  {
+    "text": "minuto.",
+    "start": 83.89,
+    "end": 84.7,
+    "id": "w220"
+  },
+  {
+    "text": "Estuvo",
+    "start": 84.83,
+    "end": 85.09,
+    "id": "w221"
+  },
+  {
+    "text": "a",
+    "start": 85.18,
+    "end": 85.2,
+    "id": "w222"
+  },
+  {
+    "text": "minutos",
+    "start": 85.2,
+    "end": 85.71,
+    "id": "w223"
+  },
+  {
+    "text": "de",
+    "start": 85.71,
+    "end": 85.85,
+    "id": "w224"
+  },
+  {
+    "text": "terminar",
+    "start": 85.85,
+    "end": 86.34,
+    "id": "w225"
+  },
+  {
+    "text": "con",
+    "start": 86.44,
+    "end": 86.65,
+    "id": "w226"
+  },
+  {
+    "text": "la",
+    "start": 86.65,
+    "end": 86.79,
+    "id": "w227"
+  },
+  {
+    "text": "sequía,",
+    "start": 86.79,
+    "end": 87.22,
+    "id": "w228"
+  },
+  {
+    "text": "y",
+    "start": 87.36,
+    "end": 87.42,
+    "id": "w229"
+  },
+  {
+    "text": "para",
+    "start": 87.55,
+    "end": 87.72,
+    "id": "w230"
+  },
+  {
+    "text": "muchos",
+    "start": 87.72,
+    "end": 88.15,
+    "id": "w231"
+  },
+  {
+    "text": "aficionados",
+    "start": 88.15,
+    "end": 88.93,
+    "id": "w232"
+  },
+  {
+    "text": "eso",
+    "start": 88.93,
+    "end": 89.15,
+    "id": "w233"
+  },
+  {
+    "text": "pesa",
+    "start": 89.15,
+    "end": 89.43,
+    "id": "w234"
+  },
+  {
+    "text": "demasiado.",
+    "start": 89.43,
+    "end": 90.42,
+    "id": "w235"
+  },
+  {
+    "text": "Ahí",
+    "start": 90.55,
+    "end": 90.61,
+    "id": "w236"
+  },
+  {
+    "text": "es",
+    "start": 90.61,
+    "end": 90.73,
+    "id": "w237"
+  },
+  {
+    "text": "donde",
+    "start": 90.73,
+    "end": 91.05,
+    "id": "w238"
+  },
+  {
+    "text": "empieza",
+    "start": 91.05,
+    "end": 91.47,
+    "id": "w239"
+  },
+  {
+    "text": "el",
+    "start": 91.55,
+    "end": 91.61,
+    "id": "w240"
+  },
+  {
+    "text": "verdadero",
+    "start": 91.61,
+    "end": 92.18,
+    "id": "w241"
+  },
+  {
+    "text": "debate,¿un",
+    "start": 92.18,
+    "end": 92.86,
+    "id": "w242"
+  },
+  {
+    "text": "equipo",
+    "start": 92.86,
+    "end": 92.92,
+    "id": "w243"
+  },
+  {
+    "text": "deja",
+    "start": 93.27,
+    "end": 93.49,
+    "id": "w244"
+  },
+  {
+    "text": "de",
+    "start": 93.6,
+    "end": 93.61,
+    "id": "w245"
+  },
+  {
+    "text": "ser",
+    "start": 93.64,
+    "end": 93.8,
+    "id": "w246"
+  },
+  {
+    "text": "grande",
+    "start": 93.8,
+    "end": 94.16,
+    "id": "w247"
+  },
+  {
+    "text": "porque",
+    "start": 94.27,
+    "end": 94.56,
+    "id": "w248"
+  },
+  {
+    "text": "lleva",
+    "start": 94.56,
+    "end": 94.98,
+    "id": "w249"
+  },
+  {
+    "text": "muchos",
+    "start": 95.11,
+    "end": 95.48,
+    "id": "w250"
+  },
+  {
+    "text": "años",
+    "start": 95.52,
+    "end": 95.83,
+    "id": "w251"
+  },
+  {
+    "text": "sin",
+    "start": 95.83,
+    "end": 96.03,
+    "id": "w252"
+  },
+  {
+    "text": "ser",
+    "start": 96.11,
+    "end": 96.23,
+    "id": "w253"
+  },
+  {
+    "text": "campeón?",
+    "start": 96.33,
+    "end": 97.22,
+    "id": "w254"
+  },
+  {
+    "text": "Si",
+    "start": 97.22,
+    "end": 97.35,
+    "id": "w255"
+  },
+  {
+    "text": "la",
+    "start": 97.35,
+    "end": 97.46,
+    "id": "w256"
+  },
+  {
+    "text": "respuesta",
+    "start": 97.46,
+    "end": 98.03,
+    "id": "w257"
+  },
+  {
+    "text": "es",
+    "start": 98.03,
+    "end": 98.15,
+    "id": "w258"
+  },
+  {
+    "text": "sí,",
+    "start": 98.15,
+    "end": 98.39,
+    "id": "w259"
+  },
+  {
+    "text": "entonces",
+    "start": 98.39,
+    "end": 98.86,
+    "id": "w260"
+  },
+  {
+    "text": "Pumas",
+    "start": 98.96,
+    "end": 99.2,
+    "id": "w261"
+  },
+  {
+    "text": "tiene",
+    "start": 99.2,
+    "end": 99.52,
+    "id": "w262"
+  },
+  {
+    "text": "un",
+    "start": 99.52,
+    "end": 99.64,
+    "id": "w263"
+  },
+  {
+    "text": "problema,",
+    "start": 99.64,
+    "end": 100.27,
+    "id": "w264"
+  },
+  {
+    "text": "pero",
+    "start": 100.27,
+    "end": 100.52,
+    "id": "w265"
+  },
+  {
+    "text": "si",
+    "start": 100.52,
+    "end": 100.64,
+    "id": "w266"
+  },
+  {
+    "text": "ser",
+    "start": 100.64,
+    "end": 100.83,
+    "id": "w267"
+  },
+  {
+    "text": "grande",
+    "start": 100.83,
+    "end": 101.21,
+    "id": "w268"
+  },
+  {
+    "text": "también",
+    "start": 101.21,
+    "end": 101.66,
+    "id": "w269"
+  },
+  {
+    "text": "significa",
+    "start": 101.66,
+    "end": 102.22,
+    "id": "w270"
+  },
+  {
+    "text": "tener",
+    "start": 102.51,
+    "end": 102.74,
+    "id": "w271"
+  },
+  {
+    "text": "historia,",
+    "start": 102.74,
+    "end": 103.43,
+    "id": "w272"
+  },
+  {
+    "text": "títulos,",
+    "start": 103.51,
+    "end": 104.02,
+    "id": "w273"
+  },
+  {
+    "text": "identidad,",
+    "start": 104.12,
+    "end": 104.85,
+    "id": "w274"
+  },
+  {
+    "text": "afición,",
+    "start": 104.87,
+    "end": 105.47,
+    "id": "w275"
+  },
+  {
+    "text": "jugadores",
+    "start": 105.6,
+    "end": 106.12,
+    "id": "w276"
+  },
+  {
+    "text": "históricos",
+    "start": 106.23,
+    "end": 106.84,
+    "id": "w277"
+  },
+  {
+    "text": "y",
+    "start": 106.84,
+    "end": 106.9,
+    "id": "w278"
+  },
+  {
+    "text": "momentos",
+    "start": 106.9,
+    "end": 107.38,
+    "id": "w279"
+  },
+  {
+    "text": "que",
+    "start": 107.38,
+    "end": 107.56,
+    "id": "w280"
+  },
+  {
+    "text": "marcaron",
+    "start": 107.9,
+    "end": 108.38,
+    "id": "w281"
+  },
+  {
+    "text": "al",
+    "start": 108.51,
+    "end": 108.53,
+    "id": "w282"
+  },
+  {
+    "text": "fútbol",
+    "start": 108.53,
+    "end": 108.97,
+    "id": "w283"
+  },
+  {
+    "text": "mexicano,",
+    "start": 108.97,
+    "end": 109.63,
+    "id": "w284"
+  },
+  {
+    "text": "entonces",
+    "start": 109.73,
+    "end": 110.3,
+    "id": "w285"
+  },
+  {
+    "text": "quizá",
+    "start": 110.32,
+    "end": 110.68,
+    "id": "w286"
+  },
+  {
+    "text": "Pumas",
+    "start": 110.68,
+    "end": 110.9,
+    "id": "w287"
+  },
+  {
+    "text": "nunca",
+    "start": 111.22,
+    "end": 111.42,
+    "id": "w288"
+  },
+  {
+    "text": "dejó",
+    "start": 111.42,
+    "end": 111.71,
+    "id": "w289"
+  },
+  {
+    "text": "de",
+    "start": 111.71,
+    "end": 111.86,
+    "id": "w290"
+  },
+  {
+    "text": "ser",
+    "start": 111.86,
+    "end": 112.08,
+    "id": "w291"
+  },
+  {
+    "text": "grande,",
+    "start": 112.08,
+    "end": 112.62,
+    "id": "w292"
+  },
+  {
+    "text": "solo",
+    "start": 112.69,
+    "end": 112.98,
+    "id": "w293"
+  },
+  {
+    "text": "dejó",
+    "start": 112.98,
+    "end": 113.27,
+    "id": "w294"
+  },
+  {
+    "text": "de",
+    "start": 113.27,
+    "end": 113.46,
+    "id": "w295"
+  },
+  {
+    "text": "comportarse",
+    "start": 113.46,
+    "end": 114.3,
+    "id": "w296"
+  },
+  {
+    "text": "como",
+    "start": 114.43,
+    "end": 114.63,
+    "id": "w297"
+  },
+  {
+    "text": "uno,",
+    "start": 114.63,
+    "end": 115.04,
+    "id": "w298"
+  },
+  {
+    "text": "y",
+    "start": 115.04,
+    "end": 115.12,
+    "id": "w299"
+  },
+  {
+    "text": "tal",
+    "start": 115.12,
+    "end": 115.35,
+    "id": "w300"
+  },
+  {
+    "text": "vez",
+    "start": 115.43,
+    "end": 115.55,
+    "id": "w301"
+  },
+  {
+    "text": "esa",
+    "start": 115.65,
+    "end": 115.87,
+    "id": "w302"
+  },
+  {
+    "text": "sea",
+    "start": 115.87,
+    "end": 116.12,
+    "id": "w303"
+  },
+  {
+    "text": "la",
+    "start": 116.12,
+    "end": 116.28,
+    "id": "w304"
+  },
+  {
+    "text": "diferencia,",
+    "start": 116.28,
+    "end": 117.27,
+    "id": "w305"
+  },
+  {
+    "text": "porque",
+    "start": 117.27,
+    "end": 117.77,
+    "id": "w306"
+  },
+  {
+    "text": "una",
+    "start": 117.77,
+    "end": 118.02,
+    "id": "w307"
+  },
+  {
+    "text": "cosa",
+    "start": 118.02,
+    "end": 118.35,
+    "id": "w308"
+  },
+  {
+    "text": "es",
+    "start": 118.35,
+    "end": 118.51,
+    "id": "w309"
+  },
+  {
+    "text": "dejar",
+    "start": 118.51,
+    "end": 118.91,
+    "id": "w310"
+  },
+  {
+    "text": "de",
+    "start": 118.92,
+    "end": 119.08,
+    "id": "w311"
+  },
+  {
+    "text": "ganar",
+    "start": 119.08,
+    "end": 119.46,
+    "id": "w312"
+  },
+  {
+    "text": "y",
+    "start": 119.46,
+    "end": 119.49,
+    "id": "w313"
+  },
+  {
+    "text": "otra",
+    "start": 119.49,
+    "end": 120.09,
+    "id": "w314"
+  },
+  {
+    "text": "muy",
+    "start": 120.09,
+    "end": 120.22,
+    "id": "w315"
+  },
+  {
+    "text": "distinta",
+    "start": 120.39,
+    "end": 120.94,
+    "id": "w316"
+  },
+  {
+    "text": "es",
+    "start": 120.94,
+    "end": 121.11,
+    "id": "w317"
+  },
+  {
+    "text": "dejar",
+    "start": 121.11,
+    "end": 121.51,
+    "id": "w318"
+  },
+  {
+    "text": "de",
+    "start": 121.61,
+    "end": 121.71,
+    "id": "w319"
+  },
+  {
+    "text": "ser",
+    "start": 121.71,
+    "end": 121.9,
+    "id": "w320"
+  },
+  {
+    "text": "grande.¿Tú",
+    "start": 122,
+    "end": 122.99,
+    "id": "w321"
+  },
+  {
+    "text": "qué",
+    "start": 122.99,
+    "end": 123.17,
+    "id": "w322"
+  },
+  {
+    "text": "dices?¿Pumas",
+    "start": 123.26,
+    "end": 124.14,
+    "id": "w323"
+  },
+  {
+    "text": "sigue",
+    "start": 124.14,
+    "end": 124.45,
+    "id": "w324"
+  },
+  {
+    "text": "siendo",
+    "start": 124.45,
+    "end": 124.83,
+    "id": "w325"
+  },
+  {
+    "text": "un",
+    "start": 124.83,
+    "end": 124.95,
+    "id": "w326"
+  },
+  {
+    "text": "grande",
+    "start": 124.95,
+    "end": 125.28,
+    "id": "w327"
+  },
+  {
+    "text": "de",
+    "start": 125.33,
+    "end": 125.42,
+    "id": "w328"
+  },
+  {
+    "text": "México",
+    "start": 125.52,
+    "end": 125.83,
+    "id": "w329"
+  },
+  {
+    "text": "o",
+    "start": 125.83,
+    "end": 125.89,
+    "id": "w330"
+  },
+  {
+    "text": "ya",
+    "start": 125.89,
+    "end": 126.01,
+    "id": "w331"
+  },
+  {
+    "text": "no?",
+    "start": 126.01,
+    "end": 126.28,
+    "id": "w332"
+  }
+]

@@ -1,0 +1,65 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #id-stage {
+      position: absolute;
+      inset: 0;
+    }
+    #id-seven {
+      left: 290px;
+      top: 560px;
+      width: 500px;
+      font-size: 54px;
+      padding: 14px 0;
+    }
+    .id-tr {
+      position: absolute;
+      top: 690px;
+      width: 90px;
+      height: 104px;
+    }
+  </style>
+  <div id="root" data-composition-id="idolos" data-width="1080" data-height="1920">
+    <div id="id-stage-clip" class="clip" data-start="0" data-duration="7.7" data-track-index="0" data-layout-allow-overlap data-layout-ignore>
+      <div id="id-stage">
+        <div id="id-bg" class="bg"></div>
+        <div id="id-seven" class="chip">7 títulos de Liga</div>
+        <div id="id-trs"></div>
+        <div id="id-hugo" class="pc" style="left: 150px; top: 530px; transform: rotate(-3deg)"><img src="assets/img/hugo.jpg" alt="Hugo Sánchez" /><div class="name">Hugo Sánchez</div><div class="credit">Foto: Wikilast · CC BY-SA 3.0</div></div>
+        <div id="id-cab" class="pc" style="left: 630px; top: 530px; transform: rotate(3deg)"><img src="assets/img/cabinho.jpg" alt="Cabinho" /><div class="name">Cabinho</div><div class="credit">Foto: dominio público</div></div>
+        <div id="id-gar" class="pc" style="left: 150px; top: 900px; transform: rotate(2deg)"><img src="assets/img/garcia.jpg" alt="Luis García" /><div class="name">Luis García</div><div class="credit">Foto: LA LATA · CC BY 3.0</div></div>
+        <div id="id-cam" class="pc" style="left: 630px; top: 900px; transform: rotate(-2deg)"><img src="assets/img/campos.jpg" alt="Jorge Campos" /><div class="name">Jorge Campos</div><div class="credit">Foto: Biser Todorov · CC BY 4.0</div></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      KIT.lockers(document.getElementById("id-bg"), "#d4af37");
+      var trs = document.getElementById("id-trs");
+      for (var i = 0; i < 7; i++) {
+        var t = document.createElement("div");
+        t.className = "id-tr";
+        t.style.left = 145 + i * 115 + "px";
+        t.innerHTML = KIT.trophy;
+        trs.appendChild(t);
+      }
+      var tl = gsap.timeline({ paused: true });
+      S.enter(tl, "#id-stage");
+      tl.fromTo([".pc", "#id-seven"], { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+      // "Pumas tiene siete títulos de Liga"
+      tl.fromTo("#id-seven", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 0.85);
+      tl.fromTo(".id-tr", { opacity: 0, y: 30, scale: 0.5 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(2)", stagger: 0.09 }, 1.0);
+      tl.to(["#id-seven", ".id-tr"], { opacity: 0, duration: 0.2, ease: "power2.in" }, 3.4);
+      // each legend lands on his name
+      [["#id-hugo", 3.66, -3], ["#id-cab", 4.78, 3], ["#id-gar", 5.56, 2], ["#id-cam", 6.6, -2]].forEach(function (p) {
+        tl.fromTo(p[0], { opacity: 0, scale: 0.5, rotation: p[2] * 4 }, { opacity: 1, scale: 1, rotation: p[2], duration: 0.4, ease: "back.out(1.6)" }, p[1]);
+      });
+      S.exit(tl, "#id-stage", 7.45);
+      window.__timelines["idolos"] = tl;
+    })();
+  </script>
+</template>

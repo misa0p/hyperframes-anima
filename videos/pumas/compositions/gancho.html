@@ -1,0 +1,77 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #ga-stage {
+      position: absolute;
+      inset: 0;
+    }
+    #ga-fan {
+      left: 390px;
+      top: 830px;
+    }
+    #ga-crest {
+      left: 425px;
+      top: 620px;
+      width: 230px;
+      height: 230px;
+    }
+    #ga-q {
+      position: absolute;
+      left: 680px;
+      top: 560px;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 8px solid #111111;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 100px;
+      line-height: 132px;
+      text-align: center;
+      color: #0b2a5b;
+    }
+    .ga-side {
+      top: 900px;
+      width: 220px;
+      height: 396px;
+    }
+  </style>
+  <div id="root" data-composition-id="gancho" data-width="1080" data-height="1920">
+    <div id="ga-stage-clip" class="clip" data-start="0" data-duration="8.2" data-track-index="0" data-layout-allow-overlap data-layout-ignore>
+      <div id="ga-stage">
+        <div id="ga-bg" class="bg"></div>
+        <div id="ga-s1" class="ch ga-side" style="left: 30px"></div>
+        <div id="ga-s2" class="ch ga-side" style="left: 830px"></div>
+        <div id="ga-crest" class="crest"><img src="assets/escudos/pumas.svg" alt="Pumas" /></div>
+        <div id="ga-q">?</div>
+        <div id="ga-fan" class="ch"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      KIT.stadium(document.getElementById("ga-bg"), ["#0b2a5b", "#d4af37", "#ffffff", "#123a78", "#0b2a5b"], 17);
+      S.ch(document.getElementById("ga-fan"), [
+        KIT.fan({ team: "pumas", num: 10, mood: "normal", skin: 1, hair: 0 }),
+        KIT.fan({ team: "pumas", num: 10, mood: "worried", skin: 1, hair: 0 }),
+      ]);
+      S.ch(document.getElementById("ga-s1"), [KIT.fan({ team: "pumas", num: 9, mood: "shock", skin: 2, hair: 1 })]);
+      S.ch(document.getElementById("ga-s2"), [KIT.fan({ team: "pumas", num: 5, mood: "sad", skin: 0, hair: 3, style: "bun" })]);
+
+      var tl = gsap.timeline({ paused: true });
+      // frame 0 already asks the question (the thumbnail): crest, the doubting fan, a question mark
+      tl.fromTo("#ga-q", { scale: 1, rotation: 0 }, { scale: 1.15, rotation: 10, duration: 0.2, ease: "power2.out", yoyo: true, repeat: 1 }, 2.1);
+      // "…o solo nos acostumbramos a decir que lo es?"
+      S.mood(tl, "#ga-fan", 0, 1, 2.84);
+      tl.fromTo(".ga-side", { y: 450 }, { y: 0, duration: 0.5, ease: "back.out(1.4)", stagger: 0.12 }, 3.3);
+      // "hay algo que no tiene sentido": the crest gives one hard shake
+      tl.fromTo("#ga-crest", { rotation: 0 }, { rotation: -8, duration: 0.08, ease: "power2.out", yoyo: true, repeat: 3 }, 7.15);
+      S.exit(tl, "#ga-stage", 7.95);
+      window.__timelines["gancho"] = tl;
+    })();
+  </script>
+</template>

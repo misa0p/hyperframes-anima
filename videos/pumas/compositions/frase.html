@@ -1,0 +1,79 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #fr-stage {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 45%, #13294b 0%, #050a14 70%);
+    }
+    #fr-crest {
+      position: absolute;
+      left: 190px;
+      top: 470px;
+      width: 700px;
+      height: 700px;
+      opacity: 0.12;
+    }
+    #fr-crest img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    #fr-line {
+      position: absolute;
+      left: 140px;
+      top: 600px;
+      width: 760px;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 96px;
+      line-height: 1.08;
+      text-align: center;
+      color: #ffffff;
+    }
+    #fr-line span {
+      display: inline-block;
+    }
+    #fr-line .y {
+      color: #ffd23f;
+    }
+    #fr-kick {
+      position: absolute;
+      left: 140px;
+      top: 1010px;
+      width: 760px;
+      font-family: "Inter", sans-serif;
+      font-weight: 900;
+      font-size: 46px;
+      text-align: center;
+      color: #c9d3e6;
+    }
+  </style>
+  <div id="root" data-composition-id="frase" data-width="1080" data-height="1920">
+    <div id="fr-stage-clip" class="clip" data-start="0" data-duration="4.7" data-track-index="0" data-layout-allow-overlap data-layout-ignore>
+      <div id="fr-stage">
+        <div id="fr-crest"><img src="assets/escudos/pumas.svg" alt="" /></div>
+        <div id="fr-line"><span>SOLO</span> <span>DEJÓ</span> <span>DE</span> <span class="y">COMPORTARSE</span> <span>COMO</span> <span class="y">UNO</span></div>
+        <div id="fr-kick">…y tal vez esa sea la diferencia.</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo("#fr-stage", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "none" }, 0);
+      tl.fromTo("#fr-crest", { scale: 1.1 }, { scale: 1, duration: 4.7, ease: "none" }, 0);
+      tl.fromTo("#fr-line span", { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+      tl.fromTo("#fr-kick", { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+      [0.19, 0.48, 0.77, 0.96, 1.93, 2.13].forEach(function (t, i) {
+        tl.fromTo("#fr-line span:nth-child(" + (i + 1) + ")", { opacity: 0, y: 30, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.22, ease: "back.out(2)" }, t);
+      });
+      tl.fromTo("#fr-kick", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 2.54);
+      tl.to("#fr-stage", { opacity: 0, filter: "blur(14px)", duration: 0.25, ease: "power2.in" }, 4.45);
+      window.__timelines["frase"] = tl;
+    })();
+  </script>
+</template>
