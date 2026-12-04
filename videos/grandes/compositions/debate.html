@@ -1,0 +1,144 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #db-q {
+      left: 80px;
+      top: 520px;
+      width: 920px;
+      font-size: 80px;
+    }
+    #db-q span {
+      color: #ffc928;
+    }
+    .db-card {
+      position: absolute;
+      top: 780px;
+      width: 340px;
+      height: 360px;
+      border-radius: 24px;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.03));
+      border: 3px solid rgba(255, 201, 40, 0.6);
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55);
+    }
+    .db-card svg {
+      position: absolute;
+      left: 70px;
+      top: 30px;
+      width: 200px;
+      height: 200px;
+    }
+    .db-card div {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 260px;
+      text-align: center;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 46px;
+      color: #ffffff;
+    }
+    #db-vs {
+      position: absolute;
+      left: 485px;
+      top: 910px;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: #e4002b;
+      border: 5px solid #ffc928;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 40px;
+      line-height: 100px;
+      text-align: center;
+      color: #ffffff;
+    }
+    .db-c {
+      top: 700px;
+      width: 170px;
+      height: 170px;
+    }
+    #db-ped {
+      position: absolute;
+      left: 90px;
+      top: 895px;
+      width: 800px;
+      height: 26px;
+      border-radius: 13px;
+      background: linear-gradient(90deg, #6b4e00, #ffc928, #6b4e00);
+      box-shadow: 0 0 30px rgba(255, 201, 40, 0.5);
+    }
+    #db-glow {
+      position: absolute;
+      left: 645px;
+      top: 665px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 201, 40, 0.7) 0%, rgba(255, 201, 40, 0) 70%);
+    }
+    #db-tag {
+      left: 230px;
+      top: 980px;
+      font-size: 34px;
+    }
+  </style>
+  <div id="root" data-composition-id="debate" data-width="1080" data-height="1920">
+    <div id="db-clip" class="clip" data-start="0" data-duration="9.2" data-track-index="0" data-layout-allow-overlap data-layout-ignore>
+      <div id="db-stage" class="stage">
+        <div class="arena"><div class="spot s1"></div><div class="spot s2"></div><div class="dust"></div></div>
+        <div id="db-a">
+          <div id="db-q" class="big">¿Qué hace <span>grande</span> a un equipo?</div>
+          <div id="db-t" class="db-card" style="left: 110px">
+            <svg viewBox="0 0 100 100"><path d="M28 10h44v18c0 14-9 26-22 28-13-2-22-14-22-28z" fill="#ffc928" stroke="#111" stroke-width="3" /><path d="M28 16H14c0 14 6 22 16 24M72 16h14c0 14-6 22-16 24" fill="none" stroke="#ffc928" stroke-width="6" /><rect x="44" y="56" width="12" height="16" fill="#ffc928" stroke="#111" stroke-width="3" /><rect x="30" y="72" width="40" height="12" rx="3" fill="#8a6a00" stroke="#111" stroke-width="3" /></svg>
+            <div>TROFEOS</div>
+          </div>
+          <div id="db-g" class="db-card" style="left: 630px">
+            <svg viewBox="0 0 100 100"><g fill="#ffffff" stroke="#111" stroke-width="3"><circle cx="50" cy="30" r="12" /><path d="M28 80c0-16 10-28 22-28s22 12 22 28z" /><circle cx="22" cy="42" r="9" /><path d="M6 86c0-12 7-21 16-21s16 9 16 21z" /><circle cx="78" cy="42" r="9" /><path d="M62 86c0-12 7-21 16-21s16 9 16 21z" /></g></svg>
+            <div>LA GENTE</div>
+          </div>
+          <div id="db-vs">VS</div>
+        </div>
+        <div id="db-b">
+          <div id="db-ped"></div>
+          <div id="db-glow"></div>
+          <div class="crest db-c" style="left: 110px"><img src="assets/escudos/america.svg" alt="América" /></div>
+          <div class="crest db-c" style="left: 300px"><img src="assets/escudos/chivas.svg" alt="Chivas" /></div>
+          <div class="crest db-c" style="left: 490px"><img src="assets/escudos/cruzazul.svg" alt="Cruz Azul" /></div>
+          <div id="db-pu" class="crest db-c" style="left: 680px"><img src="assets/escudos/pumas.svg" alt="Pumas" /></div>
+          <div id="db-to" class="crest db-c" style="left: 680px"><img src="assets/escudos/toluca.svg" alt="Toluca" /></div>
+          <div id="db-tag" class="tag">4.º grande por títulos</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      S.inP(tl, "#db-stage");
+      S.sway(tl, "#db-stage", 9.2);
+      tl.fromTo(["#db-q", ".db-card", "#db-vs", "#db-b", "#db-pu", "#db-to", "#db-glow", "#db-tag"], { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+      // "entonces, ¿qué hace grande a un equipo?"
+      S.slam(tl, "#db-q", 0.15);
+      // "¿los trofeos… o la gente?"
+      S.slide(tl, "#db-t", 2.9, -400);
+      tl.fromTo("#db-vs", { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.5)" }, 3.4);
+      S.slide(tl, "#db-g", 3.85, 400);
+      // "si son los títulos, el cuarto grande…"
+      tl.to("#db-a", { opacity: 0, duration: 0.2, ease: "none" }, 4.9);
+      tl.to("#db-b", { opacity: 1, duration: 0.2, ease: "none" }, 5.0);
+      S.pop(tl, "#db-pu", 6.3);
+      // "…ya no es Pumas"
+      tl.to("#db-pu", { y: 600, rotation: 50, opacity: 0, duration: 0.45, ease: "power2.in" }, 7.6);
+      // "…es Toluca"
+      tl.fromTo("#db-to", { opacity: 1, y: -700 }, { opacity: 1, y: 0, duration: 0.28, ease: "power3.in", immediateRender: false }, 8.35);
+      tl.to("#db-glow", { opacity: 1, duration: 0.2, ease: "power2.out" }, 8.63);
+      S.slam(tl, "#db-tag", 8.65);
+      S.outP(tl, "#db-stage", 8.98);
+      window.__timelines["debate"] = tl;
+    })();
+  </script>
+</template>

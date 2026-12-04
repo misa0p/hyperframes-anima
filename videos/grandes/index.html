@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Los verdaderos 4 grandes</title>
+    <script src="assets/lib/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #0a0a0f;
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        background: #0a0a0f;
+        font-family: "Inter", sans-serif;
+      }
+      /* ---- "arena" look: a dark hall, two spotlights, a lit floor ---- */
+      .stage {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+      }
+      .arena {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, #0a0a0f 0%, #15131c 55%, #221a12 100%);
+        overflow: hidden;
+      }
+      .arena .spot {
+        position: absolute;
+        top: -200px;
+        width: 700px;
+        height: 1700px;
+        background: linear-gradient(180deg, rgba(255, 220, 140, 0.22) 0%, rgba(255, 220, 140, 0.05) 70%, rgba(255, 220, 140, 0) 100%);
+        clip-path: polygon(42% 0%, 58% 0%, 100% 100%, 0% 100%);
+        transform-origin: 50% 0%;
+      }
+      .arena .s1 {
+        left: -120px;
+        transform: rotate(-14deg);
+      }
+      .arena .s2 {
+        left: 500px;
+        transform: rotate(14deg);
+      }
+      .arena .dust {
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(rgba(255, 230, 180, 0.12) 2px, transparent 2px);
+        background-size: 70px 70px;
+      }
+      /* round banner, like a fight card */
+      .round {
+        position: absolute;
+        left: 140px;
+        top: 200px;
+        width: 800px;
+        height: 70px;
+        background: linear-gradient(90deg, #b8001f 0%, #e4002b 50%, #b8001f 100%);
+        border-top: 4px solid #ffc928;
+        border-bottom: 4px solid #ffc928;
+        font-family: "Archivo Black", sans-serif;
+        font-size: 36px;
+        line-height: 62px;
+        letter-spacing: 0.06em;
+        text-align: center;
+        color: #ffffff;
+      }
+      .crest {
+        position: absolute;
+      }
+      .crest img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.85)) drop-shadow(0 16px 26px rgba(0, 0, 0, 0.6));
+      }
+      /* ranking row: crest, bar, value */
+      .rk {
+        position: absolute;
+        left: 100px;
+        width: 860px;
+        height: 84px;
+      }
+      .rk .c {
+        position: absolute;
+        left: 0;
+        top: 4px;
+        width: 76px;
+        height: 76px;
+      }
+      .rk .c img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.8));
+      }
+      .rk .bar {
+        position: absolute;
+        left: 96px;
+        top: 16px;
+        height: 52px;
+        width: 0;
+        border-radius: 0 12px 12px 0;
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.5), inset 0 -6px 0 rgba(0, 0, 0, 0.18);
+      }
+      .rk .v {
+        position: absolute;
+        top: 10px;
+        font-family: "Archivo Black", sans-serif;
+        font-size: 50px;
+        line-height: 64px;
+        color: #ffffff;
+        text-shadow: 0 4px 10px rgba(0, 0, 0, 0.8);
+      }
+      .tag {
+        position: absolute;
+        white-space: nowrap;
+        padding: 10px 26px;
+        border-radius: 10px;
+        font-family: "Archivo Black", sans-serif;
+        text-transform: uppercase;
+        font-size: 36px;
+        color: #111111;
+        background: #ffc928;
+        box-shadow: 0 8px 0 rgba(0, 0, 0, 0.4);
+      }
+      .tag.red {
+        background: #e4002b;
+        color: #ffffff;
+      }
+      .tag.dark {
+        background: #1c1a24;
+        color: #ffffff;
+        border: 2px solid rgba(255, 255, 255, 0.25);
+      }
+      .big {
+        position: absolute;
+        text-align: center;
+        font-family: "Archivo Black", sans-serif;
+        text-transform: uppercase;
+        line-height: 0.95;
+        color: #ffffff;
+        text-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+      }
+      /* the "top 4" frame drawn around the first four rows */
+      .top4 {
+        position: absolute;
+        left: 80px;
+        width: 900px;
+        border: 5px solid #ffc928;
+        border-radius: 18px;
+        box-shadow: 0 0 30px rgba(255, 201, 40, 0.45);
+      }
+      .top4 span {
+        position: absolute;
+        right: 20px;
+        top: -26px;
+        padding: 2px 16px;
+        background: #ffc928;
+        border-radius: 8px;
+        font-family: "Archivo Black", sans-serif;
+        font-size: 28px;
+        color: #111111;
+      }
+    </style>
+    <script>
+      // Scene helpers shared by every composition.
+      window.S = {
+        // scene in: the hall punches in from slightly small; scene out: a hard punch forward and a flash of white
+        inP: function (tl, sel) {
+          tl.fromTo(sel, { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power3.out" }, 0);
+        },
+        outP: function (tl, sel, t) {
+          tl.to(sel, { scale: 1.18, opacity: 0, filter: "brightness(2.2)", duration: 0.22, ease: "power2.in" }, t);
+        },
+        // spotlights sweep slowly for the whole scene: nothing is ever a dead still
+        sway: function (tl, sel, dur) {
+          tl.fromTo(sel + " .s1", { rotation: -14 }, { rotation: -6, duration: dur, ease: "sine.inOut" }, 0);
+          tl.fromTo(sel + " .s2", { rotation: 14 }, { rotation: 6, duration: dur, ease: "sine.inOut" }, 0);
+          tl.fromTo(sel + " .dust", { y: 0 }, { y: -140, duration: dur, ease: "none" }, 0);
+        },
+        slam: function (tl, sel, t) {
+          tl.fromTo(sel, { opacity: 0, scale: 2.2, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.26, ease: "power4.out" }, t);
+        },
+        slide: function (tl, sel, t, dx) {
+          tl.fromTo(sel, { opacity: 0, x: dx }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, t);
+        },
+        pop: function (tl, sel, t) {
+          tl.fromTo(sel, { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.2)" }, t);
+        },
+        // build a ranking row inside `parent`; returns its id
+        row: function (parent, id, crest, color, y) {
+          var r = document.createElement("div");
+          r.className = "rk";
+          r.id = id;
+          r.style.top = y + "px";
+          r.innerHTML = '<div class="c"><img src="assets/escudos/' + crest + '.svg" alt="" /></div><div class="bar" style="background:' + color + '"></div><div class="v">0</div>';
+          parent.appendChild(r);
+          return "#" + id;
+        },
+        // the row slides in, then its bar grows to `val` (scaled to `max` = 600px) while the number counts up
+        grow: function (tl, sel, val, max, t, dec) {
+          var el = document.querySelector(sel);
+          var vEl = el.querySelector(".v");
+          var w = Math.round((600 * val) / max);
+          tl.fromTo(sel, { opacity: 0, x: -200 }, { opacity: 1, x: 0, duration: 0.3, ease: "expo.out" }, t - 0.25);
+          tl.fromTo(sel + " .bar", { width: 0 }, { width: w, duration: 0.55, ease: "power3.out" }, t);
+          tl.fromTo(sel + " .v", { left: 110 }, { left: 116 + w, duration: 0.55, ease: "power3.out" }, t);
+          var o = { v: 0 };
+          tl.fromTo(o, { v: 0 }, { v: val, duration: 0.55, ease: "power3.out", onUpdate: function () { vEl.textContent = dec ? o.v.toFixed(1) + "%" : Math.round(o.v); } }, t);
+        },
+      };
+    </script>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="60" data-width="1080" data-height="1920">
+      <div id="gancho" data-composition-id="gancho" data-composition-src="compositions/gancho.html" data-start="0" data-duration="5.3" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="liga" data-composition-id="liga" data-composition-src="compositions/liga.html" data-start="5.3" data-duration="12.7" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="concacaf" data-composition-id="concacaf" data-composition-src="compositions/concacaf.html" data-start="18" data-duration="11.1" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="aficion" data-composition-id="aficion" data-composition-src="compositions/aficion.html" data-start="29.1" data-duration="8.7" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="debate" data-composition-id="debate" data-composition-src="compositions/debate.html" data-start="37.8" data-duration="9.2" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="ojo" data-composition-id="ojo" data-composition-src="compositions/ojo.html" data-start="47" data-duration="5.4" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="cierre" data-composition-id="cierre" data-composition-src="compositions/cierre.html" data-start="52.4" data-duration="7.6" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="60" data-track-index="1" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index: 10"></div>
+
+      <audio id="voz" class="clip" src="assets/audio/voz.mp3" data-start="0" data-track-index="2" data-volume="1"></audio>
+      <audio id="sfx-00" class="clip" src="assets/sfx/whoosh.mp3" data-start="0.076" data-duration="0.575" data-track-index="3" data-volume="0.35"></audio><!-- title -->
+      <audio id="sfx-01" class="clip" src="assets/sfx/pop.mp3" data-start="0.837" data-duration="0.720" data-track-index="4" data-volume="0.35"></audio><!-- crests -->
+      <audio id="sfx-02" class="clip" src="assets/sfx/ping.mp3" data-start="3.371" data-duration="1.320" data-track-index="5" data-volume="0.35"></audio><!-- pumas pulse -->
+      <audio id="sfx-03" class="clip" src="assets/sfx/error.mp3" data-start="3.552" data-duration="1.620" data-track-index="3" data-volume="0.5"></audio><!-- red X -->
+      <audio id="sfx-04" class="clip" src="assets/sfx/whoosh-low.mp3" data-start="4.292" data-duration="0.731" data-track-index="4" data-volume="0.35"></audio><!-- pumas falls -->
+      <audio id="sfx-05" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="4.811" data-duration="2.116" data-track-index="5" data-volume="0.4"></audio><!-- toluca lands -->
+      <audio id="sfx-06" class="clip" src="assets/sfx/sparkle.mp3" data-start="4.933" data-duration="1.802" data-track-index="3" data-volume="0.35"></audio><!-- glow -->
+      <audio id="sfx-07" class="clip" src="assets/sfx/whoosh.mp3" data-start="4.976" data-duration="0.575" data-track-index="4" data-volume="0.35"></audio><!-- out -->
+      <audio id="sfx-08" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="5.481" data-duration="2.116" data-track-index="5" data-volume="0.4"></audio><!-- ronda1 -->
+      <audio id="sfx-09" class="clip" src="assets/sfx/pop.mp3" data-start="8.687" data-duration="0.720" data-track-index="3" data-volume="0.35"></audio><!-- am -->
+      <audio id="sfx-10" class="clip" src="assets/sfx/pop.mp3" data-start="9.337" data-duration="0.720" data-track-index="4" data-volume="0.35"></audio><!-- ch -->
+      <audio id="sfx-11" class="clip" src="assets/sfx/pop.mp3" data-start="10.337" data-duration="0.720" data-track-index="5" data-volume="0.35"></audio><!-- to -->
+      <audio id="sfx-12" class="clip" src="assets/sfx/pop.mp3" data-start="12.537" data-duration="0.720" data-track-index="3" data-volume="0.35"></audio><!-- cz -->
+      <audio id="sfx-13" class="clip" src="assets/sfx/pop.mp3" data-start="14.537" data-duration="0.720" data-track-index="4" data-volume="0.35"></audio><!-- pu -->
+      <audio id="sfx-14" class="clip" src="assets/sfx/whoosh-low.mp3" data-start="15.742" data-duration="0.731" data-track-index="5" data-volume="0.35"></audio><!-- pu down -->
+      <audio id="sfx-15" class="clip" src="assets/sfx/pop.mp3" data-start="16.137" data-duration="0.720" data-track-index="3" data-volume="0.35"></audio><!-- tig -->
+      <audio id="sfx-16" class="clip" src="assets/sfx/pop.mp3" data-start="16.637" data-duration="0.720" data-track-index="4" data-volume="0.35"></audio><!-- leon -->
+      <audio id="sfx-17" class="clip" src="assets/sfx/chime.mp3" data-start="16.674" data-duration="2.544" data-track-index="5" data-volume="0.35"></audio><!-- top4 -->
+      <audio id="sfx-18" class="clip" src="assets/sfx/error.mp3" data-start="16.502" data-duration="1.620" data-track-index="3" data-volume="0.5"></audio><!-- fuera -->
+      <audio id="sfx-19" class="clip" src="assets/sfx/whoosh.mp3" data-start="17.656" data-duration="0.575" data-track-index="4" data-volume="0.35"></audio><!-- out -->
+      <audio id="sfx-20" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="18.081" data-duration="2.116" data-track-index="5" data-volume="0.4"></audio><!-- ronda2 -->
+      <audio id="sfx-21" class="clip" src="assets/sfx/pop.mp3" data-start="18.887" data-duration="0.720" data-track-index="3" data-volume="0.35"></audio><!-- am -->
+      <audio id="sfx-22" class="clip" src="assets/sfx/pop.mp3" data-start="19.437" data-duration="0.720" data-track-index="4" data-volume="0.35"></audio><!-- cz -->
+      <audio id="sfx-23" class="clip" src="assets/sfx/ping.mp3" data-start="20.171" data-duration="1.320" data-track-index="5" data-volume="0.35"></audio><!-- pulse -->
+      <audio id="sfx-24" class="clip" src="assets/sfx/pop.mp3" data-start="21.537" data-duration="0.720" data-track-index="3" data-volume="0.35"></audio><!-- to -->
+      <audio id="sfx-25" class="clip" src="assets/sfx/sparkle.mp3" data-start="22.933" data-duration="1.802" data-track-index="4" data-volume="0.35"></audio><!-- tercera -->
+      <audio id="sfx-26" class="clip" src="assets/sfx/pop.mp3" data-start="24.687" data-duration="0.720" data-track-index="5" data-volume="0.35"></audio><!-- pu -->
+      <audio id="sfx-27" class="clip" src="assets/sfx/pop.mp3" data-start="25.987" data-duration="0.720" data-track-index="3" data-volume="0.35"></audio><!-- ch -->
+      <audio id="sfx-28" class="clip" src="assets/sfx/notification.mp3" data-start="27.724" data-duration="2.455" data-track-index="4" data-volume="0.35"></audio><!-- ring -->
+      <audio id="sfx-29" class="clip" src="assets/sfx/whoosh.mp3" data-start="28.756" data-duration="0.575" data-track-index="5" data-volume="0.35"></audio><!-- out -->
+      <audio id="sfx-30" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="29.181" data-duration="2.116" data-track-index="3" data-volume="0.4"></audio><!-- ronda3 -->
+      <audio id="sfx-31" class="clip" src="assets/sfx/whoosh.mp3" data-start="30.276" data-duration="0.575" data-track-index="4" data-volume="0.35"></audio><!-- src -->
+      <audio id="sfx-32" class="clip" src="assets/sfx/pop.mp3" data-start="31.457" data-duration="0.720" data-track-index="5" data-volume="0.35"></audio><!-- am -->
+      <audio id="sfx-33" class="clip" src="assets/sfx/pop.mp3" data-start="32.187" data-duration="0.720" data-track-index="3" data-volume="0.35"></audio><!-- ch -->
+      <audio id="sfx-34" class="clip" src="assets/sfx/pop.mp3" data-start="32.827" data-duration="0.720" data-track-index="4" data-volume="0.35"></audio><!-- cz -->
+      <audio id="sfx-35" class="clip" src="assets/sfx/pop.mp3" data-start="33.547" data-duration="0.720" data-track-index="5" data-volume="0.35"></audio><!-- pu -->
+      <audio id="sfx-36" class="clip" src="assets/sfx/chime-high.mp3" data-start="34.568" data-duration="2.273" data-track-index="3" data-volume="0.35"></audio><!-- top4 -->
+      <audio id="sfx-37" class="clip" src="assets/sfx/whoosh.mp3" data-start="37.456" data-duration="0.575" data-track-index="4" data-volume="0.35"></audio><!-- out -->
+      <audio id="sfx-38" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="37.931" data-duration="2.116" data-track-index="5" data-volume="0.4"></audio><!-- question -->
+      <audio id="sfx-39" class="clip" src="assets/sfx/whoosh.mp3" data-start="40.576" data-duration="0.575" data-track-index="3" data-volume="0.35"></audio><!-- trofeos -->
+      <audio id="sfx-40" class="clip" src="assets/sfx/pop-high.mp3" data-start="41.153" data-duration="0.627" data-track-index="4" data-volume="0.35"></audio><!-- vs -->
+      <audio id="sfx-41" class="clip" src="assets/sfx/whoosh.mp3" data-start="41.526" data-duration="0.575" data-track-index="5" data-volume="0.35"></audio><!-- gente -->
+      <audio id="sfx-42" class="clip" src="assets/sfx/whoosh-low.mp3" data-start="42.642" data-duration="0.731" data-track-index="3" data-volume="0.35"></audio><!-- row -->
+      <audio id="sfx-43" class="clip" src="assets/sfx/pop.mp3" data-start="44.037" data-duration="0.720" data-track-index="4" data-volume="0.35"></audio><!-- pumas -->
+      <audio id="sfx-44" class="clip" src="assets/sfx/error.mp3" data-start="44.702" data-duration="1.620" data-track-index="5" data-volume="0.5"></audio><!-- pumas out -->
+      <audio id="sfx-45" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="46.411" data-duration="2.116" data-track-index="3" data-volume="0.4"></audio><!-- toluca -->
+      <audio id="sfx-46" class="clip" src="assets/sfx/sparkle.mp3" data-start="46.483" data-duration="1.802" data-track-index="4" data-volume="0.35"></audio><!-- tag -->
+      <audio id="sfx-47" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="47.031" data-duration="2.116" data-track-index="5" data-volume="0.4"></audio><!-- ojo -->
+      <audio id="sfx-48" class="clip" src="assets/sfx/whoosh.mp3" data-start="47.926" data-duration="0.575" data-track-index="3" data-volume="0.35"></audio><!-- mes -->
+      <audio id="sfx-49" class="clip" src="assets/sfx/pop.mp3" data-start="48.617" data-duration="0.720" data-track-index="4" data-volume="0.35"></audio><!-- ch -->
+      <audio id="sfx-50" class="clip" src="assets/sfx/pop.mp3" data-start="49.337" data-duration="0.720" data-track-index="5" data-volume="0.35"></audio><!-- to -->
+      <audio id="sfx-51" class="clip" src="assets/sfx/pop.mp3" data-start="49.937" data-duration="0.720" data-track-index="3" data-volume="0.35"></audio><!-- cz -->
+      <audio id="sfx-52" class="clip" src="assets/sfx/chime-high.mp3" data-start="51.088" data-duration="2.273" data-track-index="4" data-volume="0.35"></audio><!-- 13? -->
+      <audio id="sfx-53" class="clip" src="assets/sfx/whoosh.mp3" data-start="54.326" data-duration="0.575" data-track-index="5" data-volume="0.35"></audio><!-- toluca -->
+      <audio id="sfx-54" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="54.881" data-duration="2.116" data-track-index="3" data-volume="0.4"></audio><!-- vs -->
+      <audio id="sfx-55" class="clip" src="assets/sfx/whoosh.mp3" data-start="55.026" data-duration="0.575" data-track-index="4" data-volume="0.35"></audio><!-- pumas -->
+      <audio id="sfx-56" class="clip" src="assets/sfx/notification.mp3" data-start="55.924" data-duration="2.455" data-track-index="5" data-volume="0.35"></audio><!-- comenta -->
+      <audio id="sfx-57" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="57.131" data-duration="2.116" data-track-index="3" data-volume="0.4"></audio><!-- title -->
+      <audio id="sfx-58" class="clip" src="assets/sfx/sparkle.mp3" data-start="57.233" data-duration="1.802" data-track-index="4" data-volume="0.35"></audio><!-- title -->
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

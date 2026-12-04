@@ -1,0 +1,68 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #lg-rows .rk:last-child .bar {
+      border: 3px solid #d4af37;
+    }
+    #lg-top4 {
+      top: 512px;
+      height: 378px;
+    }
+    #lg-out {
+      left: 640px;
+      top: 1086px;
+      font-size: 28px;
+      padding: 6px 18px;
+    }
+  </style>
+  <div id="root" data-composition-id="liga" data-width="1080" data-height="1920">
+    <div id="lg-clip" class="clip" data-start="0" data-duration="12.7" data-track-index="0" data-layout-allow-overlap data-layout-ignore>
+      <div id="lg-stage" class="stage">
+        <div class="arena"><div class="spot s1"></div><div class="spot s2"></div><div class="dust"></div></div>
+        <div id="lg-round" class="round">RONDA 1 · TÍTULOS DE LIGA</div>
+        <div id="lg-rows"></div>
+        <div id="lg-top4" class="top4"><span>TOP 4</span></div>
+        <div id="lg-out" class="tag red">Fuera del top 4</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var P = document.getElementById("lg-rows");
+      var Y = [520, 612, 704, 796, 888, 980, 1072];
+      S.row(P, "lg-am", "america", "#ffd23f", Y[0]);
+      S.row(P, "lg-ch", "chivas", "repeating-linear-gradient(90deg,#d6001c 0 30px,#ffffff 30px 50px)", Y[1]);
+      S.row(P, "lg-to", "toluca", "#c8102e", Y[2]);
+      S.row(P, "lg-cz", "cruzazul", "#1650c4", Y[3]);
+      S.row(P, "lg-ti", "tigres", "#f7a800", Y[4]);
+      S.row(P, "lg-le", "leon", "#0d8a3b", Y[5]);
+      S.row(P, "lg-pu", "pumas", "#0b2a5b", Y[4]);
+
+      var tl = gsap.timeline({ paused: true });
+      S.inP(tl, "#lg-stage");
+      S.sway(tl, "#lg-stage", 12.7);
+      tl.fromTo(["#lg-round", "#lg-top4", "#lg-out"], { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+      // "empecemos por los títulos de liga"
+      S.slam(tl, "#lg-round", 0.2);
+      // each number lands on the word
+      S.grow(tl, "#lg-am", 16, 16, 3.45);
+      S.grow(tl, "#lg-ch", 12, 16, 4.1);
+      S.grow(tl, "#lg-to", 12, 16, 5.1);
+      S.grow(tl, "#lg-cz", 10, 16, 7.3);
+      S.grow(tl, "#lg-pu", 7, 16, 9.3);
+      // "…por debajo de Tigres y León, que tienen ocho": Pumas is pushed down two places
+      tl.to("#lg-pu", { y: Y[6] - Y[4], duration: 0.45, ease: "power3.inOut" }, 10.6);
+      S.grow(tl, "#lg-ti", 8, 16, 10.9);
+      S.grow(tl, "#lg-le", 8, 16, 11.4);
+      // the top-4 frame closes over the first four rows
+      tl.fromTo("#lg-top4", { opacity: 0, scale: 1.1 }, { opacity: 1, scale: 1, duration: 0.25, ease: "power3.out" }, 11.75);
+      S.slam(tl, "#lg-out", 11.9);
+      S.outP(tl, "#lg-stage", 12.48);
+      window.__timelines["liga"] = tl;
+    })();
+  </script>
+</template>

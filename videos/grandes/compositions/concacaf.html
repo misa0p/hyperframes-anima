@@ -1,0 +1,70 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #cc-pu .bar {
+      border: 3px solid #d4af37;
+    }
+    #cc-2026 {
+      left: 480px;
+      top: 722px;
+      font-size: 26px;
+      padding: 6px 16px;
+    }
+    #cc-ring {
+      position: absolute;
+      left: 80px;
+      top: 788px;
+      width: 900px;
+      height: 100px;
+      border-radius: 18px;
+      border: 5px solid #ffc928;
+      box-shadow: 0 0 30px rgba(255, 201, 40, 0.5);
+    }
+  </style>
+  <div id="root" data-composition-id="concacaf" data-width="1080" data-height="1920">
+    <div id="cc-clip" class="clip" data-start="0" data-duration="11.1" data-track-index="0" data-layout-allow-overlap data-layout-ignore>
+      <div id="cc-stage" class="stage">
+        <div class="arena"><div class="spot s1"></div><div class="spot s2"></div><div class="dust"></div></div>
+        <div id="cc-round" class="round">RONDA 2 · CONCACAF</div>
+        <div id="cc-rows"></div>
+        <div id="cc-2026" class="tag">La tercera · 2026</div>
+        <div id="cc-ring"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var P = document.getElementById("cc-rows");
+      S.row(P, "cc-am", "america", "#ffd23f", 520);
+      S.row(P, "cc-cz", "cruzazul", "#1650c4", 612);
+      S.row(P, "cc-to", "toluca", "#c8102e", 704);
+      S.row(P, "cc-pu", "pumas", "#0b2a5b", 796);
+      S.row(P, "cc-ch", "chivas", "repeating-linear-gradient(90deg,#d6001c 0 30px,#ffffff 30px 50px)", 888);
+
+      var tl = gsap.timeline({ paused: true });
+      S.inP(tl, "#cc-stage");
+      S.sway(tl, "#cc-stage", 11.1);
+      tl.fromTo(["#cc-round", "#cc-2026", "#cc-ring"], { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+      // "en Concacaf…"
+      S.slam(tl, "#cc-round", 0.1);
+      // "América y Cruz Azul tienen siete cada uno"
+      S.grow(tl, "#cc-am", 7, 7, 0.95);
+      S.grow(tl, "#cc-cz", 7, 7, 1.5);
+      tl.fromTo(["#cc-am .v", "#cc-cz .v"], { scale: 1 }, { scale: 1.25, duration: 0.15, ease: "power2.out", yoyo: true, repeat: 1, immediateRender: false }, 2.45);
+      // "Toluca acaba de ganar su tercera"
+      S.grow(tl, "#cc-to", 3, 7, 3.6);
+      S.slam(tl, "#cc-2026", 4.9);
+      // "Pumas tiene tres. Chivas, dos."
+      S.grow(tl, "#cc-pu", 3, 7, 6.75);
+      S.grow(tl, "#cc-ch", 2, 7, 8.05);
+      // "pero hay un número donde Pumas sí aparece"
+      tl.fromTo("#cc-ring", { opacity: 0, scale: 1.15 }, { opacity: 1, scale: 1, duration: 0.25, ease: "power3.out" }, 9.9);
+      S.outP(tl, "#cc-stage", 10.88);
+      window.__timelines["concacaf"] = tl;
+    })();
+  </script>
+</template>

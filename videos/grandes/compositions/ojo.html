@@ -1,0 +1,103 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #oj-ojo {
+      left: 340px;
+      top: 520px;
+      font-size: 64px;
+      padding: 10px 40px;
+    }
+    #oj-mes {
+      left: 160px;
+      top: 650px;
+      font-size: 32px;
+    }
+    .oj-card {
+      position: absolute;
+      top: 780px;
+      width: 230px;
+      height: 320px;
+      border-radius: 22px;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.03));
+      border: 3px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55);
+    }
+    .oj-card .c {
+      position: absolute;
+      left: 40px;
+      top: 26px;
+      width: 150px;
+      height: 150px;
+    }
+    .oj-card .c img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.8));
+    }
+    .oj-card .n {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 190px;
+      text-align: center;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 80px;
+      line-height: 1;
+      color: #ffffff;
+    }
+    .oj-card .n2 {
+      color: #ffc928;
+      text-shadow: 0 0 24px rgba(255, 201, 40, 0.7);
+    }
+  </style>
+  <div id="root" data-composition-id="ojo" data-width="1080" data-height="1920">
+    <div id="oj-clip" class="clip" data-start="0" data-duration="5.4" data-track-index="0" data-layout-allow-overlap data-layout-ignore>
+      <div id="oj-stage" class="stage">
+        <div class="arena"><div class="spot s1"></div><div class="spot s2"></div><div class="dust"></div></div>
+        <div id="oj-ojo" class="tag red">¡OJO!</div>
+        <div id="oj-mes" class="tag dark">Este mes · Final del Apertura 2026</div>
+        <div id="oj-1" class="oj-card" style="left: 120px">
+          <div class="c"><img src="assets/escudos/chivas.svg" alt="Chivas" /></div>
+          <div class="n n1">12</div>
+          <div class="n n2">13?</div>
+        </div>
+        <div id="oj-2" class="oj-card" style="left: 375px">
+          <div class="c"><img src="assets/escudos/toluca.svg" alt="Toluca" /></div>
+          <div class="n n1">12</div>
+          <div class="n n2">13?</div>
+        </div>
+        <div id="oj-3" class="oj-card" style="left: 630px">
+          <div class="c"><img src="assets/escudos/cruzazul.svg" alt="Cruz Azul" /></div>
+          <div class="n n1">10</div>
+          <div class="n n2">11?</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      S.inP(tl, "#oj-stage");
+      S.sway(tl, "#oj-stage", 5.4);
+      tl.fromTo(["#oj-ojo", "#oj-mes", ".oj-card", ".oj-card .n2"], { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+      // "y ojo…"
+      S.slam(tl, "#oj-ojo", 0.05);
+      // "…porque este mes…"
+      S.slide(tl, "#oj-mes", 1.05, 300);
+      // "…Chivas, Toluca o Cruz Azul…"
+      S.pop(tl, "#oj-1", 1.68);
+      S.pop(tl, "#oj-2", 2.4);
+      S.pop(tl, "#oj-3", 3.0);
+      // "…pueden sumar uno más": each number flips up by one
+      tl.to(".oj-card .n1", { opacity: 0, y: -40, duration: 0.2, ease: "power2.in", stagger: 0.12 }, 4.3);
+      tl.fromTo(".oj-card .n2", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.25, ease: "back.out(2)", stagger: 0.12, immediateRender: false }, 4.42);
+      S.outP(tl, "#oj-stage", 5.18);
+      window.__timelines["ojo"] = tl;
+    })();
+  </script>
+</template>
