@@ -1,0 +1,134 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #fa-q {
+      left: 90px;
+      top: 520px;
+      width: 900px;
+      font-size: 110px;
+    }
+    #fa-q span {
+      color: #20e3ff;
+    }
+    .fa-c {
+      position: absolute;
+      width: 130px;
+      height: 130px;
+    }
+    .fa-c img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.8)) drop-shadow(0 10px 18px rgba(0, 0, 0, 0.6));
+    }
+    .fa-l {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.28);
+    }
+    #fa-final {
+      left: 400px;
+      top: 880px;
+      width: 280px;
+      height: 150px;
+    }
+    #fa-final div {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 46px;
+      text-align: center;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 52px;
+      color: #ffcc33;
+    }
+    .fa-v {
+      font-size: 24px;
+      padding: 6px 14px;
+    }
+    #fa-lig {
+      left: 150px;
+      top: 1225px;
+    }
+    #fa-ball {
+      position: absolute;
+      left: 490px;
+      top: 700px;
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #ffffff 0%, #dfe6f2 45%, #8a96ad 100%);
+      border: 4px solid #111111;
+    }
+    #fa-flash {
+      position: absolute;
+      inset: 0;
+      background: #ffffff;
+    }
+  </style>
+  <div id="root" data-composition-id="favorito" data-width="1080" data-height="1920">
+    <div id="fa-clip" class="clip" data-start="0" data-duration="9.35" data-track-index="0" data-layout-allow-overlap data-layout-ignore>
+      <div id="fa-stage" class="stage">
+        <div class="tv"><div class="grid"></div><div class="stripes"></div><div class="glow"></div></div>
+        <div class="bug">CAMINO A LA FINAL <b>●</b></div>
+        <div id="fa-q" class="big">¿<span>FAVORITO</span>?</div>
+        <div id="fa-br">
+          <!-- left semifinal: Chivas (top) vs Monterrey (bottom) -->
+          <div class="fa-l" id="fa-l1" style="left: 250px; top: 773px; width: 70px; height: 6px"></div>
+          <div class="fa-l" id="fa-l1v" style="left: 314px; top: 773px; width: 6px; height: 182px"></div>
+          <div class="fa-l" style="left: 250px; top: 1123px; width: 70px; height: 6px"></div>
+          <div class="fa-l" style="left: 314px; top: 955px; width: 6px; height: 174px"></div>
+          <div class="fa-l" id="fa-l1h" style="left: 314px; top: 952px; width: 86px; height: 6px"></div>
+          <!-- right semifinal: Cruz Azul (top) vs Toluca (bottom) -->
+          <div class="fa-l" style="left: 700px; top: 773px; width: 60px; height: 6px"></div>
+          <div class="fa-l" style="left: 700px; top: 773px; width: 6px; height: 182px"></div>
+          <div class="fa-l" id="fa-l2" style="left: 700px; top: 1123px; width: 60px; height: 6px"></div>
+          <div class="fa-l" id="fa-l2v" style="left: 700px; top: 955px; width: 6px; height: 174px"></div>
+          <div class="fa-l" id="fa-l2h" style="left: 680px; top: 952px; width: 26px; height: 6px"></div>
+          <div id="fa-chi" class="fa-c" style="left: 120px; top: 710px"><img src="assets/escudos/chivas.svg" alt="Chivas" /></div>
+          <div class="fa-c" style="left: 120px; top: 1060px"><img src="assets/escudos/monterrey.svg" alt="Monterrey" /></div>
+          <div class="fa-c" style="left: 760px; top: 710px"><img src="assets/escudos/cruzazul.svg" alt="Cruz Azul" /></div>
+          <div id="fa-tol" class="fa-c" style="left: 760px; top: 1060px"><img src="assets/escudos/toluca.svg" alt="Toluca" /></div>
+          <div id="fa-final" class="glass"><div>FINAL</div><div class="shine"></div></div>
+          <div id="fa-v1" class="tag green fa-v" style="left: 120px; top: 850px">Ventaja</div>
+          <div id="fa-v2" class="tag green fa-v" style="left: 760px; top: 1200px">Ventaja</div>
+        </div>
+        <div id="fa-lig" class="tag red">Pero en Liguilla…</div>
+        <div id="fa-ball"></div>
+        <div id="fa-flash"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      var hot = ["#fa-l1", "#fa-l1v", "#fa-l1h", "#fa-l2", "#fa-l2v", "#fa-l2h"];
+      S.wipeIn(tl, "#fa-stage");
+      S.drift(tl, "#fa-stage", 9.35);
+      tl.fromTo(["#fa-q", "#fa-br", "#fa-v1", "#fa-v2", "#fa-lig", "#fa-ball", "#fa-flash"], { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+      // "entonces… ¿quién es el favorito?"
+      S.slam(tl, "#fa-q", 1.45);
+      // "en los números…"
+      tl.fromTo("#fa-br", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 2.85);
+      S.shine(tl, "#fa-final", 3.2);
+      // "…Chivas y Toluca tienen ventaja": their paths to the final light up
+      tl.to(hot, { backgroundColor: "#2bff88", boxShadow: "0 0 16px #2bff88", duration: 0.3, ease: "power2.out" }, 4.9);
+      S.slam(tl, "#fa-v1", 4.9);
+      S.slam(tl, "#fa-v2", 5.05);
+      tl.fromTo(["#fa-chi", "#fa-tol"], { scale: 1 }, { scale: 1.15, duration: 0.2, ease: "power2.out", yoyo: true, repeat: 1 }, 4.9);
+      // "pero en Liguilla, la ventaja dura…"
+      S.slide(tl, "#fa-lig", 6.0, 400);
+      // "…hasta que cae el primer gol": the ball drops, flash, and the advantage is gone
+      tl.fromTo("#fa-ball", { opacity: 1, y: -700, rotation: 0 }, { opacity: 1, y: 200, rotation: 360, duration: 0.45, ease: "power2.in", immediateRender: false }, 8.05);
+      tl.fromTo("#fa-flash", { opacity: 0.6 }, { opacity: 0, duration: 0.35, ease: "power2.out", immediateRender: false }, 8.5);
+      tl.to(hot, { backgroundColor: "rgba(255,255,255,0.28)", boxShadow: "0 0 0px rgba(0,0,0,0)", duration: 0.05, ease: "none" }, 8.5);
+      tl.to(["#fa-v1", "#fa-v2", "#fa-ball"], { opacity: 0, duration: 0.05, ease: "none" }, 8.5);
+      S.shake(tl, "#fa-br", 8.5);
+      S.wipeOut(tl, "#fa-stage", 9.1);
+      window.__timelines["favorito"] = tl;
+    })();
+  </script>
+</template>

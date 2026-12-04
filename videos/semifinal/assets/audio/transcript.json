@@ -1,0 +1,992 @@
+[
+  {
+    "text": "Chivas",
+    "start": 0.05,
+    "end": 0.36,
+    "id": "w0"
+  },
+  {
+    "text": "puede",
+    "start": 0.55,
+    "end": 0.9,
+    "id": "w1"
+  },
+  {
+    "text": "llegar",
+    "start": 0.9,
+    "end": 1.4,
+    "id": "w2"
+  },
+  {
+    "text": "a",
+    "start": 1.4,
+    "end": 1.48,
+    "id": "w3"
+  },
+  {
+    "text": "la",
+    "start": 1.48,
+    "end": 1.64,
+    "id": "w4"
+  },
+  {
+    "text": "final",
+    "start": 1.64,
+    "end": 2.03,
+    "id": "w5"
+  },
+  {
+    "text": "sin",
+    "start": 2.07,
+    "end": 2.3,
+    "id": "w6"
+  },
+  {
+    "text": "ganar",
+    "start": 2.3,
+    "end": 2.65,
+    "id": "w7"
+  },
+  {
+    "text": "un",
+    "start": 2.82,
+    "end": 2.94,
+    "id": "w8"
+  },
+  {
+    "text": "solo",
+    "start": 2.94,
+    "end": 3.31,
+    "id": "w9"
+  },
+  {
+    "text": "partido",
+    "start": 3.31,
+    "end": 3.97,
+    "id": "w10"
+  },
+  {
+    "text": "de",
+    "start": 3.97,
+    "end": 4.15,
+    "id": "w11"
+  },
+  {
+    "text": "semifinales.",
+    "start": 4.15,
+    "end": 5.37,
+    "id": "w12"
+  },
+  {
+    "text": "Empató",
+    "start": 5.37,
+    "end": 5.68,
+    "id": "w13"
+  },
+  {
+    "text": "0-0",
+    "start": 5.68,
+    "end": 6.4,
+    "id": "w14"
+  },
+  {
+    "text": "en",
+    "start": 6.45,
+    "end": 6.52,
+    "id": "w15"
+  },
+  {
+    "text": "Monterrey,",
+    "start": 6.53,
+    "end": 7.23,
+    "id": "w16"
+  },
+  {
+    "text": "y",
+    "start": 7.23,
+    "end": 7.28,
+    "id": "w17"
+  },
+  {
+    "text": "como",
+    "start": 7.28,
+    "end": 7.55,
+    "id": "w18"
+  },
+  {
+    "text": "terminó",
+    "start": 7.55,
+    "end": 8,
+    "id": "w19"
+  },
+  {
+    "text": "primero,",
+    "start": 8,
+    "end": 8.59,
+    "id": "w20"
+  },
+  {
+    "text": "el",
+    "start": 8.59,
+    "end": 8.72,
+    "id": "w21"
+  },
+  {
+    "text": "domingo",
+    "start": 8.72,
+    "end": 9.05,
+    "id": "w22"
+  },
+  {
+    "text": "en",
+    "start": 9.22,
+    "end": 9.3,
+    "id": "w23"
+  },
+  {
+    "text": "el",
+    "start": 9.3,
+    "end": 9.43,
+    "id": "w24"
+  },
+  {
+    "text": "Acron",
+    "start": 9.43,
+    "end": 9.75,
+    "id": "w25"
+  },
+  {
+    "text": "le",
+    "start": 9.75,
+    "end": 9.82,
+    "id": "w26"
+  },
+  {
+    "text": "basta",
+    "start": 9.9,
+    "end": 10.21,
+    "id": "w27"
+  },
+  {
+    "text": "con",
+    "start": 10.21,
+    "end": 10.4,
+    "id": "w28"
+  },
+  {
+    "text": "otro",
+    "start": 10.4,
+    "end": 10.65,
+    "id": "w29"
+  },
+  {
+    "text": "empate.",
+    "start": 10.75,
+    "end": 11.82,
+    "id": "w30"
+  },
+  {
+    "text": "Rayados",
+    "start": 11.89,
+    "end": 12.48,
+    "id": "w31"
+  },
+  {
+    "text": "está",
+    "start": 12.48,
+    "end": 12.85,
+    "id": "w32"
+  },
+  {
+    "text": "obligado",
+    "start": 12.85,
+    "end": 13.54,
+    "id": "w33"
+  },
+  {
+    "text": "a",
+    "start": 13.54,
+    "end": 13.78,
+    "id": "w34"
+  },
+  {
+    "text": "ganar.",
+    "start": 13.78,
+    "end": 14.44,
+    "id": "w35"
+  },
+  {
+    "text": "Del",
+    "start": 14.44,
+    "end": 14.49,
+    "id": "w36"
+  },
+  {
+    "text": "otro",
+    "start": 14.66,
+    "end": 14.84,
+    "id": "w37"
+  },
+  {
+    "text": "lado,",
+    "start": 14.84,
+    "end": 15.18,
+    "id": "w38"
+  },
+  {
+    "text": "el",
+    "start": 15.18,
+    "end": 15.26,
+    "id": "w39"
+  },
+  {
+    "text": "campeón",
+    "start": 15.34,
+    "end": 15.69,
+    "id": "w40"
+  },
+  {
+    "text": "está",
+    "start": 15.69,
+    "end": 15.84,
+    "id": "w41"
+  },
+  {
+    "text": "contra",
+    "start": 15.94,
+    "end": 16.32,
+    "id": "w42"
+  },
+  {
+    "text": "las",
+    "start": 16.37,
+    "end": 16.55,
+    "id": "w43"
+  },
+  {
+    "text": "cuerdas.",
+    "start": 16.55,
+    "end": 17.31,
+    "id": "w44"
+  },
+  {
+    "text": "Toluca",
+    "start": 17.31,
+    "end": 17.77,
+    "id": "w45"
+  },
+  {
+    "text": "le",
+    "start": 17.77,
+    "end": 17.92,
+    "id": "w46"
+  },
+  {
+    "text": "ganó",
+    "start": 17.92,
+    "end": 18.22,
+    "id": "w47"
+  },
+  {
+    "text": "2-1",
+    "start": 18.28,
+    "end": 18.75,
+    "id": "w48"
+  },
+  {
+    "text": "a",
+    "start": 18.75,
+    "end": 18.82,
+    "id": "w49"
+  },
+  {
+    "text": "Cruz",
+    "start": 18.82,
+    "end": 18.97,
+    "id": "w50"
+  },
+  {
+    "text": "Azul",
+    "start": 19.14,
+    "end": 19.36,
+    "id": "w51"
+  },
+  {
+    "text": "en",
+    "start": 19.53,
+    "end": 19.58,
+    "id": "w52"
+  },
+  {
+    "text": "laida.",
+    "start": 19.58,
+    "end": 20.32,
+    "id": "w53"
+  },
+  {
+    "text": "El",
+    "start": 20.32,
+    "end": 20.45,
+    "id": "w54"
+  },
+  {
+    "text": "sábado,",
+    "start": 20.45,
+    "end": 20.96,
+    "id": "w55"
+  },
+  {
+    "text": "la",
+    "start": 20.96,
+    "end": 21.09,
+    "id": "w56"
+  },
+  {
+    "text": "máquina",
+    "start": 21.09,
+    "end": 21.61,
+    "id": "w57"
+  },
+  {
+    "text": "tiene",
+    "start": 21.61,
+    "end": 21.96,
+    "id": "w58"
+  },
+  {
+    "text": "que",
+    "start": 22.01,
+    "end": 22.19,
+    "id": "w59"
+  },
+  {
+    "text": "ganar",
+    "start": 22.19,
+    "end": 22.57,
+    "id": "w60"
+  },
+  {
+    "text": "por",
+    "start": 22.57,
+    "end": 22.8,
+    "id": "w61"
+  },
+  {
+    "text": "al",
+    "start": 22.8,
+    "end": 22.95,
+    "id": "w62"
+  },
+  {
+    "text": "menos",
+    "start": 22.95,
+    "end": 23.33,
+    "id": "w63"
+  },
+  {
+    "text": "un",
+    "start": 23.33,
+    "end": 23.48,
+    "id": "w64"
+  },
+  {
+    "text": "gol.",
+    "start": 23.48,
+    "end": 23.94,
+    "id": "w65"
+  },
+  {
+    "text": "Si",
+    "start": 23.94,
+    "end": 24.08,
+    "id": "w66"
+  },
+  {
+    "text": "empata,",
+    "start": 24.1,
+    "end": 24.61,
+    "id": "w67"
+  },
+  {
+    "text": "se",
+    "start": 24.78,
+    "end": 24.85,
+    "id": "w68"
+  },
+  {
+    "text": "despide",
+    "start": 24.85,
+    "end": 25.38,
+    "id": "w69"
+  },
+  {
+    "text": "el",
+    "start": 25.46,
+    "end": 25.54,
+    "id": "w70"
+  },
+  {
+    "text": "campeón.",
+    "start": 25.54,
+    "end": 26.4,
+    "id": "w71"
+  },
+  {
+    "text": "Yaquí",
+    "start": 26.45,
+    "end": 26.73,
+    "id": "w72"
+  },
+  {
+    "text": "viene",
+    "start": 26.73,
+    "end": 27.06,
+    "id": "w73"
+  },
+  {
+    "text": "lo",
+    "start": 27.06,
+    "end": 27.19,
+    "id": "w74"
+  },
+  {
+    "text": "interesante.",
+    "start": 27.19,
+    "end": 28.1,
+    "id": "w75"
+  },
+  {
+    "text": "Chivas",
+    "start": 28.12,
+    "end": 28.53,
+    "id": "w76"
+  },
+  {
+    "text": "y",
+    "start": 28.54,
+    "end": 28.59,
+    "id": "w77"
+  },
+  {
+    "text": "Toluca",
+    "start": 28.59,
+    "end": 28.99,
+    "id": "w78"
+  },
+  {
+    "text": "tienen",
+    "start": 28.99,
+    "end": 29.39,
+    "id": "w79"
+  },
+  {
+    "text": "12",
+    "start": 29.39,
+    "end": 29.79,
+    "id": "w80"
+  },
+  {
+    "text": "títulos",
+    "start": 29.79,
+    "end": 30.25,
+    "id": "w81"
+  },
+  {
+    "text": "cada",
+    "start": 30.25,
+    "end": 30.59,
+    "id": "w82"
+  },
+  {
+    "text": "uno.",
+    "start": 30.59,
+    "end": 31.15,
+    "id": "w83"
+  },
+  {
+    "text": "Si",
+    "start": 31.27,
+    "end": 31.44,
+    "id": "w84"
+  },
+  {
+    "text": "se",
+    "start": 31.44,
+    "end": 31.52,
+    "id": "w85"
+  },
+  {
+    "text": "enfrentan",
+    "start": 31.69,
+    "end": 31.88,
+    "id": "w86"
+  },
+  {
+    "text": "en",
+    "start": 31.93,
+    "end": 32.02,
+    "id": "w87"
+  },
+  {
+    "text": "la",
+    "start": 32.02,
+    "end": 32.16,
+    "id": "w88"
+  },
+  {
+    "text": "final,",
+    "start": 32.16,
+    "end": 32.65,
+    "id": "w89"
+  },
+  {
+    "text": "el",
+    "start": 32.65,
+    "end": 32.79,
+    "id": "w90"
+  },
+  {
+    "text": "que",
+    "start": 32.79,
+    "end": 33,
+    "id": "w91"
+  },
+  {
+    "text": "gane",
+    "start": 33,
+    "end": 33.28,
+    "id": "w92"
+  },
+  {
+    "text": "rompe",
+    "start": 33.28,
+    "end": 33.6,
+    "id": "w93"
+  },
+  {
+    "text": "el",
+    "start": 33.6,
+    "end": 33.84,
+    "id": "w94"
+  },
+  {
+    "text": "empate",
+    "start": 33.84,
+    "end": 34.19,
+    "id": "w95"
+  },
+  {
+    "text": "y",
+    "start": 34.19,
+    "end": 34.26,
+    "id": "w96"
+  },
+  {
+    "text": "se",
+    "start": 34.26,
+    "end": 34.4,
+    "id": "w97"
+  },
+  {
+    "text": "queda",
+    "start": 34.4,
+    "end": 34.75,
+    "id": "w98"
+  },
+  {
+    "text": "solo",
+    "start": 34.75,
+    "end": 34.92,
+    "id": "w99"
+  },
+  {
+    "text": "como",
+    "start": 35.09,
+    "end": 35.3,
+    "id": "w100"
+  },
+  {
+    "text": "el",
+    "start": 35.38,
+    "end": 35.45,
+    "id": "w101"
+  },
+  {
+    "text": "segundo",
+    "start": 35.45,
+    "end": 35.88,
+    "id": "w102"
+  },
+  {
+    "text": "más",
+    "start": 35.98,
+    "end": 36.13,
+    "id": "w103"
+  },
+  {
+    "text": "ganador",
+    "start": 36.23,
+    "end": 36.6,
+    "id": "w104"
+  },
+  {
+    "text": "de",
+    "start": 36.77,
+    "end": 36.87,
+    "id": "w105"
+  },
+  {
+    "text": "México.",
+    "start": 36.87,
+    "end": 37.55,
+    "id": "w106"
+  },
+  {
+    "text": "Si",
+    "start": 37.55,
+    "end": 37.7,
+    "id": "w107"
+  },
+  {
+    "text": "gana",
+    "start": 37.7,
+    "end": 37.92,
+    "id": "w108"
+  },
+  {
+    "text": "Cruz",
+    "start": 38.02,
+    "end": 38.29,
+    "id": "w109"
+  },
+  {
+    "text": "Azul,",
+    "start": 38.29,
+    "end": 38.74,
+    "id": "w110"
+  },
+  {
+    "text": "sería",
+    "start": 38.79,
+    "end": 39.12,
+    "id": "w111"
+  },
+  {
+    "text": "bicampeón",
+    "start": 39.12,
+    "end": 39.76,
+    "id": "w112"
+  },
+  {
+    "text": "y",
+    "start": 39.76,
+    "end": 39.93,
+    "id": "w113"
+  },
+  {
+    "text": "llegaría",
+    "start": 39.93,
+    "end": 40.56,
+    "id": "w114"
+  },
+  {
+    "text": "a",
+    "start": 40.56,
+    "end": 40.66,
+    "id": "w115"
+  },
+  {
+    "text": "11.",
+    "start": 40.66,
+    "end": 41.47,
+    "id": "w116"
+  },
+  {
+    "text": "Si",
+    "start": 41.59,
+    "end": 41.75,
+    "id": "w117"
+  },
+  {
+    "text": "gana",
+    "start": 41.75,
+    "end": 41.97,
+    "id": "w118"
+  },
+  {
+    "text": "Monterrey,",
+    "start": 42.01,
+    "end": 42.59,
+    "id": "w119"
+  },
+  {
+    "text": "rompería",
+    "start": 42.63,
+    "end": 43.08,
+    "id": "w120"
+  },
+  {
+    "text": "una",
+    "start": 43.13,
+    "end": 43.32,
+    "id": "w121"
+  },
+  {
+    "text": "sequía",
+    "start": 43.32,
+    "end": 43.81,
+    "id": "w122"
+  },
+  {
+    "text": "que",
+    "start": 43.81,
+    "end": 44.05,
+    "id": "w123"
+  },
+  {
+    "text": "viene",
+    "start": 44.05,
+    "end": 44.46,
+    "id": "w124"
+  },
+  {
+    "text": "desde",
+    "start": 44.46,
+    "end": 44.78,
+    "id": "w125"
+  },
+  {
+    "text": "2019.",
+    "start": 45.08,
+    "end": 46.1,
+    "id": "w126"
+  },
+  {
+    "text": "Y",
+    "start": 46.1,
+    "end": 46.13,
+    "id": "w127"
+  },
+  {
+    "text": "Chivas",
+    "start": 46.29,
+    "end": 46.67,
+    "id": "w128"
+  },
+  {
+    "text": "no",
+    "start": 46.67,
+    "end": 46.83,
+    "id": "w129"
+  },
+  {
+    "text": "es",
+    "start": 46.83,
+    "end": 46.99,
+    "id": "w130"
+  },
+  {
+    "text": "campeón",
+    "start": 46.99,
+    "end": 47.56,
+    "id": "w131"
+  },
+  {
+    "text": "desde",
+    "start": 47.56,
+    "end": 47.81,
+    "id": "w132"
+  },
+  {
+    "text": "2017.",
+    "start": 48.37,
+    "end": 49.24,
+    "id": "w133"
+  },
+  {
+    "text": "Entonces,¿quién",
+    "start": 49.37,
+    "end": 50.71,
+    "id": "w134"
+  },
+  {
+    "text": "es",
+    "start": 50.71,
+    "end": 50.88,
+    "id": "w135"
+  },
+  {
+    "text": "el",
+    "start": 50.88,
+    "end": 51.02,
+    "id": "w136"
+  },
+  {
+    "text": "favorito?",
+    "start": 51.28,
+    "end": 51.97,
+    "id": "w137"
+  },
+  {
+    "text": "En",
+    "start": 52.14,
+    "end": 52.2,
+    "id": "w138"
+  },
+  {
+    "text": "los",
+    "start": 52.2,
+    "end": 52.37,
+    "id": "w139"
+  },
+  {
+    "text": "números,",
+    "start": 52.53,
+    "end": 52.92,
+    "id": "w140"
+  },
+  {
+    "text": "Chivas",
+    "start": 52.92,
+    "end": 53.28,
+    "id": "w141"
+  },
+  {
+    "text": "y",
+    "start": 53.28,
+    "end": 53.32,
+    "id": "w142"
+  },
+  {
+    "text": "Toluca",
+    "start": 53.42,
+    "end": 53.7,
+    "id": "w143"
+  },
+  {
+    "text": "tienen",
+    "start": 53.7,
+    "end": 54.04,
+    "id": "w144"
+  },
+  {
+    "text": "ventaja,",
+    "start": 54.13,
+    "end": 54.78,
+    "id": "w145"
+  },
+  {
+    "text": "pero",
+    "start": 54.78,
+    "end": 55.1,
+    "id": "w146"
+  },
+  {
+    "text": "en",
+    "start": 55.1,
+    "end": 55.26,
+    "id": "w147"
+  },
+  {
+    "text": "Liguilla,",
+    "start": 55.26,
+    "end": 56.03,
+    "id": "w148"
+  },
+  {
+    "text": "la",
+    "start": 56.04,
+    "end": 56.19,
+    "id": "w149"
+  },
+  {
+    "text": "ventaja",
+    "start": 56.22,
+    "end": 56.73,
+    "id": "w150"
+  },
+  {
+    "text": "dura",
+    "start": 56.9,
+    "end": 57.06,
+    "id": "w151"
+  },
+  {
+    "text": "hasta",
+    "start": 57.06,
+    "end": 57.45,
+    "id": "w152"
+  },
+  {
+    "text": "que",
+    "start": 57.45,
+    "end": 57.69,
+    "id": "w153"
+  },
+  {
+    "text": "cae",
+    "start": 57.69,
+    "end": 57.92,
+    "id": "w154"
+  },
+  {
+    "text": "el",
+    "start": 57.92,
+    "end": 58.08,
+    "id": "w155"
+  },
+  {
+    "text": "primer",
+    "start": 58.08,
+    "end": 58.64,
+    "id": "w156"
+  },
+  {
+    "text": "gol.¿Quiénes",
+    "start": 58.64,
+    "end": 59.68,
+    "id": "w157"
+  },
+  {
+    "text": "juegan",
+    "start": 59.87,
+    "end": 60.18,
+    "id": "w158"
+  },
+  {
+    "text": "la",
+    "start": 60.18,
+    "end": 60.3,
+    "id": "w159"
+  },
+  {
+    "text": "final?",
+    "start": 60.3,
+    "end": 60.8,
+    "id": "w160"
+  },
+  {
+    "text": "Comenta",
+    "start": 60.8,
+    "end": 61.05,
+    "id": "w161"
+  },
+  {
+    "text": "tus",
+    "start": 61.28,
+    "end": 61.43,
+    "id": "w162"
+  },
+  {
+    "text": "dos",
+    "start": 61.46,
+    "end": 61.62,
+    "id": "w163"
+  },
+  {
+    "text": "finalistas.",
+    "start": 61.62,
+    "end": 62.36,
+    "id": "w164"
+  }
+]

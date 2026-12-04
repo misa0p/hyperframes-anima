@@ -1,0 +1,114 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .es-row {
+      left: 120px;
+      width: 840px;
+      height: 190px;
+    }
+    .es-row .c {
+      position: absolute;
+      left: 24px;
+      top: 25px;
+      width: 140px;
+      height: 140px;
+    }
+    .es-row .c img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.8));
+    }
+    .es-row .k {
+      position: absolute;
+      left: 190px;
+      top: 26px;
+      font-family: "Inter", sans-serif;
+      font-weight: 900;
+      font-size: 26px;
+      letter-spacing: 0.12em;
+      color: #9fb4e0;
+    }
+    .es-row .tag {
+      left: 196px;
+      top: 80px;
+      font-size: 32px;
+    }
+    .es-row .num {
+      position: absolute;
+      right: 30px;
+      top: 30px;
+      text-align: right;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 76px;
+      line-height: 1;
+      color: #ffffff;
+    }
+    .es-row .num small {
+      display: block;
+      font-family: "Inter", sans-serif;
+      font-weight: 900;
+      font-size: 22px;
+      letter-spacing: 0.12em;
+      color: #9fb4e0;
+    }
+  </style>
+  <div id="root" data-composition-id="escenarios" data-width="1080" data-height="1920">
+    <div id="es-clip" class="clip" data-start="0" data-duration="11.8" data-track-index="0" data-layout-allow-overlap data-layout-ignore>
+      <div id="es-stage" class="stage">
+        <div class="tv"><div class="grid"></div><div class="stripes"></div><div class="glow"></div></div>
+        <div class="bug">SI SALE CAMPEÓN… <b>●</b></div>
+        <div id="es-r1" class="glass es-row" style="top: 540px">
+          <div class="c"><img src="assets/escudos/cruzazul.svg" alt="Cruz Azul" /></div>
+          <div class="k">CRUZ AZUL</div>
+          <div class="tag gold" id="es-t1">Bicampeón</div>
+          <div class="num"><span id="es-n1">10</span><small>TÍTULOS</small></div>
+          <div class="shine"></div>
+        </div>
+        <div id="es-r2" class="glass es-row" style="top: 760px">
+          <div class="c"><img src="assets/escudos/monterrey.svg" alt="Monterrey" /></div>
+          <div class="k">MONTERREY</div>
+          <div class="tag red" id="es-t2">Rompe la sequía</div>
+          <div class="num" id="es-y2">2019<small>ÚLTIMO TÍTULO</small></div>
+          <div class="shine"></div>
+        </div>
+        <div id="es-r3" class="glass es-row" style="top: 980px">
+          <div class="c"><img src="assets/escudos/chivas.svg" alt="Chivas" /></div>
+          <div class="k">CHIVAS</div>
+          <div class="tag dark" id="es-t3">Sin título desde</div>
+          <div class="num" id="es-y3">2017<small>ÚLTIMO TÍTULO</small></div>
+          <div class="shine"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      S.wipeIn(tl, "#es-stage");
+      S.drift(tl, "#es-stage", 11.8);
+      tl.fromTo([".es-row", "#es-t1", "#es-t2", "#es-t3", "#es-y2", "#es-y3"], { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+      // "si gana Cruz Azul, sería bicampeón y llegaría a once"
+      S.slide(tl, "#es-r1", 0.25, -500);
+      S.slam(tl, "#es-t1", 1.7);
+      S.count(tl, document.getElementById("es-n1"), 10, 11, 3.25, 0.05);
+      tl.fromTo("#es-r1 .num", { scale: 1 }, { scale: 1.2, duration: 0.15, ease: "power2.out", yoyo: true, repeat: 1 }, 3.25);
+      S.shine(tl, "#es-r1", 3.3);
+      // "si gana Monterrey, rompería una sequía que viene desde 2019"
+      S.slide(tl, "#es-r2", 4.15, 500);
+      S.slam(tl, "#es-t2", 5.2);
+      S.slam(tl, "#es-y2", 7.6);
+      S.shine(tl, "#es-r2", 7.7);
+      // "y Chivas no es campeón desde 2017"
+      S.slide(tl, "#es-r3", 8.65, -500);
+      S.slam(tl, "#es-t3", 9.6);
+      S.slam(tl, "#es-y3", 10.9);
+      S.wipeOut(tl, "#es-stage", 11.55);
+      window.__timelines["escenarios"] = tl;
+    })();
+  </script>
+</template>

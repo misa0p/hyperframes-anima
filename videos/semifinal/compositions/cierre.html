@@ -1,0 +1,106 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .ci-slot {
+      top: 560px;
+      width: 300px;
+      height: 300px;
+    }
+    .ci-slot div {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 40px;
+      text-align: center;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 200px;
+      line-height: 1;
+      color: #20e3ff;
+      text-shadow: 0 0 40px rgba(32, 227, 255, 0.7);
+    }
+    #ci-vs {
+      position: absolute;
+      left: 485px;
+      top: 660px;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: #ff2d55;
+      border: 5px solid #ffffff;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 38px;
+      line-height: 100px;
+      text-align: center;
+      color: #ffffff;
+    }
+    .ci-c {
+      position: absolute;
+      top: 920px;
+      width: 140px;
+      height: 140px;
+    }
+    .ci-c img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.8)) drop-shadow(0 10px 18px rgba(0, 0, 0, 0.6));
+    }
+    #ci-title {
+      left: 90px;
+      top: 300px;
+      width: 900px;
+      font-size: 96px;
+    }
+    #ci-title span {
+      color: #20e3ff;
+    }
+    #ci-cta {
+      left: 330px;
+      top: 1130px;
+      font-size: 44px;
+    }
+  </style>
+  <div id="root" data-composition-id="cierre" data-width="1080" data-height="1920">
+    <div id="ci-clip" class="clip" data-start="0" data-duration="6.95" data-track-index="0" data-layout-allow-overlap data-layout-ignore>
+      <div id="ci-stage" class="stage">
+        <div class="tv"><div class="grid"></div><div class="stripes"></div><div class="glow"></div></div>
+        <div class="bug">TU PRONÓSTICO <b>●</b></div>
+        <div id="ci-s1" class="glass ci-slot" style="left: 150px"><div>?</div><div class="shine"></div></div>
+        <div id="ci-s2" class="glass ci-slot" style="left: 630px"><div>?</div><div class="shine"></div></div>
+        <div id="ci-vs">VS</div>
+        <div id="ci-c1" class="ci-c" style="left: 215px"><img src="assets/escudos/chivas.svg" alt="Chivas" /></div>
+        <div id="ci-c2" class="ci-c" style="left: 385px"><img src="assets/escudos/monterrey.svg" alt="Monterrey" /></div>
+        <div id="ci-c3" class="ci-c" style="left: 555px"><img src="assets/escudos/cruzazul.svg" alt="Cruz Azul" /></div>
+        <div id="ci-c4" class="ci-c" style="left: 725px"><img src="assets/escudos/toluca.svg" alt="Toluca" /></div>
+        <div id="ci-title" class="big">¿TUS 2 <span>FINALISTAS</span>?</div>
+        <div id="ci-cta" class="tag gold">Comenta abajo ↓</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      S.wipeIn(tl, "#ci-stage");
+      S.drift(tl, "#ci-stage", 6.95);
+      tl.fromTo([".ci-slot", "#ci-vs", ".ci-c", "#ci-title", "#ci-cta"], { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+      // "¿quiénes juegan la final?"
+      S.slide(tl, "#ci-s1", 0.25, -400);
+      S.slide(tl, "#ci-s2", 0.35, 400);
+      tl.fromTo("#ci-vs", { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.5)" }, 0.6);
+      // "comenta tus dos finalistas": the four crests come up as the options
+      tl.fromTo(".ci-c", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(2)", stagger: 0.12 }, 2.2);
+      S.shine(tl, "#ci-s1", 2.4);
+      S.shine(tl, "#ci-s2", 2.5);
+      // after the voice: the question stays on screen, the crests take turns
+      S.slam(tl, "#ci-title", 4.15);
+      S.slam(tl, "#ci-cta", 4.5);
+      tl.fromTo(".ci-c", { scale: 1 }, { scale: 1.15, duration: 0.18, ease: "power2.out", yoyo: true, repeat: 1, stagger: 0.25, immediateRender: false }, 4.9);
+      tl.fromTo("#ci-cta", { y: 0 }, { y: 12, duration: 0.35, ease: "sine.inOut", yoyo: true, repeat: 3, immediateRender: false }, 5.2);
+      window.__timelines["cierre"] = tl;
+    })();
+  </script>
+</template>

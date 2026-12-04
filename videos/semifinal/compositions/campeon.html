@@ -1,0 +1,112 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #cp-crest {
+      left: 375px;
+      top: 560px;
+      width: 330px;
+      height: 330px;
+    }
+    #cp-champ {
+      left: 250px;
+      top: 930px;
+    }
+    #cp-ropes {
+      left: 285px;
+      top: 1050px;
+    }
+    #cp-sb {
+      left: 120px;
+      top: 530px;
+    }
+    #cp-sb .lbl2 {
+      background: #ffcc33;
+    }
+    #cp-n1 {
+      left: 120px;
+      top: 880px;
+    }
+    #cp-n2 {
+      left: 120px;
+      top: 1060px;
+    }
+    #cp-out {
+      left: 130px;
+      top: 760px;
+      font-size: 64px;
+      padding: 20px 36px;
+    }
+  </style>
+  <div id="root" data-composition-id="campeon" data-width="1080" data-height="1920">
+    <div id="cp-clip" class="clip" data-start="0" data-duration="12" data-track-index="0" data-layout-allow-overlap data-layout-ignore>
+      <div id="cp-stage" class="stage">
+        <div id="cp-tv" class="tv"><div class="grid"></div><div class="stripes"></div><div class="glow"></div></div>
+        <div id="cp-tvr" class="tv red"><div class="grid"></div><div class="stripes"></div><div class="glow"></div></div>
+        <div class="bug">SEMIFINAL <b>●</b> IDA</div>
+        <div id="cp-crest" class="crest"><img src="assets/escudos/cruzazul.svg" alt="Cruz Azul" /></div>
+        <div id="cp-champ" class="tag gold">Campeón Clausura 2026</div>
+        <div id="cp-ropes" class="tag red">Contra las cuerdas</div>
+        <div id="cp-sb" class="glass sb">
+          <div class="lbl" id="cp-l1">IDA · ESTADIO NEMESIO DIEZ</div>
+          <div class="lbl lbl2" id="cp-l2">VUELTA · SÁBADO 21:00 · BANORTE</div>
+          <div class="c" style="left: 30px"><img src="assets/escudos/toluca.svg" alt="Toluca" /></div>
+          <div class="sc"><span id="cp-a">0</span>–<span id="cp-b">0</span></div>
+          <div class="c" id="cp-cz" style="left: 620px"><img src="assets/escudos/cruzazul.svg" alt="Cruz Azul" /></div>
+          <div class="shine"></div>
+        </div>
+        <div id="cp-n1" class="glass need">
+          <div class="c"><img src="assets/escudos/cruzazul.svg" alt="Cruz Azul" /></div>
+          <div class="t">Ganar por 1 o más</div>
+          <div class="track"><div class="fill" style="background: #20e3ff"></div></div>
+        </div>
+        <div id="cp-n2" class="glass need">
+          <div class="c"><img src="assets/escudos/toluca.svg" alt="Toluca" /></div>
+          <div class="t">Le basta empatar</div>
+          <div class="track"><div class="fill" style="background: #2bff88"></div></div>
+        </div>
+        <div id="cp-out" class="tag red">Se despide el campeón</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      S.wipeIn(tl, "#cp-stage");
+      S.drift(tl, "#cp-tv", 12);
+      S.drift(tl, "#cp-tvr", 12);
+      tl.fromTo(["#cp-tvr", "#cp-crest", "#cp-champ", "#cp-ropes", "#cp-sb", "#cp-l2", "#cp-n1", "#cp-n2", "#cp-out"], { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+      tl.fromTo(".need .fill", { scaleX: 0 }, { scaleX: 0, duration: 0.01 }, 0);
+      // "del otro lado, el campeón…"
+      S.slam(tl, "#cp-crest", 0.4);
+      S.slide(tl, "#cp-champ", 1.05, 300);
+      // "…está contra las cuerdas"
+      tl.to("#cp-tvr", { opacity: 1, duration: 0.3, ease: "none" }, 2.2);
+      S.shake(tl, "#cp-crest", 2.25);
+      S.slam(tl, "#cp-ropes", 2.25);
+      // "Toluca le ganó dos a uno a Cruz Azul en la ida"
+      tl.to(["#cp-crest", "#cp-champ", "#cp-ropes"], { opacity: 0, duration: 0.2, ease: "none" }, 2.85);
+      S.slam(tl, "#cp-sb", 3.0);
+      S.count(tl, document.getElementById("cp-a"), 0, 2, 3.95, 0.3);
+      S.count(tl, document.getElementById("cp-b"), 0, 1, 4.1, 0.2);
+      tl.fromTo("#cp-sb .sc", { scale: 1 }, { scale: 1.15, duration: 0.15, ease: "power2.out", yoyo: true, repeat: 1 }, 4.3);
+      // "el sábado…"
+      tl.to("#cp-l2", { opacity: 1, duration: 0.2, ease: "none" }, 6.1);
+      S.shine(tl, "#cp-sb", 6.1);
+      // "…la Máquina tiene que ganar por al menos un gol"
+      S.slide(tl, "#cp-n1", 7.0, -400);
+      tl.to("#cp-n1 .fill", { scaleX: 1, duration: 0.6, ease: "power2.out" }, 7.9);
+      // "si empata…"
+      S.slide(tl, "#cp-n2", 9.5, 400);
+      tl.to("#cp-n2 .fill", { scaleX: 0.5, duration: 0.5, ease: "power2.out" }, 9.7);
+      // "…se despide el campeón"
+      tl.to("#cp-cz img", { filter: "grayscale(1) brightness(0.6)", duration: 0.3, ease: "none" }, 10.5);
+      tl.fromTo("#cp-out", { opacity: 0, scale: 2, rotation: -14 }, { opacity: 1, scale: 1, rotation: -6, duration: 0.28, ease: "power4.out" }, 10.55);
+      S.wipeOut(tl, "#cp-stage", 11.75);
+      window.__timelines["campeon"] = tl;
+    })();
+  </script>
+</template>

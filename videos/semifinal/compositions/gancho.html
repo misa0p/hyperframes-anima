@@ -1,0 +1,88 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #ga-ring {
+      position: absolute;
+      left: 290px;
+      top: 500px;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      border: 6px solid rgba(32, 227, 255, 0.5);
+      box-shadow: 0 0 60px rgba(32, 227, 255, 0.45), inset 0 0 60px rgba(32, 227, 255, 0.25);
+    }
+    #ga-ring2 {
+      position: absolute;
+      left: 250px;
+      top: 460px;
+      width: 580px;
+      height: 580px;
+      border-radius: 50%;
+      border: 3px dashed rgba(255, 255, 255, 0.25);
+    }
+    #ga-crest {
+      left: 365px;
+      top: 575px;
+      width: 350px;
+      height: 350px;
+    }
+    #ga-final {
+      left: 395px;
+      top: 1010px;
+    }
+    #ga-sin {
+      left: 40px;
+      top: 1075px;
+      width: 1000px;
+      font-size: 124px;
+      white-space: nowrap;
+      color: #ffffff;
+    }
+    #ga-sin span {
+      color: #ff2d55;
+    }
+    #ga-zero {
+      left: 250px;
+      top: 1215px;
+      font-size: 34px;
+    }
+  </style>
+  <div id="root" data-composition-id="gancho" data-width="1080" data-height="1920">
+    <div id="ga-clip" class="clip" data-start="0" data-duration="5.3" data-track-index="0" data-layout-allow-overlap data-layout-ignore>
+      <div id="ga-stage" class="stage">
+        <div class="tv"><div class="grid"></div><div class="stripes"></div><div class="glow"></div></div>
+        <div class="bug">LIGUILLA <b>●</b> APERTURA 2026</div>
+        <div id="ga-ring2"></div>
+        <div id="ga-ring"></div>
+        <div id="ga-crest" class="crest"><img src="assets/escudos/chivas.svg" alt="Chivas" /></div>
+        <div id="ga-final" class="tag gold">A LA FINAL</div>
+        <div id="ga-sin" class="big">¿SIN <span>GANAR</span>?</div>
+        <div id="ga-zero" class="tag red">0 victorias en semifinales</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      S.drift(tl, "#ga-stage", 5.3);
+      // frame 0 already reads as the thumbnail: the crest inside a glowing ring
+      tl.fromTo("#ga-ring2", { rotation: 0 }, { rotation: 90, duration: 5.3, ease: "none" }, 0);
+      tl.fromTo("#ga-crest", { scale: 1 }, { scale: 1.06, duration: 1.5, ease: "sine.inOut" }, 0);
+      tl.fromTo(["#ga-final", "#ga-sin", "#ga-zero"], { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+      // "…llegar a la final"
+      S.slam(tl, "#ga-final", 1.6);
+      // "sin ganar" lands hard
+      S.slam(tl, "#ga-sin", 2.05);
+      tl.fromTo("#ga-ring", { scale: 1, borderColor: "rgba(32,227,255,0.5)" }, { scale: 1.12, borderColor: "rgba(255,45,85,0.8)", duration: 0.25, ease: "power3.out" }, 2.05);
+      S.shake(tl, "#ga-crest", 2.1);
+      // "…un solo partido de semifinales"
+      S.slide(tl, "#ga-zero", 3.3, -300);
+      S.wipeOut(tl, "#ga-stage", 5.05);
+      window.__timelines["gancho"] = tl;
+    })();
+  </script>
+</template>

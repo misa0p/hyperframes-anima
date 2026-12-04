@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Miniatura · Semifinales</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #060a18;
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: radial-gradient(ellipse at 50% 45%, #1a3470 0%, #0a1430 45%, #060a18 80%);
+      }
+      #grid {
+        position: absolute;
+        inset: 0;
+        background-image: linear-gradient(rgba(32, 227, 255, 0.08) 2px, transparent 2px), linear-gradient(90deg, rgba(32, 227, 255, 0.08) 2px, transparent 2px);
+        background-size: 90px 90px;
+      }
+      #stripes {
+        position: absolute;
+        inset: 0;
+        background: repeating-linear-gradient(115deg, rgba(255, 255, 255, 0) 0 160px, rgba(255, 255, 255, 0.04) 160px 230px);
+      }
+      #ring {
+        position: absolute;
+        left: 260px;
+        top: 660px;
+        width: 560px;
+        height: 560px;
+        border-radius: 50%;
+        border: 10px solid #ff2d55;
+        box-shadow: 0 0 80px rgba(255, 45, 85, 0.6), inset 0 0 70px rgba(255, 45, 85, 0.35);
+      }
+      #chivas {
+        position: absolute;
+        left: 340px;
+        top: 740px;
+        width: 400px;
+        height: 400px;
+      }
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.9)) drop-shadow(0 16px 26px rgba(0, 0, 0, 0.6));
+      }
+      .mini {
+        position: absolute;
+        width: 150px;
+        height: 150px;
+      }
+      .t {
+        position: absolute;
+        left: 40px;
+        width: 1000px;
+        text-align: center;
+        font-family: "Archivo Black", sans-serif;
+        line-height: 1;
+        text-transform: uppercase;
+        color: #ffffff;
+        text-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+      }
+      #t1 {
+        top: 300px;
+        font-size: 120px;
+      }
+      #t2 {
+        top: 440px;
+        font-size: 132px;
+        white-space: nowrap;
+        color: #ff2d55;
+      }
+      #tag {
+        position: absolute;
+        left: 230px;
+        top: 1270px;
+        width: 620px;
+        white-space: nowrap;
+        padding: 14px 0;
+        background: #20e3ff;
+        transform: skewX(-10deg);
+        box-shadow: 0 10px 0 rgba(0, 0, 0, 0.4);
+        text-align: center;
+        font-family: "Inter", sans-serif;
+        font-weight: 900;
+        font-style: italic;
+        font-size: 50px;
+        color: #060a18;
+      }
+      #bug {
+        position: absolute;
+        left: 300px;
+        top: 200px;
+        width: 480px;
+        padding: 10px 0;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.1);
+        border: 2px solid rgba(255, 255, 255, 0.25);
+        text-align: center;
+        font-family: "Inter", sans-serif;
+        font-weight: 900;
+        font-size: 30px;
+        letter-spacing: 0.08em;
+        color: #c9d6f2;
+      }
+      #bug b {
+        color: #ff2d55;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="miniatura" data-start="0" data-duration="1" data-width="1080" data-height="1920" data-no-timeline>
+      <div id="grid"></div>
+      <div id="stripes"></div>
+      <div id="bug">SEMIFINALES <b>●</b> LIGA MX</div>
+      <div id="t1" class="t">¿A la final</div>
+      <div id="t2" class="t">sin ganar?</div>
+      <div id="ring"></div>
+      <div id="chivas"><img src="assets/escudos/chivas.svg" alt="Chivas" /></div>
+      <div class="mini" style="left: 80px; top: 700px"><img src="assets/escudos/monterrey.svg" alt="Monterrey" /></div>
+      <div class="mini" style="left: 820px; top: 700px"><img src="assets/escudos/cruzazul.svg" alt="Cruz Azul" /></div>
+      <div class="mini" style="left: 80px; top: 1060px"><img src="assets/escudos/toluca.svg" alt="Toluca" /></div>
+      <div id="tag">IDA: MTY 0-0 CHIVAS</div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,140 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #ti-int {
+      left: 280px;
+      top: 700px;
+      font-size: 54px;
+    }
+    .ti-card {
+      top: 540px;
+      width: 360px;
+      height: 470px;
+    }
+    .ti-card .c {
+      position: absolute;
+      left: 70px;
+      top: 40px;
+      width: 220px;
+      height: 220px;
+    }
+    .ti-card .c img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.8));
+    }
+    .ti-card .n {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 270px;
+      text-align: center;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 130px;
+      line-height: 1;
+      color: #ffffff;
+      text-shadow: 0 0 26px rgba(32, 227, 255, 0.55);
+    }
+    .ti-card .u {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 410px;
+      text-align: center;
+      font-family: "Inter", sans-serif;
+      font-weight: 900;
+      font-size: 28px;
+      letter-spacing: 0.12em;
+      color: #9fb4e0;
+    }
+    #ti-vs {
+      position: absolute;
+      left: 470px;
+      top: 700px;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: #ff2d55;
+      border: 6px solid #ffffff;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 34px;
+      line-height: 128px;
+      text-align: center;
+      color: #ffffff;
+      box-shadow: 0 0 40px rgba(255, 45, 85, 0.7);
+    }
+    #ti-13 {
+      left: 240px;
+      top: 1020px;
+      width: 600px;
+      font-size: 120px;
+      color: #ffcc33;
+      text-shadow: 0 0 40px rgba(255, 204, 51, 0.7);
+    }
+    #ti-13 small {
+      font-size: 60px;
+      color: #ffffff;
+    }
+    #ti-2nd {
+      left: 150px;
+      top: 1150px;
+      font-size: 36px;
+    }
+  </style>
+  <div id="root" data-composition-id="titulos" data-width="1080" data-height="1920">
+    <div id="ti-clip" class="clip" data-start="0" data-duration="11.1" data-track-index="0" data-layout-allow-overlap data-layout-ignore>
+      <div id="ti-stage" class="stage">
+        <div class="tv gold"><div class="grid"></div><div class="stripes"></div><div class="glow"></div></div>
+        <div class="bug">PALMARÉS <b>●</b> LIGA MX</div>
+        <div id="ti-int" class="tag gold">Lo interesante…</div>
+        <div id="ti-chi" class="glass ti-card" style="left: 100px">
+          <div class="c"><img src="assets/escudos/chivas.svg" alt="Chivas" /></div>
+          <div class="n" id="ti-n1">0</div>
+          <div class="u">TÍTULOS</div>
+          <div class="shine"></div>
+        </div>
+        <div id="ti-tol" class="glass ti-card" style="left: 620px">
+          <div class="c"><img src="assets/escudos/toluca.svg" alt="Toluca" /></div>
+          <div class="n" id="ti-n2">0</div>
+          <div class="u">TÍTULOS</div>
+          <div class="shine"></div>
+        </div>
+        <div id="ti-vs">FINAL</div>
+        <div id="ti-13" class="big">12 <small>→</small> 13</div>
+        <div id="ti-2nd" class="tag">Segundo más ganador de México</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      S.wipeIn(tl, "#ti-stage");
+      S.drift(tl, "#ti-stage", 11.1);
+      tl.fromTo(["#ti-int", ".ti-card", "#ti-vs", "#ti-13", "#ti-2nd"], { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+      // "y aquí viene lo interesante"
+      S.slam(tl, "#ti-int", 0.85);
+      tl.to("#ti-int", { opacity: 0, duration: 0.15, ease: "none" }, 1.7);
+      // "Chivas y Toluca tienen doce títulos cada uno"
+      S.slide(tl, "#ti-chi", 1.8, -500);
+      S.slide(tl, "#ti-tol", 2.25, 500);
+      S.count(tl, document.getElementById("ti-n1"), 0, 12, 3.05, 0.6);
+      S.count(tl, document.getElementById("ti-n2"), 0, 12, 3.05, 0.6);
+      S.shine(tl, "#ti-chi", 3.6);
+      S.shine(tl, "#ti-tol", 3.7);
+      // "si se enfrentan en la final…"
+      tl.fromTo("#ti-vs", { opacity: 0, scale: 0.2, rotation: -90 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.35, ease: "back.out(2)" }, 5.8);
+      // "…el que gane rompe el empate"
+      S.slam(tl, "#ti-13", 6.95);
+      tl.fromTo("#ti-13", { scale: 1 }, { scale: 1.08, duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: 3, immediateRender: false }, 7.3);
+      // "…y se queda solo como el segundo más ganador de México"
+      S.slide(tl, "#ti-2nd", 9.1, 400);
+      S.wipeOut(tl, "#ti-stage", 10.85);
+      window.__timelines["titulos"] = tl;
+    })();
+  </script>
+</template>

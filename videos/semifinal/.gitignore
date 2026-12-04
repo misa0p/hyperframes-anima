@@ -1,0 +1,5 @@
+.hyperframes/
+*.mp4
+assets/audio/*.mp3
+miniatura.png
+work-*/

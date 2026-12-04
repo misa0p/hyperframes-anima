@@ -1,0 +1,88 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #ch-sb {
+      left: 120px;
+      top: 530px;
+    }
+    #ch-sb .lbl2 {
+      background: #ffcc33;
+    }
+    #ch-p6 {
+      left: 210px;
+      top: 860px;
+    }
+    #ch-p1 {
+      left: 720px;
+      top: 860px;
+    }
+    #ch-n1 {
+      left: 120px;
+      top: 880px;
+    }
+    #ch-n2 {
+      left: 120px;
+      top: 1060px;
+    }
+  </style>
+  <div id="root" data-composition-id="chivas" data-width="1080" data-height="1920">
+    <div id="ch-clip" class="clip" data-start="0" data-duration="9" data-track-index="0" data-layout-allow-overlap data-layout-ignore>
+      <div id="ch-stage" class="stage">
+        <div class="tv"><div class="grid"></div><div class="stripes"></div><div class="glow"></div></div>
+        <div class="bug">SEMIFINAL <b>●</b> IDA</div>
+        <div id="ch-sb" class="glass sb">
+          <div class="lbl" id="ch-l1">IDA · ESTADIO BBVA</div>
+          <div class="lbl lbl2" id="ch-l2">VUELTA · DOMINGO · ESTADIO AKRON</div>
+          <div class="c" style="left: 30px"><img src="assets/escudos/monterrey.svg" alt="Monterrey" /></div>
+          <div class="sc">0–0</div>
+          <div class="c" style="left: 620px"><img src="assets/escudos/chivas.svg" alt="Chivas" /></div>
+          <div class="shine"></div>
+        </div>
+        <div id="ch-p6" class="tag dark">6.º</div>
+        <div id="ch-p1" class="tag gold">1.º</div>
+        <div id="ch-n1" class="glass need">
+          <div class="c"><img src="assets/escudos/chivas.svg" alt="Chivas" /></div>
+          <div class="t">Le basta empatar</div>
+          <div class="track"><div class="fill" style="background: #2bff88"></div></div>
+        </div>
+        <div id="ch-n2" class="glass need">
+          <div class="c"><img src="assets/escudos/monterrey.svg" alt="Monterrey" /></div>
+          <div class="t">Obligado a ganar</div>
+          <div class="track"><div class="fill" style="background: #ff2d55"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      S.wipeIn(tl, "#ch-stage");
+      S.drift(tl, "#ch-stage", 9);
+      tl.fromTo(["#ch-sb", "#ch-l2", "#ch-p6", "#ch-p1", "#ch-n1", "#ch-n2"], { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+      tl.fromTo(".need .fill", { scaleX: 0 }, { scaleX: 0, duration: 0.01 }, 0);
+      // "empató cero a cero en Monterrey"
+      S.slam(tl, "#ch-sb", 0.35);
+      S.shine(tl, "#ch-sb", 0.6);
+      // "y como terminó primero…"
+      S.slam(tl, "#ch-p6", 2.6);
+      S.slam(tl, "#ch-p1", 2.75);
+      // "…el domingo en el Akron"
+      tl.to("#ch-l2", { opacity: 1, duration: 0.2, ease: "none" }, 3.4);
+      S.shine(tl, "#ch-sb", 3.4);
+      // "le basta con otro empate"
+      tl.to(["#ch-p6", "#ch-p1"], { opacity: 0, duration: 0.2, ease: "none" }, 4.3);
+      S.slide(tl, "#ch-n1", 4.4, -400);
+      tl.to("#ch-n1 .fill", { scaleX: 0.5, duration: 0.6, ease: "power2.out" }, 4.75);
+      // "Rayados está obligado a ganar"
+      S.slide(tl, "#ch-n2", 6.5, 400);
+      tl.to("#ch-n2 .fill", { scaleX: 1, duration: 0.5, ease: "power2.out" }, 7.5);
+      S.shake(tl, "#ch-n2", 7.5);
+      S.wipeOut(tl, "#ch-stage", 8.75);
+      window.__timelines["chivas"] = tl;
+    })();
+  </script>
+</template>
