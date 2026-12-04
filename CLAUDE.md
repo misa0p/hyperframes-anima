@@ -110,3 +110,4 @@ skills/                 → AI agent skill definitions
 ## Preferencias del dueño de este fork (vídeos)
 
 - Cada vídeo que se pida va acompañado de una **miniatura** (portada): imagen vertical 1080×1920 en PNG, hecha como composición fija en `videos/<proyecto>/miniatura/index.html` (con los mismos personajes, escudos y fotos del vídeo), exportada a `videos/<proyecto>/miniatura.png` con `snapshot --at 0` y entregada junto con el MP4. El PNG no se sube a git (supera el límite de 500 KB, igual que los MP4): se regenera desde su composición. Debe leerse en pequeño (texto grande, pocas palabras, un sujeto claro) y respetar la zona segura de Shorts/TikTok.
+- Junto con la miniatura se entrega siempre un **título** para publicar el vídeo (menos de 70 caracteres, que genere curiosidad sin engañar y coherente con la miniatura), con 2-3 alternativas y una descripción corta con hashtags.
