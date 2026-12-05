@@ -207,7 +207,7 @@
           r.className = "rk";
           r.id = id;
           r.style.top = y + "px";
-          r.innerHTML = '<div class="c"><img src="assets/escudos/' + crest + '.svg" alt="" /></div><div class="bar" style="background:' + color + '"></div><div class="v">0</div>';
+          r.innerHTML = '<div class="c"><img src="assets/escudos/' + (crest.indexOf(".") < 0 ? crest + ".svg" : crest) + '" alt="" /></div><div class="bar" style="background:' + color + '"></div><div class="v">0</div>';
           parent.appendChild(r);
           return "#" + id;
         },
